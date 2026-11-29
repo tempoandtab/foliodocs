@@ -25,7 +25,7 @@
          cached bundle can never ride along under fresh HTML
          — the menu stamp and the editor code can no longer
          silently disagree. Bump the ?v= value with this one. -->
-    <meta name="folio-build" content="20251128-295" />
+    <meta name="folio-build" content="20251128-296" />
     <title>FolioDocs</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13716,7 +13716,9 @@
                  tie-heal covers rows already stranded that way;
                  the stamp keeps new moves out of the tie). */
               var movedIn = (doc.folderId || null) !== folderId && !!folderId;
-              if ((doc.folderId || null) !== folderId) { doc.folderId = folderId; doc.updated = Date.now(); }
+              /* Build -296: the menu move is a filing like any
+                 other — a record home never survives it. */
+              if ((doc.folderId || null) !== folderId || doc.home) { doc.folderId = folderId; if (doc.home) delete doc.home; doc.updated = Date.now(); }
               if (folderId) expandFolderChain(folderId);
               persist(true);
               renderDocList();
@@ -25214,7 +25216,7 @@
               try { console.error('[FolioDocs migration -237] refused:', problems); } catch (e3) {}
               return false;
             }
-            var payload = { version: 3, build: '20251128-295', migratedAt: Date.now(), records: built.records, counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
+            var payload = { version: 3, build: '20251128-296', migratedAt: Date.now(), records: built.records, counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
             /* Build -241: persistence IS the chunked unify
                sequence (folioChunkedUnify241, in the -241 block
                below). The -239/-240 single-key persist wrote
@@ -25603,8 +25605,8 @@
         }
         function folioCommitUnify241(built, before, memberSum, diskPayload) {
           try {
-            localStorage.setItem(MIG_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251128-295', total: before.total, members: before.members }));
-            localStorage.setItem(RET_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251128-295', total: before.total, members: before.members }));
+            localStorage.setItem(MIG_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251128-296', total: before.total, members: before.members }));
+            localStorage.setItem(RET_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251128-296', total: before.total, members: before.members }));
           } catch (e) {
             folioUnifyState241 = { status: 'write-failed', detail: 'the unified store is whole on disk, but the completion markers could not be written — the next boot will finish the retirement from the saved store' };
             return false;
@@ -25621,7 +25623,7 @@
           } catch (e) {}
           folioDrain241 = null;
           folioRetired239 = true;
-          folioRegistry = { version: 3, build: '20251128-295', migratedAt: (diskPayload && diskPayload.migratedAt) || Date.now(), records: built.records, counts: { total: before.total, members: memberSum }, checksum: before.checksum, stores: { library: lib, objects: objStore } };
+          folioRegistry = { version: 3, build: '20251128-296', migratedAt: (diskPayload && diskPayload.migratedAt) || Date.now(), records: built.records, counts: { total: before.total, members: memberSum }, checksum: before.checksum, stores: { library: lib, objects: objStore } };
           folioUnifyState241 = { status: 'retired', detail: before.total + ' records, ' + memberSum + ' stored memberships' };
           folioRetireState239 = { status: 'retired', detail: folioUnifyState241.detail };
           folioClearStateBanner241();
@@ -25673,7 +25675,7 @@
             if (disk0 && disk0.version >= 3 && disk0.stores && disk0.counts && disk0.counts.total === before.total && disk0.counts.members === before.members && disk0.checksum === before.checksum) {
               return folioCommitUnify241(built, before, memberSum, disk0);
             }
-            var base = { version: 3, build: '20251128-295', chunked: true, recordsSlim: true, migratedAt: (folioRegistry && folioRegistry.migratedAt) || Date.now(), records: folioSlimRecords241(built.records), counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
+            var base = { version: 3, build: '20251128-296', chunked: true, recordsSlim: true, migratedAt: (folioRegistry && folioRegistry.migratedAt) || Date.now(), records: folioSlimRecords241(built.records), counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
             set = folioBuildChunkSet241(lib, objStore, base);
             journal = folioReadJournal241();
             if (!journal || journal.checksum !== before.checksum || !journal.done || typeof journal.done !== 'object') {
@@ -25779,7 +25781,7 @@
              restores the previous whole store rather than
              leaving a torn one. */
           var base = {
-            version: 3, build: '20251128-295', chunked: true, recordsSlim: true,
+            version: 3, build: '20251128-296', chunked: true, recordsSlim: true,
             migratedAt: (prev && prev.migratedAt) || Date.now(),
             records: folioSlimRecords241(built.records),
             counts: { total: built.records.length, members: memberSum },
@@ -27338,7 +27340,7 @@
             lastReg: function () { return folioLastRegSig270; },
           };
         } catch (e) {}
-        folioEvent270('boot', { route: 'build-270', outcome: 'SESSION-START', msg: 'build 20251128-295 · ' + folioEventsRestored270 + ' earlier event(s) restored from the previous session' + (folioEventsRestored270 ? ' — events above this line predate the last reload' : '') + ' · IndexedDB ' + (folioIDBSettled242 ? 'already settled' : 'not yet settled') + ' · degraded ' + (folioIDBDegraded253 ? 'yes' : 'no') });
+        folioEvent270('boot', { route: 'build-270', outcome: 'SESSION-START', msg: 'build 20251128-296 · ' + folioEventsRestored270 + ' earlier event(s) restored from the previous session' + (folioEventsRestored270 ? ' — events above this line predate the last reload' : '') + ' · IndexedDB ' + (folioIDBSettled242 ? 'already settled' : 'not yet settled') + ' · degraded ' + (folioIDBDegraded253 ? 'yes' : 'no') });
         /* ============================================================
            BUILD -271 — SESSION BINDING BY IDENTITY.
            What -270's session log proved on the owner's iPad:
@@ -27499,7 +27501,7 @@
         var folioIDBState242 = { status: 'pending', detail: '' };
         var folioIDBEstimate242 = null;
         function folioStamp242() {
-          try { return (typeof FOLIO_BUILD === 'string' && FOLIO_BUILD) ? FOLIO_BUILD : '20251128-295'; } catch (e) { return '20251128-295'; }
+          try { return (typeof FOLIO_BUILD === 'string' && FOLIO_BUILD) ? FOLIO_BUILD : '20251128-296'; } catch (e) { return '20251128-296'; }
         }
         function folioIDBMarkerParsed242() {
           if (folioIDBMarkerParsed242Cache) return folioIDBMarkerParsed242Cache;
@@ -36326,7 +36328,12 @@
               open.type = 'button';
               open.className = 'btn-ghost';
               open.textContent = 'Open';
-              open.addEventListener('click', function (ev) { ev.stopPropagation(); if (entry.folderColl229) folioOpenFolder295(entry.folderId); else folioOpenObj295(entry.scope, entry.rec); });
+              /* Build -296: member open resolves by identity
+                 and kind (folioOpenMemberEntry296) — a document
+                 member opens as a document; -295 handed the
+                 synthetic File record to the object door and got
+                 a blank tab titled "Record". */
+              open.addEventListener('click', function (ev) { ev.stopPropagation(); folioOpenMemberEntry296(entry, { newTab: !!(ev && (ev.metaKey || ev.ctrlKey)) }); });
               row.appendChild(open);
             }
             return row;
@@ -40477,7 +40484,9 @@
               copen.type = 'button';
               copen.className = 'btn-ghost';
               copen.textContent = 'Open';
-              copen.addEventListener('click', function () { folioOpenObj295(entry.scope, entry.rec); });
+              /* Build -296: same identity/kind resolver as
+                 every member-row door. */
+              copen.addEventListener('click', function () { folioOpenMemberEntry296(entry); });
               crow.appendChild(copen);
               var crm = document.createElement('button');
               crm.type = 'button';
@@ -47177,9 +47186,15 @@
              rail glances and every pane its own. The host is
              reachable again only through Back or its own tab.
              cgLandGridOpenTarget291 retires with the landing it
-             served. */
+             served.
+             Build -296: the landing routes through the shared
+             member resolver (folioOpenMemberEntry296) — a grid
+             row can be a document (file) member, whose synthetic
+             record the object door cannot seat; the resolver
+             opens it as the document it is, and object rows land
+             exactly as they did through the object door. */
           cgCloseGridForOpen291();
-          folioOpenObj295(scope, rec);
+          folioOpenMemberEntry296(entry);
         }
         /* Build -288: will the ROW right-click binding
            (below) act on this event? The cell-menu binding
@@ -52049,7 +52064,10 @@
             // Stamped like any other change — see the single-doc
             // move: an unstamped membership change pushes with a
             // stale updated_at other devices can decline.
-            if (d && (d.folderId || null) !== folderId) { d.folderId = folderId; d.updated = Date.now(); changed = true; }
+            // Build -296: filing is a home move — a record home
+            // (-296 drag) never survives a folder filing, or the
+            // document would live in two homes at once.
+            if (d && ((d.folderId || null) !== folderId || d.home)) { d.folderId = folderId; if (d.home) delete d.home; d.updated = Date.now(); changed = true; }
           });
           if (changed) {
             if (folderId) expandFolderChain(folderId);
@@ -52108,8 +52126,13 @@
         function moveDocToFolder(docId, folderId) {
           var d = lib.docs.find(function (x) { return x.id === docId; });
           if (!d) return;
-          if ((d.folderId || null) === (folderId || null)) return;
+          /* Build -296: a record-homed document filed by this
+             gesture (the root zone included, where its folderId
+             already reads null) gives up the record home — the
+             filing IS its home move. */
+          if ((d.folderId || null) === (folderId || null) && !d.home) return;
           d.folderId = folderId || null;
+          if (d.home) delete d.home;
           d.updated = Date.now();
           if (folderId) expandFolderChain(folderId);
           persist(true);
@@ -52229,14 +52252,30 @@
            refused when the target sits inside the dragged record's
            own home subtree (no home cycles) — the drop then falls
            through to a stored membership add, which sidebar
-           nesting already keeps cycle-safe. Documents have no
-           object-home slot in this data model (a document's home
-           is a folder or root), so a document's filing into a
-           record is the stored synthetic entry the app's own
-           Add-to-a-collection door writes (-227) — that entry IS
-           the document's place in the record, root-homed or not,
-           and the document's folder home is never rewritten here.
+           nesting already keeps cycle-safe.
+           Build -296: the owner's rule has no document exception
+           (his line-6 test on -295: a root-homed Ideas dragged
+           into the Red Rising Saga kept showing at root, because
+           the -295 document branch wrote ONLY the synthetic
+           membership entry and skipped the home move). A document
+           now carries the same home slot shape as an object
+           record — doc.home = 'obj:' + <record id> — and a
+           root-homed document's drop performs the real home move
+           into the target IN ADDITION TO the stored synthetic
+           entry the Add-to-a-collection door writes (-227). A
+           document homed in another record, or filed in a
+           folder, keeps its home and gains membership only,
+           exactly like an object record. folioDocHomeRec296 is
+           the one reader of the slot: it resolves the stored
+           home to a live global record, so a home naming a
+           since-deleted record reads as no home (the document
+           surfaces at root again) instead of stranding it.
            ============================================================ */
+        function folioDocHomeRec296(d) {
+          if (!d || typeof d.home !== 'string' || d.home.indexOf('obj:') !== 0) return null;
+          var hid = d.home.slice(4);
+          return (objStore.globals || []).find(function (r) { return r.id === hid; }) || null;
+        }
         function folioMemberProp295(B) {
           var colls = (B.props || []).filter(function (pp) { return pp.type === 'coll' && pp.smart !== true; });
           var named = null;
@@ -52283,6 +52322,12 @@
           function aName() { return kind === 'doc' ? (aDoc.title || 'Untitled') : objHeadline(A, null); }
           /* Already homed in the target: the drop changes nothing. */
           if (kind === 'obj' && aScope === 'global' && A.home === 'obj:' + B.id) return false;
+          /* Build -296: the same already-homed rule for a
+             document — its home record IS its place in the
+             target (the members listing surfaces it from the
+             home slot), so the drop is a no-op. */
+          var aHomeRec296 = kind === 'doc' ? folioDocHomeRec296(aDoc) : null;
+          if (kind === 'doc' && aHomeRec296 && aHomeRec296.id === B.id) return false;
           /* Already a stored member of the target, under any
              identity spelling, in any of its lists: never a
              duplicate entry. */
@@ -52290,7 +52335,7 @@
           var already = storedProps.some(function (pp) {
             return (Array.isArray(pp.value) ? pp.value : []).some(entryHit);
           });
-          var atRoot = kind === 'doc' ? !aDoc.folderId : (aScope === 'global' && !A.home);
+          var atRoot = kind === 'doc' ? (!aDoc.folderId && !aHomeRec296) : (aScope === 'global' && !A.home);
           if (atRoot && !already && kind === 'obj' && aScope === 'global') {
             if (!folioObjSubtreeHas295(aid, B.id)) {
               A.home = 'obj:' + B.id;
@@ -52302,7 +52347,28 @@
                subtree: re-homing would cycle, so the drop falls
                through to the stored membership add below. */
           }
+          /* Build -296: a root-homed DOCUMENT's home move —
+             the same move the object branch makes above, in
+             addition to the membership add below (never instead
+             of it, and the dedupe above has already run, so
+             correcting the home of a document the -295 drop
+             already filed — Ideas in the Saga's Books — adds
+             no second entry). Global targets only, mirroring
+             the object branch: a doc-scoped target can host a
+             membership, never a home. The write is the
+             document's own persist, the folder-move channel. */
+          var docHomed296 = false;
+          if (atRoot && kind === 'doc' && (!refB || refB.scope === 'global')) {
+            aDoc.home = 'obj:' + B.id;
+            aDoc.updated = Date.now();
+            try { persist(true); } catch (e) {}
+            docHomed296 = true;
+          }
           if (already) {
+            if (docHomed296) {
+              try { folioToast('\u201C' + aName() + '\u201D now lives in \u201C' + objHeadline(B, null) + '\u201D.'); } catch (e) {}
+              return true;
+            }
             try { folioToast('\u201C' + aName() + '\u201D is already a member of \u201C' + objHeadline(B, null) + '\u201D.'); } catch (e) {}
             return false;
           }
@@ -52318,7 +52384,12 @@
             prop.value.push({ oid: aid, s: aScope === 'global' ? 'g' : 'd' });
           }
           objSave();
-          try { folioToast('\u201C' + aName() + '\u201D added to \u201C' + objHeadline(B, null) + '\u201D.'); } catch (e) {}
+          /* Build -296: a document that was just re-homed reads
+             as a move, not a mere add — same wording as the
+             object branch's home move. */
+          try { folioToast(docHomed296
+            ? '\u201C' + aName() + '\u201D now lives in \u201C' + objHeadline(B, null) + '\u201D.'
+            : '\u201C' + aName() + '\u201D added to \u201C' + objHeadline(B, null) + '\u201D.'); } catch (e) {}
           return true;
         }
         function folioDropOnRecord295(drag) {
@@ -53278,7 +53349,13 @@
             childFolders(null).forEach(function (f) {
               try { docListEl.appendChild(folderEl(f)); } catch (e) { folioBootError('library: collection row "' + (f && f.name ? f.name : f && f.id) + '"', e); }
             });
-            sortedDocs().filter(function (d) { return !d.folderId; }).forEach(function (d) {
+            /* Build -296: a document homed in a record (the
+               drag-on-a-record home move) is not a root
+               document — it lives under its home record, like a
+               homed object. folioDocHomeRec296 resolves the
+               home slot, so a home naming a deleted record
+               reads as root again rather than stranding it. */
+            sortedDocs().filter(function (d) { return !d.folderId && !folioDocHomeRec296(d); }).forEach(function (d) {
               try { docListEl.appendChild(docItemEl(d)); } catch (e) { folioBootError('library: record row "' + (d && d.title ? d.title : d && d.id) + '"', e); }
             });
             /* Build -228 (WS2, Fork 1A): the library is the
@@ -60432,6 +60509,70 @@
            the record is renamed first, and openDoc's landing
            adopts it, so the tab keeps its position and group and
            the stage retires (openDoc does that itself). */
+        /* ============================================================
+           Build -296: MEMBER OPEN RESOLVES BY IDENTITY AND KIND.
+           Every member-row open door (the Members pane list, the
+           Detail collection rows, the collection grid, the record
+           stage) routes through folioOpenMemberEntry296 — the one
+           resolver that treats a resolved member entry the way
+           the sidebar treats its rows: by what the member IS.
+           A document (file) member — a smart/direct entry whose
+           record is the synthetic File face — opens AS A
+           DOCUMENT through folioOpenDoc295, never as an object:
+           -295's doors handed the synthetic record to the object
+           door, which minted a tab for the synthetic id
+           ('obj:g:sm:…') that no store can resolve, and the tab
+           came up blank under the generic title "Record" (the
+           owner's line-6 screenshots). An object member opens
+           through folioOpenObj295 with the LIVE record, found by
+           identity: the entry's own id first, then the standing
+           identity redirects (folioIdRedirResolve262) — a member
+           spelled with a pre-merge id (Ideas as seed-ideas)
+           lands on its survivor. The unbound fallback is
+           abolished: when a member genuinely cannot be resolved,
+           the door names it in an error and opens NOTHING — no
+           blank tab, ever.
+           ============================================================ */
+        function folioOpenMemberEntry296(entry, opts) {
+          opts = opts || {};
+          function fail296(name) {
+            try { folioToast('\u201C' + (name || 'That member') + '\u201D could not be opened \u2014 its record could not be found. It may have been deleted.'); } catch (e) {}
+            try { folioEvent270('open', { route: 'member-open-296', outcome: 'OPEN-FAILED', msg: 'member open refused: ' + (name || '(unnamed member)') + ' could not be resolved to a live record \u2014 no tab was opened' }); } catch (e) {}
+            return false;
+          }
+          if (!entry) return fail296(null);
+          if (entry.folderColl229 && entry.folderId) { folioOpenFolder295(entry.folderId, opts); return true; }
+          var docId296 = entry.docId || null;
+          if (!docId296 && entry.oid) {
+            var pr296 = null;
+            try { pr296 = smartParseOid(entry.oid); } catch (e) {}
+            if (pr296) docId296 = pr296.docId;
+          }
+          var isFile296 = !!docId296 || entry.oscope === 's' || !!(entry.rec && entry.rec.smart);
+          if (isFile296) {
+            var d296 = docId296 ? (lib.docs.find(function (x) { return x.id === docId296; }) || null) : null;
+            if (!d296 && docId296) {
+              var rd296 = null;
+              try { rd296 = folioIdRedirResolve262(docId296); } catch (e) {}
+              if (rd296) d296 = lib.docs.find(function (x) { return x.id === rd296; }) || null;
+            }
+            if (d296) { folioOpenDoc295(d296.id, opts); return true; }
+            return fail296(entry.rec ? (entry.rec.name || objHeadline(entry.rec, null)) : null);
+          }
+          var rec296 = entry.rec || null;
+          var f296 = rec296 ? objFindAny(rec296.id) : null;
+          if (!f296) {
+            var cand296 = [entry.oid, rec296 ? rec296.id : null];
+            for (var ci296 = 0; ci296 < cand296.length && !f296; ci296++) {
+              if (!cand296[ci296]) continue;
+              var ro296 = null;
+              try { ro296 = folioIdRedirResolve262(cand296[ci296]); } catch (e) {}
+              if (ro296) f296 = objFindAny(ro296);
+            }
+          }
+          if (f296) { folioOpenObj295(f296.scope, f296.rec, opts); return true; }
+          return fail296(rec296 ? objHeadline(rec296, null) : null);
+        }
         function folioOpenDoc295(id, opts) {
           opts = opts || {};
           var focus = opts.focus !== false;
@@ -60520,6 +60661,159 @@
           rec228OpenFolderTab(folderId);
           folioHist295Note(from295, tabId);
         }
+        /* ============================================================
+           Build -296: HEAL AND HARDEN TAB RENDERING.
+           The failed -295 member open left two pieces of state
+           behind on the owner's device: a persisted tab for the
+           synthetic member id ('obj:g:sm:…') that no store can
+           resolve — the blank tab titled "Record" — and an Ideas
+           tab whose title and word count bound while its editor
+           never mounted. Two nets, both guarded so a failure
+           degrades instead of blanking (the standing load-time-
+           pass rule):
+
+           (a) folioRetireUnboundTabs296 — a state-driven sweep
+           that retires any tab record naming an object/folder
+           tab whose record no longer resolves (the
+           tabObjRestorable228 test, the same one the set-apply
+           filter uses). It runs after every open-set apply
+           (wsApplySetData wrapper: boot, deferred restore,
+           workspace switch) and after the deferred IDB restore,
+           and it logs each retirement to the session log. A tab
+           it retires takes no record with it — tabs are views,
+           never data.
+
+           (b) The open guarantee — the -295 doors are wrapped so
+           every open is followed by a mount check: a document
+           tab must end with its own live session bound and the
+           editor scroll visible (the folioBound271 identity
+           test); a record tab must end with its stage shown on
+           a pane that exists for its kind. When the check fails
+           — the remembered pane did not render for this record
+           kind — the landing falls back to the Body pane:
+           the stage is retired and the session rebound by
+           identity for a document; the record is re-shown on
+           its default main for a record. The fallback is logged
+           (PANE-FALLBACK) in the Sync details session log, so a
+           titled tab with a counted body can never again sit on
+           an empty workspace in silence. A workbench still open
+           (a guarded close in flight) stands the check down —
+           that landing is legitimately still travelling.
+           ============================================================ */
+        function folioRetireUnboundTabs296() {
+          var retired296 = [];
+          try {
+            if (typeof tabRecords === 'undefined' || !Array.isArray(tabRecords)) return retired296;
+            for (var ri296 = tabRecords.length - 1; ri296 >= 0; ri296--) {
+              var rr296 = tabRecords[ri296];
+              if (!rr296 || typeof tabRecIsObj228 !== 'function' || !tabRecIsObj228(rr296)) continue;
+              var ok296 = true;
+              try { ok296 = (typeof tabObjRestorable228 === 'function') ? tabObjRestorable228(rr296.docId) : true; } catch (e) { ok296 = true; }
+              if (!ok296) { retired296.push(rr296.docId); tabRecords.splice(ri296, 1); }
+            }
+            if (!retired296.length) return retired296;
+            if (tabActiveId && retired296.indexOf(tabActiveId) !== -1) {
+              tabActiveId = (typeof tabFirstDocId228 === 'function') ? tabFirstDocId228() : (tabRecords.length ? tabRecords[0].docId : null);
+            }
+            if (typeof tabMru !== 'undefined' && Array.isArray(tabMru)) {
+              tabMru = tabMru.filter(function (x) { return retired296.indexOf(x) === -1; });
+            }
+            retired296.forEach(function (tid296) {
+              try { folioEvent270('tabs', { route: 'tabs-296', id: tid296, outcome: 'TAB-RETIRED', msg: 'retired a persisted tab whose record no longer resolves \u2014 an unbound \u201CRecord\u201D tab left behind by a failed open; the tab is removed and no record was touched' }); } catch (e) {}
+            });
+            try { tabPersist(); } catch (e) {}
+            try { tabRender(); } catch (e) {}
+          } catch (e) { try { folioBootError('tabs: retire unbound tabs (build -296)', e); } catch (e2) {} }
+          return retired296;
+        }
+        try {
+          var wsApplySetDataOrig296 = wsApplySetData;
+          wsApplySetData = function () {
+            var r296a = wsApplySetDataOrig296.apply(null, arguments);
+            try { folioRetireUnboundTabs296(); } catch (e) {}
+            return r296a;
+          };
+        } catch (e) { try { folioEvent270('error', { route: 'wrap296:wsApplySetData', outcome: 'WRAP-FAILED', msg: String((e && e.message) || e).slice(0, 200) }); } catch (e2) {} }
+        try {
+          var tabRestoreAfterIDB248Orig296 = tabRestoreAfterIDB248;
+          tabRestoreAfterIDB248 = function () {
+            var r296b = tabRestoreAfterIDB248Orig296.apply(null, arguments);
+            try { folioRetireUnboundTabs296(); } catch (e) {}
+            return r296b;
+          };
+        } catch (e) { try { folioEvent270('error', { route: 'wrap296:tabRestoreAfterIDB248', outcome: 'WRAP-FAILED', msg: String((e && e.message) || e).slice(0, 200) }); } catch (e2) {} }
+        function folioOpenCheck296(kind, id, attempt) {
+          try {
+            if (typeof tabActiveId === 'undefined' || tabActiveId !== id) return;
+            /* A workbench still open AND VISIBLE means a pane
+               main is being served, or a guarded close is in
+               flight — the landing is legitimately there or
+               still travelling, and the check stands down rather
+               than forcing it. A stale ctx whose element is not
+               on screen does not stand the check down: that is
+               the broken state itself. */
+            var wsEl296 = document.getElementById('objWorkspace');
+            if (typeof objWsCtx !== 'undefined' && objWsCtx && wsEl296 && wsEl296.offsetParent !== null) return;
+            if (kind === 'doc') {
+              var bound296 = false;
+              try { bound296 = (typeof folioBound271 === 'function') ? folioBound271(id) : true; } catch (e) { bound296 = true; }
+              var es296 = document.getElementById('editorScroll');
+              if (es296 && es296.style.display === 'none') bound296 = false;
+              if (bound296) return;
+              /* Body fallback for a document: the editor IS its
+                 Body pane — retire any stage, rebind the
+                 record's own session by identity, and remember
+                 Body as the pane this record opens on. */
+              try { rec228HideStage(); } catch (e) {}
+              try { if (es296) es296.style.display = ''; } catch (e) {}
+              try { folioEnsureBound271(id, 'open-296 body fallback'); } catch (e) {}
+              try { rec234RememberMain({ kind: 'doc', docId: id }, 'body'); } catch (e) {}
+              if (!attempt) { try { folioEvent270('session', { route: 'open-296', id: id, outcome: 'PANE-FALLBACK', msg: 'open guarantee: this record\u2019s tab showed no mounted editor after its open \u2014 fell back to the Body pane and rebound the record\u2019s own session by identity' }); } catch (e) {} }
+              return;
+            }
+            /* Record tab: the stage must be up, on a pane that
+               exists for this record's kind. */
+            var ref296 = null;
+            try { ref296 = tabObjRefOf228(tabRecord(id)); } catch (e) {}
+            if (!ref296) return;
+            var live296 = false;
+            try { live296 = ref296.kind === 'folder' ? !!folderById(ref296.id) : !!rec228Resolve(ref296); } catch (e) {}
+            if (!live296) { try { folioRetireUnboundTabs296(); } catch (e) {} return; }
+            var ctx296 = null;
+            try { ctx296 = rec228Ctx(); } catch (e) {}
+            var stageOk296 = !!(typeof rec228StageRef !== 'undefined' && rec228StageRef && typeof rec228StageEl !== 'undefined' && rec228StageEl && !rec228StageEl.hidden);
+            var mainOk296 = false;
+            try { mainOk296 = !!ctx296 && rec228Workspaces(ctx296).some(function (w) { return w.id === rec228Main; }); } catch (e) { mainOk296 = true; }
+            if (stageOk296 && mainOk296) return;
+            var ctxFor296 = ctx296 || (ref296.kind === 'folder' ? { kind: 'folder', id: ref296.id } : { kind: 'obj', scope: ref296.scope, id: ref296.id, homeDocId: ref296.homeDocId || null });
+            try { rec234RememberMain(ctxFor296, rec228DefaultMain(ctxFor296)); } catch (e) {}
+            try { rec228ShowRecord(ref296); } catch (e) {}
+            if (!attempt) { try { folioEvent270('session', { route: 'open-296', id: id, outcome: 'PANE-FALLBACK', msg: 'open guarantee: this record\u2019s tab showed no mounted page stack after its open \u2014 fell back to its Body pane and re-showed the record' }); } catch (e) {} }
+          } catch (e) { try { folioLogCallErr270('open-296', id || '', e); } catch (e2) {} }
+        }
+        function folioOpenGuarantee296(kind, id) {
+          if (!id) return;
+          setTimeout(function () { folioOpenCheck296(kind, id, 0); }, 120);
+          setTimeout(function () { folioOpenCheck296(kind, id, 1); }, 600);
+        }
+        try {
+          var folioOpenDoc295Orig296 = folioOpenDoc295;
+          folioOpenDoc295 = function (id, opts) {
+            var r296c = folioOpenDoc295Orig296.apply(null, arguments);
+            try { folioOpenGuarantee296('doc', id); } catch (e) {}
+            return r296c;
+          };
+        } catch (e) { try { folioEvent270('error', { route: 'wrap296:folioOpenDoc295', outcome: 'WRAP-FAILED', msg: String((e && e.message) || e).slice(0, 200) }); } catch (e2) {} }
+        try {
+          var folioOpenObj295Orig296 = folioOpenObj295;
+          folioOpenObj295 = function (scope, rec, opts) {
+            var r296d = folioOpenObj295Orig296.apply(null, arguments);
+            try {
+              if (rec) folioOpenGuarantee296('obj', rec228TabIdFor({ kind: 'obj', scope: scope, id: rec.id, homeDocId: scope === 'doc' ? objHomeKeyOf(rec.id) : null }));
+            } catch (e) {}
+            return r296d;
+          };
+        } catch (e) { try { folioEvent270('error', { route: 'wrap296:folioOpenObj295', outcome: 'WRAP-FAILED', msg: String((e && e.message) || e).slice(0, 200) }); } catch (e2) {} }
         function closeTab(id) {
           var i = tabIndexOf(id);
           if (i === -1) return;
@@ -75000,7 +75294,7 @@
         }
         function uniWriteMarker237() {
           if (!sb || !sbUser) return Promise.resolve(false);
-          var row = { key: UNI_SYNC_KEY237, data: { unified: true, build: '20251128-295', at: Date.now() }, updated_at: new Date().toISOString() };
+          var row = { key: UNI_SYNC_KEY237, data: { unified: true, build: '20251128-296', at: Date.now() }, updated_at: new Date().toISOString() };
           return Promise.resolve(sb.from('theme_styles').upsert(row, { onConflict: 'key' })).then(function (r) {
             return !(r && r.error);
           }).catch(function () { return false; });
@@ -79124,7 +79418,7 @@
               if (nLib239.tagMeta && typeof nLib239.tagMeta === 'object') Object.keys(nLib239.tagMeta).forEach(function (k) { if (nLib239.tagMeta[k] && typeof nLib239.tagMeta[k] === 'object') nLib239.tagMeta[k].updated = now; });
               if (newRec239.stores.objects && typeof newRec239.stores.objects.updated === 'number') newRec239.stores.objects.updated = now;
               if (newRecChunked241) {
-                var baseN241 = { version: 3, build: newRec239.build || '20251128-295', chunked: true, recordsSlim: true, migratedAt: newRec239.migratedAt || now, records: newRec239.records, counts: newRec239.counts, checksum: newRec239.checksum };
+                var baseN241 = { version: 3, build: newRec239.build || '20251128-296', chunked: true, recordsSlim: true, migratedAt: newRec239.migratedAt || now, records: newRec239.records, counts: newRec239.counts, checksum: newRec239.checksum };
                 var setN241 = folioBuildChunkSet241(newRec239.stores.library, newRec239.stores.objects, baseN241);
                 Object.keys(newStorage).forEach(function (k) { if (k.indexOf(REC_KEY + '.k') === 0 || k.indexOf(REC_KEY + '.g') === 0) delete newStorage[k]; });
                 setN241.chunks.forEach(function (c) { newStorage[c.key] = c.value; });
@@ -95329,13 +95623,28 @@
           } finally { folioSweepEnd247(); }
           return out;
         }
-        function rec231OpenRef(ref) {
+        function rec231OpenRef(ref, label) {
           if (!ref) return;
           /* Build -295: the stage's open doors are tab opens
              like every other door. */
           if (ref.kind === 'folder') { folioOpenFolder295(ref.id); return; }
           var rec = rec228Resolve(ref);
-          if (rec) folioOpenObj295(ref.scope, rec);
+          if (rec) { folioOpenObj295(ref.scope, rec); return; }
+          /* Build -296: a ref spelled with a pre-merge id
+             resolves through the standing identity redirects,
+             like every other member door; a ref that still
+             cannot be resolved names itself in an error instead
+             of dying silently (or, worse, opening unbound). */
+          if (ref.id) {
+            var ro296s = null;
+            try { ro296s = folioIdRedirResolve262(ref.id); } catch (e) {}
+            if (ro296s) {
+              var f296s = objFindAny(ro296s);
+              if (f296s) { folioOpenObj295(f296s.scope, f296s.rec); return; }
+            }
+          }
+          try { folioToast('\u201C' + (label || 'That collection') + '\u201D could not be opened \u2014 its record could not be found. It may have been deleted.'); } catch (e) {}
+          try { folioEvent270('open', { route: 'member-open-296', outcome: 'OPEN-FAILED', msg: 'stage membership open refused: ' + (label || ref.id || '(unnamed)') + ' could not be resolved to a live record \u2014 no tab was opened' }); } catch (e) {}
         }
         function rec231ShowMemberships(ctx) {
           var pane = rec231StagePane(ctx, 'Memberships');
@@ -95351,7 +95660,7 @@
                property names that list in the sub; the by rule
                badge rides along when the claim is rule-derived. */
             var sub286 = m.sub ? (m.byRule ? m.sub + ' · by rule' : m.sub) : (m.byRule ? 'Collection · by rule' : 'Collection');
-            pane.appendChild(rec228StageRow('▣', m.label, sub286, function () { rec231OpenRef(m.ref); }));
+            pane.appendChild(rec228StageRow('▣', m.label, sub286, function () { rec231OpenRef(m.ref, m.label); }));
           });
         }
         function rec231ShowDocMembers(ctx) {
@@ -95600,7 +95909,7 @@
               ob.type = 'button';
               ob.className = 'btn-ghost';
               ob.textContent = 'Open';
-              ob.addEventListener('click', function () { rec231OpenRef(m.ref); });
+              ob.addEventListener('click', function () { rec231OpenRef(m.ref, m.label); });
               row.appendChild(ob);
               host.appendChild(row);
             });
@@ -95850,6 +96159,16 @@
             out.forEach(function (m) { if (m.t === 'obj' && m.rec) seen[m.rec.id] = true; });
             (objStore.globals || []).forEach(function (r) {
               if (r.home === 'obj:' + ref.id && !seen[r.id]) out.push({ t: 'obj', rec: r, scope: 'global' });
+            });
+            /* Build -296: documents homed in this record (the
+               drag home move) are its members by home, exactly
+               like the homed objects above — surfaced from the
+               home slot whether or not a stored entry also
+               names them, and never twice. */
+            var docSeen296 = {};
+            out.forEach(function (m) { if (m.t === 'doc' && m.doc) docSeen296[m.doc.id] = true; });
+            (lib.docs || []).forEach(function (d) {
+              if (d && d.home === 'obj:' + ref.id && !docSeen296[d.id]) out.push({ t: 'doc', doc: d, byRule: false });
             });
           }
           return out;
@@ -97587,7 +97906,7 @@
           rec250MigState.failed = failed.length;
           if (converted) { try { objSave(); } catch (e) {} }
           try {
-            localStorage.setItem('folio.bodymig.v250', JSON.stringify({ at: Date.now(), build: '20251128-295', runs: rec250MigState.runs, converted: rec250MigState.converted, failed: failed.length }));
+            localStorage.setItem('folio.bodymig.v250', JSON.stringify({ at: Date.now(), build: '20251128-296', runs: rec250MigState.runs, converted: rec250MigState.converted, failed: failed.length }));
           } catch (e) {}
           if (failed.length) rec250ShowBodyBanner(failed.length);
           else rec250HideBodyBanner();
@@ -98542,7 +98861,7 @@
         } catch (e) {}
         try { folio252Snap = JSON.parse(localStorage.getItem('folio252.syncsnap') || '{}') || {}; } catch (e) { folio252Snap = {}; }
         function folio252SaveMarker() {
-          try { localStorage.setItem('folio.migration.v252', JSON.stringify({ done: true, at: Date.now(), build: '20251128-295', folders: Object.keys(folio252Set) })); } catch (e) {}
+          try { localStorage.setItem('folio.migration.v252', JSON.stringify({ done: true, at: Date.now(), build: '20251128-296', folders: Object.keys(folio252Set) })); } catch (e) {}
         }
         function folio252SaveSnap() {
           try { localStorage.setItem('folio252.syncsnap', JSON.stringify(folio252Snap)); } catch (e) {}
