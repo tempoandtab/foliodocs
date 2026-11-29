@@ -25,7 +25,7 @@
          cached bundle can never ride along under fresh HTML
          — the menu stamp and the editor code can no longer
          silently disagree. Bump the ?v= value with this one. -->
-    <meta name="folio-build" content="20251128-294" />
+    <meta name="folio-build" content="20251128-295" />
     <title>FolioDocs</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2489,6 +2489,9 @@
       .doc-item, .folder-head { touch-action: pan-y; }
       .doc-item.drag-src, .folder.drag-src { opacity: 0.35; }
       .folder.drop-target > .folder-head { background: var(--active); box-shadow: inset 0 0 0 2px var(--accent); border-radius: 9px; }
+      /* Drop-on-a-record drags (build -295): the record row under
+         the pointer wears the folder target's own treatment. */
+      .doc-item.drop-rec-target { background: var(--active); box-shadow: inset 0 0 0 2px var(--accent); border-radius: 9px; }
       /* Folder reorder drags (build -51): the insertion boundary
          paints as an accent rule in the gap before / after the
          sibling it will land beside — never on a folder body,
@@ -14009,7 +14012,7 @@
           item(OBJ_SVG, findLinkedObject(d.id) ? 'Open linked record' : 'Create linked record', '', '', function () {
             closeFn();
             var lk = findLinkedObject(d.id) || createLinkedObject(d.id);
-            if (lk) openObjDetail(lk.scope, lk.rec);
+            if (lk) folioOpenObj295(lk.scope, lk.rec);
           });
           item(VAR_SVG, 'Variables…', '', hintFor('variables'), function () {
             closeFn();
@@ -25211,7 +25214,7 @@
               try { console.error('[FolioDocs migration -237] refused:', problems); } catch (e3) {}
               return false;
             }
-            var payload = { version: 3, build: '20251128-294', migratedAt: Date.now(), records: built.records, counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
+            var payload = { version: 3, build: '20251128-295', migratedAt: Date.now(), records: built.records, counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
             /* Build -241: persistence IS the chunked unify
                sequence (folioChunkedUnify241, in the -241 block
                below). The -239/-240 single-key persist wrote
@@ -25600,8 +25603,8 @@
         }
         function folioCommitUnify241(built, before, memberSum, diskPayload) {
           try {
-            localStorage.setItem(MIG_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251128-294', total: before.total, members: before.members }));
-            localStorage.setItem(RET_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251128-294', total: before.total, members: before.members }));
+            localStorage.setItem(MIG_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251128-295', total: before.total, members: before.members }));
+            localStorage.setItem(RET_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251128-295', total: before.total, members: before.members }));
           } catch (e) {
             folioUnifyState241 = { status: 'write-failed', detail: 'the unified store is whole on disk, but the completion markers could not be written — the next boot will finish the retirement from the saved store' };
             return false;
@@ -25618,7 +25621,7 @@
           } catch (e) {}
           folioDrain241 = null;
           folioRetired239 = true;
-          folioRegistry = { version: 3, build: '20251128-294', migratedAt: (diskPayload && diskPayload.migratedAt) || Date.now(), records: built.records, counts: { total: before.total, members: memberSum }, checksum: before.checksum, stores: { library: lib, objects: objStore } };
+          folioRegistry = { version: 3, build: '20251128-295', migratedAt: (diskPayload && diskPayload.migratedAt) || Date.now(), records: built.records, counts: { total: before.total, members: memberSum }, checksum: before.checksum, stores: { library: lib, objects: objStore } };
           folioUnifyState241 = { status: 'retired', detail: before.total + ' records, ' + memberSum + ' stored memberships' };
           folioRetireState239 = { status: 'retired', detail: folioUnifyState241.detail };
           folioClearStateBanner241();
@@ -25670,7 +25673,7 @@
             if (disk0 && disk0.version >= 3 && disk0.stores && disk0.counts && disk0.counts.total === before.total && disk0.counts.members === before.members && disk0.checksum === before.checksum) {
               return folioCommitUnify241(built, before, memberSum, disk0);
             }
-            var base = { version: 3, build: '20251128-294', chunked: true, recordsSlim: true, migratedAt: (folioRegistry && folioRegistry.migratedAt) || Date.now(), records: folioSlimRecords241(built.records), counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
+            var base = { version: 3, build: '20251128-295', chunked: true, recordsSlim: true, migratedAt: (folioRegistry && folioRegistry.migratedAt) || Date.now(), records: folioSlimRecords241(built.records), counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
             set = folioBuildChunkSet241(lib, objStore, base);
             journal = folioReadJournal241();
             if (!journal || journal.checksum !== before.checksum || !journal.done || typeof journal.done !== 'object') {
@@ -25776,7 +25779,7 @@
              restores the previous whole store rather than
              leaving a torn one. */
           var base = {
-            version: 3, build: '20251128-294', chunked: true, recordsSlim: true,
+            version: 3, build: '20251128-295', chunked: true, recordsSlim: true,
             migratedAt: (prev && prev.migratedAt) || Date.now(),
             records: folioSlimRecords241(built.records),
             counts: { total: built.records.length, members: memberSum },
@@ -27335,7 +27338,7 @@
             lastReg: function () { return folioLastRegSig270; },
           };
         } catch (e) {}
-        folioEvent270('boot', { route: 'build-270', outcome: 'SESSION-START', msg: 'build 20251128-294 · ' + folioEventsRestored270 + ' earlier event(s) restored from the previous session' + (folioEventsRestored270 ? ' — events above this line predate the last reload' : '') + ' · IndexedDB ' + (folioIDBSettled242 ? 'already settled' : 'not yet settled') + ' · degraded ' + (folioIDBDegraded253 ? 'yes' : 'no') });
+        folioEvent270('boot', { route: 'build-270', outcome: 'SESSION-START', msg: 'build 20251128-295 · ' + folioEventsRestored270 + ' earlier event(s) restored from the previous session' + (folioEventsRestored270 ? ' — events above this line predate the last reload' : '') + ' · IndexedDB ' + (folioIDBSettled242 ? 'already settled' : 'not yet settled') + ' · degraded ' + (folioIDBDegraded253 ? 'yes' : 'no') });
         /* ============================================================
            BUILD -271 — SESSION BINDING BY IDENTITY.
            What -270's session log proved on the owner's iPad:
@@ -27496,7 +27499,7 @@
         var folioIDBState242 = { status: 'pending', detail: '' };
         var folioIDBEstimate242 = null;
         function folioStamp242() {
-          try { return (typeof FOLIO_BUILD === 'string' && FOLIO_BUILD) ? FOLIO_BUILD : '20251128-294'; } catch (e) { return '20251128-294'; }
+          try { return (typeof FOLIO_BUILD === 'string' && FOLIO_BUILD) ? FOLIO_BUILD : '20251128-295'; } catch (e) { return '20251128-295'; }
         }
         function folioIDBMarkerParsed242() {
           if (folioIDBMarkerParsed242Cache) return folioIDBMarkerParsed242Cache;
@@ -29642,7 +29645,7 @@
             any = true;
             var f = objFindAny(p.value.oid);
             row(ownSec, f ? objHeadline(f.rec, null) : '(missing record)', p.name + ' → feeds “' + ownerFeedsOf(p) + '”', f ? 'Open' : null, f ? function () {
-              wsSelectObject(f.scope, f.rec.id);
+              folioOpenObj295(f.scope, f.rec);
             } : null);
           });
           /* Its linked object (WS5). */
@@ -29651,7 +29654,7 @@
             var lkSec = sec('Linked record');
             any = true;
             row(lkSec, lk.rec.name, 'One-time copy — its Record property points back here', 'Open linked record', function () {
-              wsSelectObject(lk.scope, lk.rec.id);
+              folioOpenObj295(lk.scope, lk.rec);
             });
           }
           if (!any) {
@@ -29785,7 +29788,7 @@
           lb.textContent = lk ? 'Open linked record' : 'Create linked record';
           lb.addEventListener('click', function () {
             var f2 = findLinkedObject(docId) || createLinkedObject(docId);
-            if (f2) wsSelectObject(f2.scope, f2.rec.id);
+            if (f2) folioOpenObj295(f2.scope, f2.rec);
           });
           sL.appendChild(lb);
           note(sL, lk
@@ -31175,8 +31178,12 @@
                  Members pane; the door opens that pane. */
               el.appendChild(chipPopItem('Open members…', false, function () {
                 chipClosePop(false);
-                if (typeof rec228OpenTab === 'function') {
-                  rec228OpenTab({ kind: 'obj', scope: f.scope, id: coll.id, homeDocId: d.id });
+                if (typeof folioOpenObj295 === 'function') {
+                  /* Build -295: the tab-opening rules (the call
+                     this replaces passed a ref where a record was
+                     expected, so the door never landed at all). */
+                  var crec295 = coll.__rec || (objFindAny(coll.id) || {}).rec;
+                  if (crec295) folioOpenObj295(f.scope, crec295);
                   setTimeout(function () { try { rec228SetMain('members'); } catch (e) {} }, 40);
                 } else {
                   openCollGrid({ cid: coll.id, cs: f.scope === 'global' ? 'g' : 'd' }, doc);
@@ -34512,7 +34519,7 @@
             lb226.textContent = lk226 ? 'Open linked record' : 'Create linked record';
             lb226.addEventListener('click', function () {
               var f3 = findLinkedObject(objWsCtx.docPageId) || createLinkedObject(objWsCtx.docPageId);
-              if (f3) wsSelectObject(f3.scope, f3.rec.id);
+              if (f3) folioOpenObj295(f3.scope, f3.rec);
             });
             bar.appendChild(lb226);
           }
@@ -34543,7 +34550,7 @@
               ob228.addEventListener('click', function () {
                 var tid228 = dp228.value;
                 closeObjWorkspaceForce();
-                openDoc(tid228, true);
+                folioOpenDoc295(tid228);
               });
               dl228.appendChild(ob228);
               bar.appendChild(dl228);
@@ -36319,7 +36326,7 @@
               open.type = 'button';
               open.className = 'btn-ghost';
               open.textContent = 'Open';
-              open.addEventListener('click', function (ev) { ev.stopPropagation(); if (entry.folderColl229) rec228OpenFolderTab(entry.folderId); else wsSelectObject(entry.scope, entry.rec.id); });
+              open.addEventListener('click', function (ev) { ev.stopPropagation(); if (entry.folderColl229) folioOpenFolder295(entry.folderId); else folioOpenObj295(entry.scope, entry.rec); });
               row.appendChild(open);
             }
             return row;
@@ -40397,7 +40404,7 @@
               open.type = 'button';
               open.className = 'btn-ghost';
               open.textContent = 'Open';
-              open.addEventListener('click', function () { closeObjDetail(); openDoc(p.value, true); });
+              open.addEventListener('click', function () { closeObjDetail(); folioOpenDoc295(p.value); });
               val.appendChild(open);
             } else if (objDoclinkPendingTitle(p.value)) {
               var mk = document.createElement('button');
@@ -40438,7 +40445,7 @@
                 open2.type = 'button';
                 open2.className = 'btn-ghost';
                 open2.textContent = 'Open';
-                open2.addEventListener('click', function () { openObjDetail(t.scope, t.rec); });
+                open2.addEventListener('click', function () { folioOpenObj295(t.scope, t.rec); });
                 val.appendChild(open2);
               }
             }
@@ -40470,7 +40477,7 @@
               copen.type = 'button';
               copen.className = 'btn-ghost';
               copen.textContent = 'Open';
-              copen.addEventListener('click', function () { openObjDetail(entry.scope, entry.rec); });
+              copen.addEventListener('click', function () { folioOpenObj295(entry.scope, entry.rec); });
               crow.appendChild(copen);
               var crm = document.createElement('button');
               crm.type = 'button';
@@ -47160,9 +47167,19 @@
            -291 leave-taking unchanged. */
         function cgEditRecordFromGrid(entry) {
           var scope = entry.scope, rec = entry.rec;
-          var hostId291 = cgCloseGridForOpen291();
-          openObjEdit(scope, rec);
-          cgLandGridOpenTarget291(rec.id, hostId291);
+          /* Build -295: the grid's Open record is a TAB open now
+             (the tab-opening spec). The -291 landing — which
+             seated the target's editor inside the HOST
+             collection's tab, leaving the host's workspace
+             context (rail, panes) live behind it — is superseded:
+             the grid is dismissed with the same -291 leave-taking,
+             then the current tab BECOMES the opened record's tab,
+             rail glances and every pane its own. The host is
+             reachable again only through Back or its own tab.
+             cgLandGridOpenTarget291 retires with the landing it
+             served. */
+          cgCloseGridForOpen291();
+          folioOpenObj295(scope, rec);
         }
         /* Build -288: will the ROW right-click binding
            (below) act on this event? The cell-menu binding
@@ -52189,8 +52206,136 @@
           persist(true);
           renderDocList();
         }
+        /* ============================================================
+           Build -295: DROP A RECORD ON A RECORD (the owner's ask:
+           drag a record onto another record to add it as a member
+           of the record it was dropped on — with his refinement,
+           which governs: a record currently homed at ROOT is
+           re-homed into the drop target instead).
+
+           folioFileDraggedInto295 is the whole write path, and it
+           makes ONLY the two stored changes the feature allows:
+           the membership entry added to the target's member list,
+           and the home of a root-homed dragged record. The target
+           list is the record's canonical Members property; a lone
+           collection property under another name (a Series
+           record's Books list) is that record's member list; with
+           no collection property at all, a Members property is
+           created, the standing auto-add rule. Dedupe runs through
+           the -293 shared identity test, so a member held under
+           any identity spelling (a redirect loser, the record's
+           other face) blocks a duplicate; a record already homed
+           in the target is likewise a no-op. A root re-home is
+           refused when the target sits inside the dragged record's
+           own home subtree (no home cycles) — the drop then falls
+           through to a stored membership add, which sidebar
+           nesting already keeps cycle-safe. Documents have no
+           object-home slot in this data model (a document's home
+           is a folder or root), so a document's filing into a
+           record is the stored synthetic entry the app's own
+           Add-to-a-collection door writes (-227) — that entry IS
+           the document's place in the record, root-homed or not,
+           and the document's folder home is never rewritten here.
+           ============================================================ */
+        function folioMemberProp295(B) {
+          var colls = (B.props || []).filter(function (pp) { return pp.type === 'coll' && pp.smart !== true; });
+          var named = null;
+          colls.forEach(function (pp) { if (pp.name === 'Members' && !named) named = pp; });
+          if (named) return named;
+          if (colls.length === 1) return colls[0];
+          var canon = null;
+          try { canon = collMembersPropOf(B); } catch (e) {}
+          if (canon && canon.smart !== true) return canon;
+          if (colls.length) return colls[0];
+          if (!Array.isArray(B.props)) B.props = [];
+          var np = { id: objNewId('p'), name: 'Members', type: 'coll', show: true, value: [] };
+          B.props.push(np);
+          return np;
+        }
+        function folioObjSubtreeHas295(rootId, seekId) {
+          var seen = {};
+          var queue = [rootId];
+          seen[rootId] = true;
+          while (queue.length) {
+            var cur = queue.shift();
+            var kids = (objStore.globals || []).filter(function (r) { return r.home === 'obj:' + cur; });
+            for (var i = 0; i < kids.length; i++) {
+              if (kids[i].id === seekId) return true;
+              if (!seen[kids[i].id]) { seen[kids[i].id] = true; queue.push(kids[i].id); }
+            }
+          }
+          return false;
+        }
+        function folioFileDraggedInto295(kind, aid, refB, B) {
+          var A = null, aScope = null, aDoc = null;
+          if (kind === 'doc') {
+            aDoc = lib.docs.find(function (x) { return x.id === aid; });
+            if (!aDoc) return false;
+          } else {
+            var f = objFindAny(aid);
+            if (!f || !f.rec) return false;
+            A = f.rec; aScope = f.scope;
+            if (A === B) return false;
+          }
+          var idSet = null;
+          try { idSet = folioSubjectIdSet293([aid]); } catch (e) {}
+          function entryHit(m) { return idSet ? idSet.entryHit(m) : !!(m && m.oid === aid); }
+          function aName() { return kind === 'doc' ? (aDoc.title || 'Untitled') : objHeadline(A, null); }
+          /* Already homed in the target: the drop changes nothing. */
+          if (kind === 'obj' && aScope === 'global' && A.home === 'obj:' + B.id) return false;
+          /* Already a stored member of the target, under any
+             identity spelling, in any of its lists: never a
+             duplicate entry. */
+          var storedProps = (B.props || []).filter(function (pp) { return pp.type === 'coll' && pp.smart !== true; });
+          var already = storedProps.some(function (pp) {
+            return (Array.isArray(pp.value) ? pp.value : []).some(entryHit);
+          });
+          var atRoot = kind === 'doc' ? !aDoc.folderId : (aScope === 'global' && !A.home);
+          if (atRoot && !already && kind === 'obj' && aScope === 'global') {
+            if (!folioObjSubtreeHas295(aid, B.id)) {
+              A.home = 'obj:' + B.id;
+              objSave();
+              try { folioToast('\u201C' + aName() + '\u201D now lives in \u201C' + objHeadline(B, null) + '\u201D.'); } catch (e) {}
+              return true;
+            }
+            /* The target sits inside the dragged record's own
+               subtree: re-homing would cycle, so the drop falls
+               through to the stored membership add below. */
+          }
+          if (already) {
+            try { folioToast('\u201C' + aName() + '\u201D is already a member of \u201C' + objHeadline(B, null) + '\u201D.'); } catch (e) {}
+            return false;
+          }
+          var prop = folioMemberProp295(B);
+          if (!prop) return false;
+          if (!Array.isArray(prop.value)) prop.value = [];
+          if (prop.value.some(entryHit)) return false;
+          if (kind === 'doc') {
+            var smartHome = null;
+            try { smartHome = docSmartHome227(aid); } catch (e) {}
+            prop.value.push({ oid: smartSyntheticOid(smartHome || B.id, aid), s: 's' });
+          } else {
+            prop.value.push({ oid: aid, s: aScope === 'global' ? 'g' : 'd' });
+          }
+          objSave();
+          try { folioToast('\u201C' + aName() + '\u201D added to \u201C' + objHeadline(B, null) + '\u201D.'); } catch (e) {}
+          return true;
+        }
+        function folioDropOnRecord295(drag) {
+          var t = drag.recTarget295;
+          if (!t || !t.rec) return;
+          var ids = (drag.kind === 'doc' && drag.ids && drag.ids.length > 1) ? drag.ids : [drag.id];
+          ids.forEach(function (aid) { folioFileDraggedInto295(drag.kind, aid, t.ref, t.rec); });
+          /* The sidebar re-renders at once: the target's member
+             nesting and count, and the dragged record's new place
+             under it, are the drop's receipt. */
+          try { renderDocList(); } catch (e) {}
+          try { renderObjWsList(); } catch (e) {}
+          try { if (typeof rec228PaintRail === 'function') rec228PaintRail(); } catch (e) {}
+        }
         function clearDropHighlights() {
           docListEl.querySelectorAll('.folder.drop-target, .folder.drop-before, .folder.drop-after').forEach(function (el) { el.classList.remove('drop-target', 'drop-before', 'drop-after'); });
+          docListEl.querySelectorAll('.doc-item.drop-rec-target').forEach(function (el) { el.classList.remove('drop-rec-target'); });
           docListEl.classList.remove('drop-root');
         }
         function folderWrapHead(wrap) {
@@ -52221,7 +52366,8 @@
           if (drag.active) {
             lastDragEndAt = Date.now();
             if (commit && drag.hasTarget) {
-              if (drag.kind === 'doc') {
+              if (drag.recTarget295) folioDropOnRecord295(drag);
+              else if (drag.kind === 'doc') {
                 if (drag.ids && drag.ids.length > 1) moveDocsToFolder(drag.ids, drag.targetId);
                 else moveDocToFolder(drag.id, drag.targetId);
               }
@@ -52367,6 +52513,36 @@
             else if (drag.hasTarget && rootZone) docListEl.classList.add('drop-root');
             return;
           }
+          /* Build -295: a record ROW under the pointer is a
+             drop-on-a-record target, ahead of the folder filing
+             below — the row is the innermost named thing, while a
+             collection's expanded member AREA (not a row) keeps
+             the filing meaning it has today. A row naming the
+             dragged record itself is no target at all: a
+             self-drop changes nothing, and must not fall through
+             to the filing beneath it. */
+          drag.recTarget295 = null;
+          if (drag.kind === 'doc' || drag.kind === 'obj') {
+            var recRow295 = under && under.closest ? under.closest('.rec228-obj-row') : null;
+            if (recRow295 && docListEl.contains(recRow295)) {
+              var ref295 = null, trec295 = null;
+              try { ref295 = tabObjRefOf228({ docId: recRow295.getAttribute('data-rec-tab') }); } catch (e) {}
+              if (ref295 && ref295.kind === 'obj') { try { trec295 = rec228Resolve(ref295); } catch (e) {} }
+              if (trec295) {
+                clearDropHighlights();
+                if (drag.kind === 'obj' && drag.id === trec295.id) {
+                  drag.hasTarget = false;
+                  drag.targetId = null;
+                } else {
+                  drag.recTarget295 = { ref: ref295, rec: trec295 };
+                  drag.hasTarget = true;
+                  drag.targetId = null;
+                  recRow295.classList.add('drop-rec-target');
+                }
+                return;
+              }
+            }
+          }
           if (folderWrap && docListEl.contains(folderWrap)) {
             targetId = folderWrap.getAttribute('data-folder-id');
             valid = drag.kind === 'doc' || drag.kind === 'obj' || folderSubtreeIds(drag.id).indexOf(targetId) === -1;
@@ -52503,9 +52679,12 @@
             if (Date.now() - lastDragEndAt < 500) return; // a drag just ended on this row
             if (Date.now() - docLongPressAt < 400) return; // the long-press already opened the menu
             if (selectMode) { toggleDocSelected(d.id); return; }
-            if (ev && (ev.metaKey || ev.ctrlKey)) { toggleDocSelected(d.id); return; }
-            if (ev && ev.shiftKey) { openDocInNewTab(d.id); return; }
-            openDoc(d.id, true);
+            /* Build -295: \u2318/Ctrl-click opens in a NEW tab (the
+               tab-opening spec) \u2014 selection keeps its own doors:
+               Select mode above and the checkboxes it paints. */
+            if (ev && (ev.metaKey || ev.ctrlKey)) { folioOpenDoc295(d.id, { newTab: true }); return; }
+            if (ev && ev.shiftKey) { folioOpenDoc295(d.id, { newTab: true }); return; }
+            folioOpenDoc295(d.id);
           });
           btn.addEventListener('contextmenu', function (ev) {
             ev.preventDefault();
@@ -52513,7 +52692,7 @@
             openDocMenu(d.id, btn, ev.clientX, ev.clientY);
           });
           btn.addEventListener('auxclick', function (ev) {
-            if (ev.button === 1) { ev.preventDefault(); openDocInNewTab(d.id); }
+            if (ev.button === 1) { ev.preventDefault(); folioOpenDoc295(d.id, { newTab: true }); }
           });
           var docLpTimer = null;
           btn.addEventListener('pointerdown', function (ev) {
@@ -52638,15 +52817,18 @@
             });
             head.appendChild(menuBtn);
           }
-          head.addEventListener('click', function () {
+          head.addEventListener('click', function (ev) {
             if (renamingFolderId === f.id) return;
             if (Date.now() - lastDragEndAt < 500) return; // a drag just ended on this row
             if (Date.now() - folderLongPressAt < 400) return; // the long-press already opened the menu
             /* Build -230 (WS4): clicking a collection opens it
                as a tab in the editor, like every other record —
                never as a panel that replaces the editor shell.
-               Expansion lives on the arrow (above). */
-            rec228OpenFolderTab(f.id);
+                Expansion lives on the arrow (above). Build
+               -295: the click routes through the tab-opening
+               rules (folioOpenFolder295); \u2318/Ctrl-click opens
+               the collection in a new tab. */
+            folioOpenFolder295(f.id, { newTab: !!(ev && (ev.metaKey || ev.ctrlKey)) });
           });
           head.addEventListener('contextmenu', function (ev) {
             if (renamingFolderId === f.id) return;
@@ -60115,6 +60297,228 @@
           tabPersist();
           tabRender();
           tabEnsureVisible(id, true);
+        }
+        /* ============================================================
+           Build -295: TAB OPENING (the owner's spec) — "Set default
+           back to open records in same tab, with command enter and
+           command click on records opening in new tab. Keep the
+           whole no duplicate records in tabs thing so if you open
+           a record and it already has a tab switch to that tab —
+           and when this happens the back button navigates back to
+           the tab you just left."
+
+           Every "open a record" door routes through the three
+           folioOpen*295 doors below, which is what makes the rules
+           uniform:
+
+           - DEFAULT: the CURRENT tab's record becomes the opened
+             record — same tab, new record, position and group
+             kept, and the WHOLE workspace context goes with it:
+             the tab's record, the title, the rail's glances and
+             every pane are the opened record's own. Nothing of a
+             host collection's context stays live behind it (the
+             -291 grid landing, which seated the target's editor
+             inside the host's tab, is superseded). Template tabs
+             are the one exception the spec carves out: a record
+             opened over a template tab takes its own tab instead —
+             the template tab itself is never converted.
+           - COMMAND (⌘/Ctrl-click, ⌘Enter, middle-click): a NEW
+             tab — unless the record already has one, because…
+           - NO DUPLICATES, EVER: a record with a tab is switched
+             to, with or without the Command modifier.
+           - A switch to an already-open record's tab registers as
+             a navigation: folioHist295 below is the tab-visit
+             history the topbar Back/Forward consult first while a
+             switch is the freshest navigation, so Back returns to
+             the tab just left and Forward redoes the switch.
+             Ordinary same-tab record changes keep behaving as
+             navigation through the per-tab document history
+             exactly as they do today; the visit history only ever
+             names tabs that still exist, so a converted or closed
+             tab is skipped, never landed on.
+           ============================================================ */
+        var folioHist295Stack = [];
+        var folioHist295Idx = -1;
+        var folioHist295Pending = false;
+        var folioHist295Trav = false;
+        function folioHist295Live(tabId) { return !!tabId && tabIndexOf(tabId) !== -1; }
+        function folioHist295Can(dir) {
+          for (var i = folioHist295Idx + dir; i >= 0 && i < folioHist295Stack.length; i += dir) {
+            var t = folioHist295Stack[i];
+            if (folioHist295Live(t) && t !== tabActiveId) return true;
+          }
+          return false;
+        }
+        function folioHist295Paint() {
+          var b = document.getElementById('navBackBtn');
+          var f = document.getElementById('navForwardBtn');
+          if (b && folioHist295Can(-1)) b.disabled = false;
+          if (f && folioHist295Can(1)) f.disabled = false;
+        }
+        /* Record an open-driven arrival at toId from fromId. The
+           visit stack names the tab just left first when it is
+           empty, so Back has somewhere to land; arrivals are
+           deduplicated against the pointer's resting entry. */
+        function folioHist295Note(fromId, toId) {
+          if (!toId || fromId === toId || folioHist295Trav) return;
+          if (folioHist295Idx < 0) {
+            if (fromId && folioHist295Live(fromId)) { folioHist295Stack.push(fromId); folioHist295Idx = 0; }
+          } else if (folioHist295Stack[folioHist295Idx] !== fromId && folioHist295Stack[folioHist295Idx] !== toId && fromId && folioHist295Live(fromId)) {
+            folioHist295Stack = folioHist295Stack.slice(0, folioHist295Idx + 1);
+            folioHist295Stack.push(fromId);
+            folioHist295Idx = folioHist295Stack.length - 1;
+          }
+          if (folioHist295Stack[folioHist295Idx] === toId) { folioHist295Pending = true; folioHist295Paint(); return; }
+          folioHist295Stack = folioHist295Stack.slice(0, folioHist295Idx + 1);
+          folioHist295Stack.push(toId);
+          while (folioHist295Stack.length > 50) folioHist295Stack.shift();
+          folioHist295Idx = folioHist295Stack.length - 1;
+          folioHist295Pending = true;
+          folioHist295Paint();
+        }
+        /* A plain in-tab landing (the tab kept its identity; its
+           record changed): the visit stack's resting entry follows
+           the rename when it named the old record, and the switch
+           is spent — Back belongs to the document history again. */
+        function folioHist295DocLanded(fromId, toId) {
+          if (fromId && toId && fromId !== toId && folioHist295Idx >= 0 && folioHist295Stack[folioHist295Idx] === fromId && tabIndexOf(fromId) === -1) {
+            folioHist295Stack[folioHist295Idx] = toId;
+          }
+          folioHist295Pending = false;
+          folioHist295Paint();
+        }
+        function folioHist295Step(dir) {
+          for (var i = folioHist295Idx + dir; i >= 0 && i < folioHist295Stack.length; i += dir) {
+            var t = folioHist295Stack[i];
+            if (!folioHist295Live(t) || t === tabActiveId) continue;
+            folioHist295Idx = i;
+            folioHist295Trav = true;
+            try { activateTab(t, true); } catch (e) {}
+            folioHist295Trav = false;
+            folioHist295Pending = true;
+            folioHist295Paint();
+            return true;
+          }
+          return false;
+        }
+        /* Back/Forward: a fresh tab switch outranks the document
+           history (the spec's rule); otherwise the document
+           history steps as it always has, and the visit history
+           is the fallback when it cannot. The buttons' enabled
+           state unions both histories. */
+        var folioOrigNavBack295 = navBack;
+        var folioOrigNavForward295 = navForward;
+        var folioOrigNavPaint295 = navPaint;
+        navBack = function () {
+          if (folioHist295Pending && folioHist295Step(-1)) return;
+          if (navHasLive(-1)) { folioHist295Pending = false; folioOrigNavBack295(); folioHist295Paint(); return; }
+          if (folioHist295Step(-1)) return;
+          folioOrigNavBack295();
+          folioHist295Paint();
+        };
+        navForward = function () {
+          if (navHasLive(1)) { folioHist295Pending = false; folioOrigNavForward295(); folioHist295Paint(); return; }
+          if (folioHist295Step(1)) return;
+          folioOrigNavForward295();
+          folioHist295Paint();
+        };
+        navPaint = function () { folioOrigNavPaint295(); folioHist295Paint(); };
+        /* The document door. Default: openDoc's own landing —
+           a tabbed document is jumped to, a document tab is
+           converted in place, a template tab is never converted —
+           plus the one case openDoc's -228 treatment files under
+           a NEW tab: a document opened while an OBJECT tab holds
+           the stage. The spec's default converts that tab too:
+           the record is renamed first, and openDoc's landing
+           adopts it, so the tab keeps its position and group and
+           the stage retires (openDoc does that itself). */
+        function folioOpenDoc295(id, opts) {
+          opts = opts || {};
+          var focus = opts.focus !== false;
+          var doc = lib.docs.find(function (d) { return d.id === id; });
+          if (!doc) return;
+          var from295 = (typeof tabActiveId !== 'undefined') ? tabActiveId : null;
+          if (opts.newTab) { openDocInNewTab(id); folioHist295Note(from295, id); return; }
+          var activeRec = null;
+          try { activeRec = tabRecord(tabActiveId); } catch (e) {}
+          var tplBusy = (typeof tplEditingId !== 'undefined' && !!tplEditingId);
+          if (folioTabsReady && activeRec && !tplBusy && typeof tabRecIsObj228 === 'function' && tabRecIsObj228(activeRec) && tabIndexOf(id) === -1) {
+            activeRec.docId = id;
+            activeRec.nav = { stack: [id], idx: 0 };
+            openDoc(id, focus);
+            folioHist295Note(from295, id);
+            return;
+          }
+          openDoc(id, focus);
+          if (from295 && from295 !== id && tabActiveId === id && tabIndexOf(from295) !== -1) folioHist295Note(from295, id);
+          else folioHist295DocLanded(from295, id);
+        }
+        /* The record door (objects, both scopes). rec228OpenTab
+           stays the new-tab primitive ("Open as tab" keeps its
+           name's meaning); the default open converts the current
+           tab in place — mutate the active record to the target's
+           tab id, then let activateTab's object branch seat it:
+           rec228ShowRecord applies the record's remembered pane
+           and binds the rail to the record itself. */
+        function folioOpenObj295(scope, rec, opts) {
+          if (!rec) return;
+          opts = opts || {};
+          var ref = { kind: 'obj', scope: scope, id: rec.id, homeDocId: scope === 'doc' ? objHomeKeyOf(rec.id) : null };
+          var tabId = rec228TabIdFor(ref);
+          if (!folioTabsReady) { rec228OpenTab(scope, rec); return; }
+          var from295 = tabActiveId;
+          try { if (objWsInplace228) { rec234HoldWsFallback = true; closeObjWorkspaceForce(); } } catch (e) {}
+          if (tabIndexOf(tabId) !== -1) {
+            if (tabId !== tabActiveId) { activateTab(tabId, true); folioHist295Note(from295, tabId); }
+            else { try { rec228ShowRecord(ref); } catch (e) {} }
+            return;
+          }
+          var activeRec = null;
+          try { activeRec = tabRecord(tabActiveId); } catch (e) {}
+          var tplActive = !!(activeRec && typeof tabRecIsTpl === 'function' && tabRecIsTpl(activeRec));
+          if (!opts.newTab && activeRec && !tplActive && !tabPendingFill) {
+            activeRec.docId = tabId;
+            activeRec.nav = { stack: [tabId], idx: 0 };
+            activateTab(tabId, true);
+            folioHist295Note(from295, tabId);
+            return;
+          }
+          rec228OpenTab(scope, rec);
+          folioHist295Note(from295, tabId);
+        }
+        /* The collection (folder) door: same rules, folder tabs. */
+        function folioOpenFolder295(folderId, opts) {
+          opts = opts || {};
+          if (!folioTabsReady) { rec228OpenFolderTab(folderId); return; }
+          /* Build -252's route unification: a folder with a
+             materialized collection record IS that record (the
+             twin carries the folder's own id, and its tab is the
+             obj:g: tab) — the object door governs it, so the
+             already-tabbed test and the conversion use the tab
+             identity the app itself uses. Only a folder with no
+             twin takes the obj:f: path below. */
+          var twin252 = null;
+          try { twin252 = (typeof folio252FolderRec === 'function') ? folio252FolderRec(folderId) : null; } catch (e) {}
+          if (twin252) { folioOpenObj295('global', twin252, opts); return; }
+          var tabId = 'obj:f:' + folderId;
+          var from295 = tabActiveId;
+          try { if (objWsInplace228) { rec234HoldWsFallback = true; closeObjWorkspaceForce(); } } catch (e) {}
+          if (tabIndexOf(tabId) !== -1) {
+            if (tabId !== tabActiveId) { activateTab(tabId, true); folioHist295Note(from295, tabId); }
+            return;
+          }
+          var activeRec = null;
+          try { activeRec = tabRecord(tabActiveId); } catch (e) {}
+          var tplActive = !!(activeRec && typeof tabRecIsTpl === 'function' && tabRecIsTpl(activeRec));
+          if (!opts.newTab && activeRec && !tplActive && !tabPendingFill) {
+            activeRec.docId = tabId;
+            activeRec.nav = { stack: [tabId], idx: 0 };
+            activateTab(tabId, true);
+            folioHist295Note(from295, tabId);
+            return;
+          }
+          rec228OpenFolderTab(folderId);
+          folioHist295Note(from295, tabId);
         }
         function closeTab(id) {
           var i = tabIndexOf(id);
@@ -74596,7 +75000,7 @@
         }
         function uniWriteMarker237() {
           if (!sb || !sbUser) return Promise.resolve(false);
-          var row = { key: UNI_SYNC_KEY237, data: { unified: true, build: '20251128-294', at: Date.now() }, updated_at: new Date().toISOString() };
+          var row = { key: UNI_SYNC_KEY237, data: { unified: true, build: '20251128-295', at: Date.now() }, updated_at: new Date().toISOString() };
           return Promise.resolve(sb.from('theme_styles').upsert(row, { onConflict: 'key' })).then(function (r) {
             return !(r && r.error);
           }).catch(function () { return false; });
@@ -78720,7 +79124,7 @@
               if (nLib239.tagMeta && typeof nLib239.tagMeta === 'object') Object.keys(nLib239.tagMeta).forEach(function (k) { if (nLib239.tagMeta[k] && typeof nLib239.tagMeta[k] === 'object') nLib239.tagMeta[k].updated = now; });
               if (newRec239.stores.objects && typeof newRec239.stores.objects.updated === 'number') newRec239.stores.objects.updated = now;
               if (newRecChunked241) {
-                var baseN241 = { version: 3, build: newRec239.build || '20251128-294', chunked: true, recordsSlim: true, migratedAt: newRec239.migratedAt || now, records: newRec239.records, counts: newRec239.counts, checksum: newRec239.checksum };
+                var baseN241 = { version: 3, build: newRec239.build || '20251128-295', chunked: true, recordsSlim: true, migratedAt: newRec239.migratedAt || now, records: newRec239.records, counts: newRec239.counts, checksum: newRec239.checksum };
                 var setN241 = folioBuildChunkSet241(newRec239.stores.library, newRec239.stores.objects, baseN241);
                 Object.keys(newStorage).forEach(function (k) { if (k.indexOf(REC_KEY + '.k') === 0 || k.indexOf(REC_KEY + '.g') === 0) delete newStorage[k]; });
                 setN241.chunks.forEach(function (c) { newStorage[c.key] = c.value; });
@@ -90491,13 +90895,13 @@
             sub: snippet || '',
             hint: f ? omniFolderPath(f, true) : '',
             run: function () {
-              if (forTab) { omniNewTab = false; openDocInNewTab(d.id); }
-              else openDoc(d.id, true);
+              if (forTab) { omniNewTab = false; folioOpenDoc295(d.id, { newTab: true }); }
+              else folioOpenDoc295(d.id);
             },
             /* Build -113: ⌘Enter's door — the existing
                one-tab-per-doc new-tab path (an already-open
                doc simply activates its tab). */
-            runInNewTab: function () { openDocInNewTab(d.id); }
+            runInNewTab: function () { folioOpenDoc295(d.id, { newTab: true }); }
           };
         }
         function omniCreateEntry(title) {
@@ -90564,8 +90968,8 @@
             label: objHeadline(rec, homeDoc) || 'Record',
             sub: '',
             hint: rec.kind || (objWsCollProps(rec.props).length ? 'Collection' : 'Record'),
-            run: function () { rec228OpenTab(scope, rec); },
-            runInNewTab: function () { rec228OpenTab(scope, rec); }
+            run: function () { folioOpenObj295(scope, rec); },
+            runInNewTab: function () { folioOpenObj295(scope, rec, { newTab: true }); }
           };
         }
         function omniTagEntry(t) {
@@ -92102,9 +92506,9 @@
             openFolderMenu(f.id, menuBtn);
           });
           btn.appendChild(menuBtn);
-          btn.addEventListener('click', function () {
+          btn.addEventListener('click', function (ev) {
             if (Date.now() - lastDragEndAt < 500) return;
-            rec228OpenFolderTab(f.id);
+            folioOpenFolder295(f.id, { newTab: !!(ev && (ev.metaKey || ev.ctrlKey)) });
           });
           btn.addEventListener('contextmenu', function (ev) {
             ev.preventDefault();
@@ -92179,9 +92583,16 @@
             rec228ObjMenu(menuBtn, rec);
           });
           btn.appendChild(menuBtn);
-          btn.addEventListener('click', function () {
+          btn.addEventListener('click', function (ev) {
             if (Date.now() - lastDragEndAt < 500) return; // a drag just ended on this row
-            rec228OpenTab(scope, rec);
+            /* Build -295: the tab-opening rules \u2014 a plain click
+               converts the current tab (or switches to this
+               record's own tab); \u2318/Ctrl/Shift-click opens a
+               new tab. */
+            folioOpenObj295(scope, rec, { newTab: !!(ev && (ev.metaKey || ev.ctrlKey || ev.shiftKey)) });
+          });
+          btn.addEventListener('auxclick', function (ev) {
+            if (ev.button === 1) { ev.preventDefault(); folioOpenObj295(scope, rec, { newTab: true }); }
           });
           btn.addEventListener('contextmenu', function (ev) {
             ev.preventDefault();
@@ -94116,7 +94527,7 @@
           if (typeof bp.value === 'string') {
             var d = lib.docs.find(function (x) { return x.id === bp.value; });
             if (!d) return null;
-            return { kind: 'doc', doc: d, name: d.title || 'Untitled', open: function () { openDoc(d.id, true); } };
+            return { kind: 'doc', doc: d, name: d.title || 'Untitled', open: function () { folioOpenDoc295(d.id); } };
           }
           if (typeof bp.value === 'object' && bp.value.oid) {
             var seen = {};
@@ -94130,7 +94541,7 @@
               if (typeof nb.value === 'string') {
                 var dd = lib.docs.find(function (x) { return x.id === nb.value; });
                 if (!dd) break;
-                return { kind: 'doc', doc: dd, name: dd.title || 'Untitled', open: function () { openDoc(dd.id, true); } };
+                return { kind: 'doc', doc: dd, name: dd.title || 'Untitled', open: function () { folioOpenDoc295(dd.id); } };
               }
               var nx = rec231BodyTargetObj(nb);
               if (!nx) break;
@@ -94140,7 +94551,7 @@
             var f = objFindAny(cur.id);
             var scope = f ? f.scope : 'global';
             var targetRec = cur;
-            return { kind: 'obj', rec: targetRec, scope: scope, name: objHeadline(targetRec, null), open: function () { rec228OpenTab(scope, targetRec); } };
+            return { kind: 'obj', rec: targetRec, scope: scope, name: objHeadline(targetRec, null), open: function () { folioOpenObj295(scope, targetRec); } };
           }
           return null;
         }
@@ -94920,9 +95331,11 @@
         }
         function rec231OpenRef(ref) {
           if (!ref) return;
-          if (ref.kind === 'folder') { rec228OpenFolderTab(ref.id); return; }
+          /* Build -295: the stage's open doors are tab opens
+             like every other door. */
+          if (ref.kind === 'folder') { folioOpenFolder295(ref.id); return; }
           var rec = rec228Resolve(ref);
-          if (rec) rec228OpenTab(ref.scope, rec);
+          if (rec) folioOpenObj295(ref.scope, rec);
         }
         function rec231ShowMemberships(ctx) {
           var pane = rec231StagePane(ctx, 'Memberships');
@@ -95471,7 +95884,7 @@
             ob.type = 'button';
             ob.className = 'btn-ghost';
             ob.textContent = 'Open';
-            ob.addEventListener('click', function () { wsSelectObject('doc', r.id); });
+            ob.addEventListener('click', function () { folioOpenObj295('doc', r); });
             row.appendChild(ob);
             var pb = document.createElement('button');
             pb.type = 'button';
@@ -95888,7 +96301,7 @@
               var fw = fhead.closest('.folder');
               var fid = fw ? fw.getAttribute('data-folder-id') : null;
               if (fid) {
-                rec228OpenFolderTab(fid);
+                folioOpenFolder295(fid);
                 setTimeout(function () { try { rec228SetMain('members'); } catch (e) {} }, 40);
               }
               return;
@@ -97174,7 +97587,7 @@
           rec250MigState.failed = failed.length;
           if (converted) { try { objSave(); } catch (e) {} }
           try {
-            localStorage.setItem('folio.bodymig.v250', JSON.stringify({ at: Date.now(), build: '20251128-294', runs: rec250MigState.runs, converted: rec250MigState.converted, failed: failed.length }));
+            localStorage.setItem('folio.bodymig.v250', JSON.stringify({ at: Date.now(), build: '20251128-295', runs: rec250MigState.runs, converted: rec250MigState.converted, failed: failed.length }));
           } catch (e) {}
           if (failed.length) rec250ShowBodyBanner(failed.length);
           else rec250HideBodyBanner();
@@ -98129,7 +98542,7 @@
         } catch (e) {}
         try { folio252Snap = JSON.parse(localStorage.getItem('folio252.syncsnap') || '{}') || {}; } catch (e) { folio252Snap = {}; }
         function folio252SaveMarker() {
-          try { localStorage.setItem('folio.migration.v252', JSON.stringify({ done: true, at: Date.now(), build: '20251128-294', folders: Object.keys(folio252Set) })); } catch (e) {}
+          try { localStorage.setItem('folio.migration.v252', JSON.stringify({ done: true, at: Date.now(), build: '20251128-295', folders: Object.keys(folio252Set) })); } catch (e) {}
         }
         function folio252SaveSnap() {
           try { localStorage.setItem('folio252.syncsnap', JSON.stringify(folio252Snap)); } catch (e) {}
