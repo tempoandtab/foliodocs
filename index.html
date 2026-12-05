@@ -25,7 +25,7 @@
          cached bundle can never ride along under fresh HTML
          — the menu stamp and the editor code can no longer
          silently disagree. Bump the ?v= value with this one. -->
-    <meta name="folio-build" content="20251204-333" />
+    <meta name="folio-build" content="20251204-334" />
     <title>FolioDocs</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2514,8 +2514,12 @@
         padding: 4px 6px 4px 2px; border-radius: 9px; min-height: 38px; cursor: pointer;
       }
       .folder-head:hover { background: var(--hover); }
+      /* Build -334 (Item 4): same full-height hit strip as
+         .rec230-chev — the folder caret stretches to the
+         head's full height at 32px wide; the 13px glyph is
+         unchanged and stays centred. */
       .folder-toggle {
-        width: 24px; height: 30px; flex: 0 0 auto;
+        width: 32px; height: auto; align-self: stretch; flex: 0 0 auto;
         display: inline-flex; align-items: center; justify-content: center; color: var(--ink-3);
       }
       .folder-toggle svg { transition: transform 0.15s ease; }
@@ -5323,15 +5327,23 @@
          an open document's, in every tree place it appears. */
       .rec230-members { margin: 1px 0 3px 14px; padding-left: 6px; border-left: 1px solid var(--line); }
       .rec230-members .doc-item { width: 100%; }
+      /* Build -334 (Item 4): the caret's HIT AREA covers the
+         full height of the row it rides on, at a comfortable
+         30px width — the glyph itself is unchanged (12px,
+         centred in the strip by the flex centring below);
+         only the tappable strip grew. align-self: stretch
+         inside the (now stretch-aligned) rowline is what
+         makes the strip full-height; the rest of the row —
+         the record button, its menu button — is untouched. */
       .rec230-chev {
-        flex: 0 0 auto; width: 20px; height: 20px; border: none; border-radius: 6px;
+        flex: 0 0 auto; width: 30px; height: auto; min-height: 42px; align-self: stretch; border: none; border-radius: 8px;
         background: transparent; color: var(--ink-3); cursor: pointer; padding: 0;
         display: inline-flex; align-items: center; justify-content: center;
       }
       .rec230-chev:hover { background: var(--hover); color: var(--ink); }
       .rec230-chev svg { transition: transform 0.15s ease; }
       .rec230-chev.is-closed svg { transform: rotate(-90deg); }
-      .rec230-coll-rowline { display: flex; align-items: center; }
+      .rec230-coll-rowline { display: flex; align-items: stretch; }
       .rec230-coll-rowline > .doc-item { flex: 1 1 auto; min-width: 0; }
       .folder-head.current { background: var(--active); color: var(--ink); border-radius: 8px; }
       .rec-rail228-head {
@@ -5527,7 +5539,12 @@
          Members header and add controls, above the dashed
          separator, and the Rule sources section holds only
          its editor plus members that arrive by rule alone. */
-      .obj-ws-members-sec > .rec228-hyb-sec { order: 3; }
+      .obj-ws-members-sec > .rec228-hyb-sec { order: 4; }
+      /* Build -334 (Ss2/Ss3): the combined Add Member input
+         sits at the BOTTOM of the member list — after the
+         (capped) list, before Rule sources (order 4). */
+      .obj-ws-members-sec > .folio334-addmember { order: 3; margin-top: 10px; }
+      .folio334-add-head { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 5px 2px; }
       /* Build -302: a faced collection's sidebar head carries
          the record row's kind badge; keep it from shrinking
          the collection's name away. Build -303 (Item 1): the
@@ -6685,6 +6702,12 @@
         white-space: normal; overflow-wrap: anywhere;
       }
       .obj-insert-menu button:hover { background: var(--accent-soft); }
+      /* Build -334 (Ss1): leading icons in the shared
+         obj-insert menus, matching the house .menu items. */
+      .obj-insert-menu button.has-icon { display: flex; align-items: center; gap: 8px; }
+      .obj-insert-menu button .m-icon { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; color: var(--ink-2); }
+      .obj-insert-menu button.danger .m-icon { color: var(--danger); }
+      .obj-insert-menu button .m-label { flex: 1 1 auto; min-width: 0; }
       .obj-insert-menu .obj-insert-head { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); padding: 6px 9px 3px; }
       /* ---------------- Doc formulas (build -133) ----------------
          A formula is a variable whose value is computed. Its
@@ -26046,7 +26069,7 @@
               try { console.error('[FolioDocs migration -237] refused:', problems); } catch (e3) {}
               return false;
             }
-            var payload = { version: 3, build: '20251204-333', migratedAt: Date.now(), records: built.records, counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
+            var payload = { version: 3, build: '20251204-334', migratedAt: Date.now(), records: built.records, counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
             /* Build -241: persistence IS the chunked unify
                sequence (folioChunkedUnify241, in the -241 block
                below). The -239/-240 single-key persist wrote
@@ -26435,8 +26458,8 @@
         }
         function folioCommitUnify241(built, before, memberSum, diskPayload) {
           try {
-            localStorage.setItem(MIG_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251204-333', total: before.total, members: before.members }));
-            localStorage.setItem(RET_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251204-333', total: before.total, members: before.members }));
+            localStorage.setItem(MIG_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251204-334', total: before.total, members: before.members }));
+            localStorage.setItem(RET_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251204-334', total: before.total, members: before.members }));
           } catch (e) {
             folioUnifyState241 = { status: 'write-failed', detail: 'the unified store is whole on disk, but the completion markers could not be written — the next boot will finish the retirement from the saved store' };
             return false;
@@ -26453,7 +26476,7 @@
           } catch (e) {}
           folioDrain241 = null;
           folioRetired239 = true;
-          folioRegistry = { version: 3, build: '20251204-333', migratedAt: (diskPayload && diskPayload.migratedAt) || Date.now(), records: built.records, counts: { total: before.total, members: memberSum }, checksum: before.checksum, stores: { library: lib, objects: objStore } };
+          folioRegistry = { version: 3, build: '20251204-334', migratedAt: (diskPayload && diskPayload.migratedAt) || Date.now(), records: built.records, counts: { total: before.total, members: memberSum }, checksum: before.checksum, stores: { library: lib, objects: objStore } };
           folioUnifyState241 = { status: 'retired', detail: before.total + ' records, ' + memberSum + ' stored memberships' };
           folioRetireState239 = { status: 'retired', detail: folioUnifyState241.detail };
           folioClearStateBanner241();
@@ -26505,7 +26528,7 @@
             if (disk0 && disk0.version >= 3 && disk0.stores && disk0.counts && disk0.counts.total === before.total && disk0.counts.members === before.members && disk0.checksum === before.checksum) {
               return folioCommitUnify241(built, before, memberSum, disk0);
             }
-            var base = { version: 3, build: '20251204-333', chunked: true, recordsSlim: true, migratedAt: (folioRegistry && folioRegistry.migratedAt) || Date.now(), records: folioSlimRecords241(built.records), counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
+            var base = { version: 3, build: '20251204-334', chunked: true, recordsSlim: true, migratedAt: (folioRegistry && folioRegistry.migratedAt) || Date.now(), records: folioSlimRecords241(built.records), counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
             set = folioBuildChunkSet241(lib, objStore, base);
             journal = folioReadJournal241();
             if (!journal || journal.checksum !== before.checksum || !journal.done || typeof journal.done !== 'object') {
@@ -26611,7 +26634,7 @@
              restores the previous whole store rather than
              leaving a torn one. */
           var base = {
-            version: 3, build: '20251204-333', chunked: true, recordsSlim: true,
+            version: 3, build: '20251204-334', chunked: true, recordsSlim: true,
             migratedAt: (prev && prev.migratedAt) || Date.now(),
             records: folioSlimRecords241(built.records),
             counts: { total: built.records.length, members: memberSum },
@@ -28190,7 +28213,7 @@
             lastReg: function () { return folioLastRegSig270; },
           };
         } catch (e) {}
-        folioEvent270('boot', { route: 'build-270', outcome: 'SESSION-START', msg: 'build 20251204-333 · ' + folioEventsRestored270 + ' earlier event(s) restored from the previous session' + (folioEventsRestored270 ? ' — events above this line predate the last reload' : '') + ' · IndexedDB ' + (folioIDBSettled242 ? 'already settled' : 'not yet settled') + ' · degraded ' + (folioIDBDegraded253 ? 'yes' : 'no') });
+        folioEvent270('boot', { route: 'build-270', outcome: 'SESSION-START', msg: 'build 20251204-334 · ' + folioEventsRestored270 + ' earlier event(s) restored from the previous session' + (folioEventsRestored270 ? ' — events above this line predate the last reload' : '') + ' · IndexedDB ' + (folioIDBSettled242 ? 'already settled' : 'not yet settled') + ' · degraded ' + (folioIDBDegraded253 ? 'yes' : 'no') });
         /* ============================================================
            BUILD -271 — SESSION BINDING BY IDENTITY.
            What -270's session log proved on the owner's iPad:
@@ -28351,7 +28374,7 @@
         var folioIDBState242 = { status: 'pending', detail: '' };
         var folioIDBEstimate242 = null;
         function folioStamp242() {
-          try { return (typeof FOLIO_BUILD === 'string' && FOLIO_BUILD) ? FOLIO_BUILD : '20251204-333'; } catch (e) { return '20251204-333'; }
+          try { return (typeof FOLIO_BUILD === 'string' && FOLIO_BUILD) ? FOLIO_BUILD : '20251204-334'; } catch (e) { return '20251204-334'; }
         }
         function folioIDBMarkerParsed242() {
           if (folioIDBMarkerParsed242Cache) return folioIDBMarkerParsed242Cache;
@@ -35582,8 +35605,23 @@
           items.forEach(function (it) {
             var b = document.createElement('button');
             b.type = 'button';
-            b.textContent = it.label;
-            if (it.danger) b.className = 'danger';
+            /* Build -334 (Ss1): leading icons, as in the
+               house .menu surfaces — the label moves into a
+               span so the icon and label lay out as a row. */
+            if (it.icon) {
+              b.className = 'has-icon' + (it.danger ? ' danger' : '');
+              var icw334 = document.createElement('span');
+              icw334.className = 'm-icon';
+              icw334.innerHTML = it.icon;
+              b.appendChild(icw334);
+              var slw334 = document.createElement('span');
+              slw334.className = 'm-label';
+              slw334.textContent = it.label;
+              b.appendChild(slw334);
+            } else {
+              b.textContent = it.label;
+              if (it.danger) b.className = 'danger';
+            }
             if (it.disabled) b.disabled = true;
             b.addEventListener('click', function () { objCloseInsertMenu(); if (it.fn) it.fn(); });
             menu.appendChild(b);
@@ -36136,15 +36174,17 @@
           var homeDoc = scope === 'doc' ? doc : null;
           var collProps = objWsCollProps(rec.props);
           var items = [];
-          items.push({ label: 'Open', fn: function () { wsSelectObject(scope, rec.id); } });
+          /* Build -334 (Ss1): leading icons, matching the
+             sidebar record menu's set. */
+          items.push({ icon: OBJ_SVG, label: 'Open', fn: function () { wsSelectObject(scope, rec.id); } });
           /* Build -228 (WS1): the record opens as a tab
              alongside the documents. */
-          items.push({ label: 'Open as tab', fn: function () { rec228OpenTab(scope, rec); } });
+          items.push({ icon: DOC_SVG, label: 'Open as tab', fn: function () { rec228OpenTab(scope, rec); } });
           /* Build -227 (WS4): the favorite toggle — an
              immediate, persisted field change on the saved
              record (never a staged edit), so it runs without
              the dirty guard and never disturbs a draft. */
-          items.push({ label: rec.favorite ? 'Unfavorite' : 'Favorite', fn: function () {
+          items.push({ icon: rec.favorite ? STAR_SVG : STAR_O_SVG, label: rec.favorite ? 'Unfavorite' : 'Favorite', fn: function () {
             var f = objFindAny(rec.id);
             if (!f) return;
             if (f.rec.favorite) delete f.rec.favorite; else f.rec.favorite = true;
@@ -36152,22 +36192,22 @@
             renderObjWsList();
             if (objEditCtx && objEditCtx.id === rec.id) wsPaintEditorHead();
           } });
-          items.push({ label: 'Insert card', fn: function () {
+          items.push({ icon: PLUS_SVG, label: 'Insert card', fn: function () {
             wsDoInsert(function (caret) { objInsertContent(scope, rec, 'card', null, caret); });
           } });
           if (collProps.length) {
-            items.push({ label: 'Insert as dress ▾', fn: function () {
+            items.push({ icon: FOLDER_SVG, label: 'Insert as dress ▾', fn: function () {
               var p = collProps[0];
               var src = (collIsCollObj(rec) && collMembersPropOf(rec) === p)
                 ? { cid: rec.id, cs: scope === 'global' ? 'g' : 'd' }
                 : { oid: rec.id, os: scope === 'global' ? 'g' : 'd', pid: p.id };
               wsCollInsertMenu(anchorEl, src, objHeadline(rec, homeDoc) + '.' + p.name);
             } });
-            items.push({ label: 'Open in grid', fn: function () { wsGridForObject(scope, rec); } });
+            items.push({ icon: CHECKLIST_SVG, label: 'Open in grid', fn: function () { wsGridForObject(scope, rec); } });
           }
           var entries = wsStoredEntriesFor(rec, homeDoc);
           if (entries.length) {
-            items.push({ label: 'Member kind…', fn: function () { openMemberKind(entries, { fromGrid: false }); } });
+            items.push({ icon: TAG_SVG, label: 'Member kind…', fn: function () { openMemberKind(entries, { fromGrid: false }); } });
           }
           var hasStored = collProps.some(function (p) { return p.smart !== true; });
           if (hasStored || !collProps.length) {
@@ -36176,13 +36216,13 @@
                to the one rule surface in the record's Members
                pane (rec310RouteToRules), where the Rules only
                choice and its warning live. */
-            items.push({ label: 'Turn into Smart…', fn: function () {
+            items.push({ icon: PALETTE_SVG, label: 'Turn into Smart…', fn: function () {
               var hintId = null;
               collProps.forEach(function (d) { if (!hintId && d.type === 'coll' && d.smart !== true) hintId = d.id || null; });
               rec310RouteToRules(rec, hintId);
             } });
           }
-          items.push({ label: 'Rename', fn: function () {
+          items.push({ icon: PENCIL_SVG, label: 'Rename', fn: function () {
             wsGuardDirty(function () {
               var f = objFindAny(rec.id);
               if (!f) return;
@@ -36194,8 +36234,8 @@
               }, 30);
             });
           } });
-          items.push({ label: 'Duplicate', fn: function () { wsDuplicateObject(scope, rec); } });
-          items.push({ label: 'Delete', danger: true, fn: function () {
+          items.push({ icon: (typeof COPY_SVG !== 'undefined' ? COPY_SVG : OBJ_SVG), label: 'Duplicate', fn: function () { wsDuplicateObject(scope, rec); } });
+          items.push({ icon: TRASH_SVG, label: 'Delete', danger: true, fn: function () {
             var go = function () {
               openVarConfirm(
                 'Delete “' + objHeadline(rec, null) + '”?',
@@ -37340,7 +37380,12 @@
                X of N" line and a Show-all door, instead of
                one endless river of rows. */
             var showAll = !!(objWsCtx && d.id && objWsCtx.memShowAll[d.id]);
-            var vis = (showAll || q || pfActive227()) ? items : items.slice(0, WS_MEMBERS_PAGE);
+            /* Build -334 (Ss3, as amended): the shown list
+               caps at 15 — the "Showing 15 of N members."
+               line and its Show all door below are unchanged,
+               and filtering still suspends the cap so a match
+               is never paged out of reach. */
+            var vis = (showAll || q || pfActive227()) ? items : items.slice(0, 15);
             /* Build -247: rows append in chunks, first chunk
                synchronously — the grid body does the same
                (cgRenderBody), and for the same reason: a
@@ -37427,13 +37472,33 @@
           } else {
             paintMemberRows();
           }
-          /* Search-add an existing object (staged). */
+          /* Build -334 (Ss2/Ss3): ONE combined Add Member
+             input at the BOTTOM of the member list (the
+             .folio334-addmember order in the section's flex
+             column places it after the list, before Rule
+             sources). It replaces BOTH the old search-to-add
+             field and the New member's name + Create & add
+             row: typing offers matching records as
+             suggestions (picking one adds it, as before),
+             and a typed name with no exact match offers the
+             picker's Omnisearch-style "Create and Add
+             Record" row, which creates the record and adds
+             it as a member in one action through the same
+             wsQuickCreateMember the Create & add button
+             called — so the collection's staged defaults
+             (Member kind… among them) apply exactly as
+             they did. The wrapper is never hidden: creating
+             is possible even when no candidate exists. */
           var addRow = document.createElement('div');
-          addRow.style.marginTop = '8px';
+          addRow.className = 'folio334-addmember';
+          var addHead334 = document.createElement('div');
+          addHead334.className = 'folio334-add-head';
+          addHead334.textContent = 'Add member';
+          addRow.appendChild(addHead334);
           var picker = objBuildRefPicker({
             addMode: true,
-            placeholder: 'Search records to add…',
-            ariaLabel: 'Record to add to ' + d.name,
+            placeholder: 'Search records to add, or type a new name…',
+            ariaLabel: 'Add a member to ' + d.name + ' — search records, or type a new name to create one',
             candidates: function () {
               var have = {};
               /* Build -313 (Parts 1+2): the already-member
@@ -37499,34 +37564,18 @@
               d.value.push({ oid: v.slice(2), s: v.charAt(0) });
               wsRenderMembers();
             },
+            /* Build -334 (Ss2): the create half of the
+               combined input — the picker's create row
+               carries the typed name here; creation runs
+               the standing Create & add path, so a name
+               that already exists adds that record instead
+               of duplicating it, and the staged member
+               defaults apply as before. */
+            onCreate: function (nm334) { wsQuickCreateMember(d, nm334); },
+            createLabel: function (nm334) { return 'Create and Add Record “' + nm334 + '”'; },
           });
           addRow.appendChild(picker);
-          addRow.hidden = !picker._anyCandidates();
           sec.appendChild(addRow);
-          /* Create a brand-new object straight into this
-             collection — it is created in the owner's scope
-             at once and staged as a member of the draft, so
-             it works DURING creation of the owner itself. */
-          var qc = document.createElement('div');
-          qc.className = 'obj-ws-quickcreate';
-          var qin = document.createElement('input');
-          qin.className = 'text-input';
-          qin.type = 'text';
-          qin.setAttribute('placeholder', 'New member’s name…');
-          qin.setAttribute('aria-label', 'New member name');
-          qin.setAttribute('autocomplete', 'off');
-          qin.setAttribute('autocorrect', 'off');
-          qin.setAttribute('autocapitalize', 'none');
-          qin.setAttribute('spellcheck', 'false');
-          qc.appendChild(qin);
-          var qb = document.createElement('button');
-          qb.type = 'button';
-          qb.className = 'btn-ghost';
-          qb.textContent = 'Create & add';
-          qb.addEventListener('click', function () { wsQuickCreateMember(d, qin.value); });
-          qin.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); wsQuickCreateMember(d, qin.value); } });
-          qc.appendChild(qb);
-          sec.appendChild(qc);
           /* Build -217: member defaults and the second grid
              door that used to trail the list are gone from
              here — defaults live in Settings ▸ Member
@@ -37790,11 +37839,11 @@
           document.getElementById('objWsNew').addEventListener('click', function (ev) {
             var anchor = ev.currentTarget;
             var items280 = [
-              { label: 'Property record', fn: function () { wsStartNew(null, false); } },
-              { label: 'Book', fn: function () { wsStartNew('Book', false); } },
-              { label: 'Collection', fn: function () { wsStartNew('Collection', false); } },
-              { label: 'Series', fn: function () { wsStartNew('Series', false); } },
-              { label: 'Smart collection…', fn: function () { wsStartNew('Collection', true); } },
+              { icon: OBJ_SVG, label: 'Property record', fn: function () { wsStartNew(null, false); } },
+              { icon: DOC_SVG, label: 'Book', fn: function () { wsStartNew('Book', false); } },
+              { icon: FOLDER_SVG, label: 'Collection', fn: function () { wsStartNew('Collection', false); } },
+              { icon: FOLDER_SVG, label: 'Series', fn: function () { wsStartNew('Series', false); } },
+              { icon: PALETTE_SVG, label: 'Smart collection…', fn: function () { wsStartNew('Collection', true); } },
             ];
             /* Build -280: templates join the Kind list — every
                template is also a way to start a new record, via
@@ -40390,6 +40439,44 @@
               shown++;
               row(c.label, c.v, c.tag);
             });
+            /* Build -334 (Ss2): the Omnisearch create row —
+               with cfg.onCreate set (the Members pane's
+               combined Add Member input), a typed name with
+               NO exact-match candidate offers "Create and
+               Add Record" carrying the typed name, pinned
+               after the matches exactly as Omnisearch pins
+               its Create row. Picking it (mousedown or Enter
+               on the highlighted row) creates + adds in one
+               action via the caller's onCreate. Callers
+               without onCreate render exactly as before. */
+            if (cfg.onCreate && q) {
+              var qt334 = input.value.trim();
+              var exact334 = cs.some(function (c) { return c.label.toLowerCase() === q; });
+              if (qt334 && !exact334) {
+                var cb334 = document.createElement('button');
+                cb334.type = 'button';
+                cb334.className = 'obj-docpick-item obj-docpick-create';
+                var ct334 = document.createElement('span');
+                ct334.className = 's-title';
+                ct334.textContent = cfg.createLabel ? cfg.createLabel(qt334) : 'Create and Add Record “' + qt334 + '”';
+                cb334.appendChild(ct334);
+                var cg334 = document.createElement('span');
+                cg334.className = 's-tag';
+                cg334.textContent = 'New';
+                cb334.appendChild(cg334);
+                (function (nm334) {
+                  cb334.addEventListener('mousedown', function (ev) {
+                    ev.preventDefault();
+                    cfg.onCreate(nm334);
+                    input.value = '';
+                    hi = 0;
+                    try { renderList(); } catch (e) {}
+                  });
+                })(qt334);
+                list.appendChild(cb334);
+                rows.push({ create: qt334, v: null, label: ct334.textContent });
+              }
+            }
             if (!cfg.addMode && !q) row(cfg.noneLabel || '(none)', '', '');
             if (hi >= rows.length) hi = Math.max(0, rows.length - 1);
             if (hi < 0) hi = 0;
@@ -40442,6 +40529,7 @@
                  clearing the field selects no collection, it
                  does not revert to the bound one. */
               if (cfg.clearCommits && !cfg.addMode && state.value && input.value.trim() === '') { pick('', ''); return; }
+              if (!list.hidden && rows.length && rows[hi] && rows[hi].create) { var nmE334 = rows[hi].create; if (cfg.onCreate) cfg.onCreate(nmE334); input.value = ''; hi = 0; try { renderList(); } catch (e) {} return; }
               if (!list.hidden && rows.length && rows[hi]) pick(rows[hi].v, rows[hi].label);
               else if (!cfg.addMode) { openWanted = false; list.hidden = true; input.blur(); }
             } else if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
@@ -54035,6 +54123,25 @@
             if (Date.now() - secTapAt < 600) return; // the secondary tap already opened this menu
             openDocMenu(d.id, btn, ev.clientX, ev.clientY);
           });
+          /* Build -334 (Item 3): double-click on a
+             document-faced COLLECTION row toggles its
+             expansion — the same 'doc:' key and
+             rec230Expanded state its caret toggles (the
+             -312 wrap below). The collection test is the
+             unified one the row itself uses for its caret
+             and C badge. Non-collection documents do
+             nothing special. */
+          btn.addEventListener('dblclick', function (ev) {
+            try {
+              if (selectMode) return;
+              if (!folio314PropsLive(folio311DocCollProps(d.id))) return;
+              ev.preventDefault();
+              var k334d = 'doc:' + d.id;
+              if (rec230Expanded[k334d]) delete rec230Expanded[k334d];
+              else rec230Expanded[k334d] = true;
+              renderDocList();
+            } catch (e) {}
+          });
           btn.addEventListener('auxclick', function (ev) {
             if (ev.button === 1) { ev.preventDefault(); folioOpenDoc295(d.id, { newTab: true }); }
           });
@@ -54146,6 +54253,20 @@
             persist(false);
             renderDocList();
           });
+          /* Build -334 (Items 3+4): a double-click on the
+             caret strip — its two clicks have each toggled
+             once (net zero) — toggles once more here, for
+             exactly ONE net toggle per double-click, and
+             stops propagation so the head's own dblclick
+             toggle never also fires for it. */
+          toggle.addEventListener('dblclick', function (ev) {
+            ev.stopPropagation();
+            ev.preventDefault();
+            if (Date.now() - lastDragEndAt < 500) return;
+            setFolderExpanded(f.id, !lib.expandedFolders[f.id]);
+            persist(false);
+            renderDocList();
+          });
           head.appendChild(toggle);
           if (face302) {
             /* Build -302: the record's own avatar, as on every
@@ -54240,6 +54361,23 @@
                rules (folioOpenFolder295); \u2318/Ctrl-click opens
                the collection in a new tab. */
             folioOpenFolder295(f.id, { newTab: !!(ev && (ev.metaKey || ev.ctrlKey)) });
+          });
+          /* Build -334 (Item 3): double-click on the
+             collection's head toggles its expansion — the
+             same persisted lib.expandedFolders state the
+             caret toggles. Double-clicks landing on the
+             head's own controls (caret strip, menu button,
+             add-sub button, rename input) are theirs: the
+             caret strip handles its own (above), the
+             buttons keep their click behaviour. */
+          head.addEventListener('dblclick', function (ev) {
+            if (renamingFolderId === f.id) return;
+            if (ev.target.closest && ev.target.closest('.folder-toggle, .folder-menu-btn, .collection-add-sub, .collection-menu-btn, input, button')) return;
+            if (Date.now() - lastDragEndAt < 500) return;
+            ev.preventDefault();
+            setFolderExpanded(f.id, !lib.expandedFolders[f.id]);
+            persist(false);
+            renderDocList();
           });
           head.addEventListener('contextmenu', function (ev) {
             if (renamingFolderId === f.id) return;
@@ -77023,7 +77161,7 @@
         }
         function uniWriteMarker237() {
           if (!sb || !sbUser) return Promise.resolve(false);
-          var row = { key: UNI_SYNC_KEY237, data: { unified: true, build: '20251204-333', at: Date.now() }, updated_at: new Date().toISOString() };
+          var row = { key: UNI_SYNC_KEY237, data: { unified: true, build: '20251204-334', at: Date.now() }, updated_at: new Date().toISOString() };
           return Promise.resolve(sb.from('theme_styles').upsert(row, { onConflict: 'key' })).then(function (r) {
             return !(r && r.error);
           }).catch(function () { return false; });
@@ -81263,7 +81401,7 @@
               if (nLib239.tagMeta && typeof nLib239.tagMeta === 'object') Object.keys(nLib239.tagMeta).forEach(function (k) { if (nLib239.tagMeta[k] && typeof nLib239.tagMeta[k] === 'object') nLib239.tagMeta[k].updated = now; });
               if (newRec239.stores.objects && typeof newRec239.stores.objects.updated === 'number') newRec239.stores.objects.updated = now;
               if (newRecChunked241) {
-                var baseN241 = { version: 3, build: newRec239.build || '20251204-333', chunked: true, recordsSlim: true, migratedAt: newRec239.migratedAt || now, records: newRec239.records, counts: newRec239.counts, checksum: newRec239.checksum };
+                var baseN241 = { version: 3, build: newRec239.build || '20251204-334', chunked: true, recordsSlim: true, migratedAt: newRec239.migratedAt || now, records: newRec239.records, counts: newRec239.counts, checksum: newRec239.checksum };
                 var setN241 = folioBuildChunkSet241(newRec239.stores.library, newRec239.stores.objects, baseN241);
                 Object.keys(newStorage).forEach(function (k) { if (k.indexOf(REC_KEY + '.k') === 0 || k.indexOf(REC_KEY + '.g') === 0) delete newStorage[k]; });
                 setN241.chunks.forEach(function (c) { newStorage[c.key] = c.value; });
@@ -94592,6 +94730,16 @@
             b.type = 'button';
             b.className = 'menu-item' + (it.danger ? ' danger' : '');
             b.setAttribute('role', 'menuitem');
+            /* Build -334 (Ss1): a leading icon rides again —
+               the house .menu-item treatment (.m-icon, danger
+               colour included via the existing CSS). Items
+               without an icon render exactly as before. */
+            if (it.icon) {
+              var ic334 = document.createElement('span');
+              ic334.className = 'm-icon';
+              ic334.innerHTML = it.icon;
+              b.appendChild(ic334);
+            }
             var s = document.createElement('span');
             s.className = 'm-label';
             s.textContent = it.label;
@@ -94802,6 +94950,21 @@
             else rec230Expanded[key] = true;
             renderDocList();
           });
+          /* Build -334 (Items 3+4): a double-click landing
+             on the caret strip — the two clicks have each
+             toggled once via the handler above (net zero),
+             so this dblclick toggles once more, for exactly
+             ONE net toggle per double-click. It stops
+             propagation so the row's own dblclick toggle
+             (Item 3) never ALSO fires for a caret-origin
+             double-click. */
+          chev.addEventListener('dblclick', function (ev) {
+            ev.stopPropagation();
+            ev.preventDefault();
+            if (rec230Expanded[key]) delete rec230Expanded[key];
+            else rec230Expanded[key] = true;
+            renderDocList();
+          });
           return chev;
         }
         function rec230MembersBox(ref, path, key) {
@@ -94854,6 +95017,16 @@
           btn.addEventListener('click', function (ev) {
             if (Date.now() - lastDragEndAt < 500) return;
             folioOpenFolder295(f.id, { newTab: !!(ev && (ev.metaKey || ev.ctrlKey)) });
+          });
+          /* Build -334 (Item 3): double-click toggles this
+             collection's expansion — the same rec230Expanded
+             state the caret toggles. (A folder appearing as a
+             member is always a collection.) */
+          btn.addEventListener('dblclick', function (ev) {
+            ev.preventDefault();
+            if (rec230Expanded[key]) delete rec230Expanded[key];
+            else rec230Expanded[key] = true;
+            renderDocList();
           });
           btn.addEventListener('contextmenu', function (ev) {
             ev.preventDefault();
@@ -94991,6 +95164,26 @@
           });
           btn.addEventListener('auxclick', function (ev) {
             if (ev.button === 1) { ev.preventDefault(); folioOpenObj295(scope, rec, { newTab: true }); }
+          });
+          /* Build -334 (Item 3): double-click on a
+             COLLECTION row toggles its expansion — the same
+             rec230Expanded state (and key) its caret
+             toggles. The collection test is the row's own:
+             the derived Collection kind / a live collection
+             property — the standing collection-hood rule.
+             Non-collection rows do nothing special here;
+             their single-click open (above) is unchanged,
+             and the two clicks of the double-click have
+             simply opened the record as before. */
+          btn.addEventListener('dblclick', function (ev) {
+            var isColl334 = false;
+            try { isColl334 = rec228KindOf(ref) === 'Collection' || !!folio314PropsLive(rec.props); } catch (e) {}
+            if (!isColl334) return;
+            ev.preventDefault();
+            var k334 = 'obj:' + scope + ':' + rec.id;
+            if (rec230Expanded[k334]) delete rec230Expanded[k334];
+            else rec230Expanded[k334] = true;
+            renderDocList();
           });
           btn.addEventListener('contextmenu', function (ev) {
             ev.preventDefault();
@@ -95366,20 +95559,75 @@
           folderPopEl.style.left = left + 'px';
           folderPopEl.style.top = top + 'px';
         }
+        /* Build -334 (Item 5): Create New Member — the
+           sidebar menu's one-action member creation. A
+           brand-new record is created in the host's own
+           scope (the Members pane create-and-add
+           convention: no home is assigned — the record is
+           a stored member, nothing more), added to the
+           host's stored Members property — auto-created by
+           folioMemberProp295 when the host holds none, the
+           standing rule that adding a member to a
+           non-collection makes it a collection — with the
+           property's staged defaults applied the way
+           wsQuickCreateMember applies them, saved, and
+           opened as a tab so its name can be edited at
+           once (a bodiless record's default pane is
+           Properties, where the name field lives). */
+        function rec334CreateNewMember(hostRec0) {
+          var f = objFindAny(hostRec0.id);
+          if (!f) return;
+          var host = f.rec, scope = f.scope;
+          var dk334 = scope === 'doc' ? objHomeKeyOf(host.id) : null;
+          var sibs334 = scope === 'doc' ? (objDocList(dk334) || []) : (objStore.globals || []);
+          var name = 'Untitled', n334 = 2;
+          var taken334 = {};
+          sibs334.forEach(function (r) { taken334[String(r.name || '').toLowerCase()] = true; });
+          while (taken334[name.toLowerCase()]) { name = 'Untitled ' + n334; n334++; }
+          var nameP = { id: objNewId('p'), name: 'Name', type: 'text', show: true, value: name };
+          var rec = objNormalizeRec({ id: objNewId('o'), name: name, kind: null, emoji: '', color: '', headline: nameP.id, art: null, props: [nameP] });
+          if (!rec) { folioToast('That member could not be created.'); return; }
+          var prop334 = null;
+          try { prop334 = folioMemberProp295(host); } catch (e) {}
+          if (!prop334) { folioToast('That member could not be created.'); return; }
+          if (prop334.defaults && Object.keys(prop334.defaults).length) {
+            try {
+              var homeDoc334 = scope === 'doc' ? (varDocById(dk334) || null) : null;
+              var tmpl334 = collMembersResolved(Array.isArray(prop334.value) ? prop334.value : [], homeDoc334);
+              collApplyDefaultsWith(prop334.defaults, tmpl334, { oid: host.id, os: scope === 'doc' ? 'd' : 'g' }, homeDoc334, rec);
+            } catch (e) {}
+          }
+          if (scope === 'doc') {
+            if (!objStore.docObjs[dk334]) objStore.docObjs[dk334] = [];
+            objStore.docObjs[dk334].push(rec);
+          } else objStore.globals.push(rec);
+          if (!Array.isArray(prop334.value)) prop334.value = [];
+          prop334.value.push({ oid: rec.id, s: scope === 'global' ? 'g' : 'd' });
+          objSave();
+          try { objRefreshEditorRefs(); } catch (e) {}
+          renderDocList();
+          try { renderObjWsList(); } catch (e) {}
+          folioToast('“' + name + '” created and added to “' + objHeadline(host, null) + '”.');
+          rec228OpenTab(scope, rec);
+        }
         function rec228ObjMenu(anchor, rec, x, y) {
           var f = objFindAny(rec.id);
           if (!f) return;
           rec = f.rec;
           var items = [];
-          items.push({ label: 'Open as tab', fn: function () { rec228OpenTab(f.scope, rec); } });
+          /* Build -334 (Ss1): every item carries its leading
+             icon again — the app's existing glyphs, the same
+             set the folder/document menus use. Labels, order
+             and behaviour are unchanged. */
+          items.push({ icon: OBJ_SVG, label: 'Open as tab', fn: function () { rec228OpenTab(f.scope, rec); } });
           /* Build -309 (Part 4): icon & colour from the row
              menu — one item opening the shared face popover
              (folio309OpenObjFacePop), writing rec.emoji /
              rec.color, the Properties "Kind & face" fields. */
-          items.push({ label: 'Icon & color…', fn: function () { folio309OpenObjFacePop(anchor, rec, f.scope); } });
-          items.push({ label: 'Duplicate', fn: function () { wsDuplicateObject(f.scope, rec); } });
-          items.push({ label: 'Insert card', fn: function () { objInsertAtCaret(f.scope, rec, 'card', null); } });
-          items.push({ label: rec.favorite ? 'Unfavorite' : 'Favorite', fn: function () {
+          items.push({ icon: PALETTE_SVG, label: 'Icon & color…', fn: function () { folio309OpenObjFacePop(anchor, rec, f.scope); } });
+          items.push({ icon: (typeof COPY_SVG !== 'undefined' ? COPY_SVG : OBJ_SVG), label: 'Duplicate', fn: function () { wsDuplicateObject(f.scope, rec); } });
+          items.push({ icon: PLUS_SVG, label: 'Insert card', fn: function () { objInsertAtCaret(f.scope, rec, 'card', null); } });
+          items.push({ icon: rec.favorite ? STAR_SVG : STAR_O_SVG, label: rec.favorite ? 'Unfavorite' : 'Favorite', fn: function () {
             if (rec.favorite) delete rec.favorite; else rec.favorite = true;
             objSave();
             renderDocList();
@@ -95393,16 +95641,22 @@
                via the object adapter below, writing the same
                home values these items wrote (rec228SetHome /
                the canonical record filing). */
-            items.push({ label: 'Move to collection…', fn: function () { folio304OpenObjMoveModal(rec); } });
+            items.push({ icon: FOLDER_SVG, label: 'Move to collection…', fn: function () { folio304OpenObjMoveModal(rec); } });
           }
           if (objWsCollProps(rec.props).length) {
-            items.push({ label: 'Move all members here', fn: function () { rec231MoveAllHere({ kind: 'obj', scope: f.scope, id: rec.id, homeDocId: f.scope === 'doc' ? objHomeKeyOf(rec.id) : null }); } });
+            items.push({ icon: FOLDER_PLUS_SVG, label: 'Move all members here', fn: function () { rec231MoveAllHere({ kind: 'obj', scope: f.scope, id: rec.id, homeDocId: f.scope === 'doc' ? objHomeKeyOf(rec.id) : null }); } });
           }
+          /* Build -334 (Item 5): Create New Member rides
+             with the member actions, on EVERY record's
+             menu — a host with no collection property
+             gains its Members property by the standing
+             auto-Members rule (rec334CreateNewMember). */
+          items.push({ icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>', label: 'Create New Member', fn: function () { rec334CreateNewMember(rec); } });
           if (rec231SortMode === 'custom' && f.scope === 'global' && !rec.home) {
-            items.push({ label: 'Move up in custom order', fn: function () { rec231CustomMove(rec, -1); } });
-            items.push({ label: 'Move down in custom order', fn: function () { rec231CustomMove(rec, 1); } });
+            items.push({ icon: MOVE_UP_SVG, label: 'Move up in custom order', fn: function () { rec231CustomMove(rec, -1); } });
+            items.push({ icon: MOVE_DOWN_SVG, label: 'Move down in custom order', fn: function () { rec231CustomMove(rec, 1); } });
           }
-          items.push({ label: 'Delete record', danger: true, fn: function () {
+          items.push({ icon: TRASH_SVG, label: 'Delete record', danger: true, fn: function () {
             openVarConfirm(
               'Delete “' + objHeadline(rec, null) + '”?',
               'Deleting removes the record everywhere. Its cards, dresses and formulas bake to their current text; its members are NOT deleted.',
@@ -100902,7 +101156,7 @@
           rec250MigState.failed = failed.length;
           if (converted) { try { objSave(); } catch (e) {} }
           try {
-            localStorage.setItem('folio.bodymig.v250', JSON.stringify({ at: Date.now(), build: '20251204-333', runs: rec250MigState.runs, converted: rec250MigState.converted, failed: failed.length }));
+            localStorage.setItem('folio.bodymig.v250', JSON.stringify({ at: Date.now(), build: '20251204-334', runs: rec250MigState.runs, converted: rec250MigState.converted, failed: failed.length }));
           } catch (e) {}
           if (failed.length) rec250ShowBodyBanner(failed.length);
           else rec250HideBodyBanner();
@@ -101949,7 +102203,7 @@
         } catch (e) {}
         try { folio252Snap = JSON.parse(localStorage.getItem('folio252.syncsnap') || '{}') || {}; } catch (e) { folio252Snap = {}; }
         function folio252SaveMarker() {
-          try { localStorage.setItem('folio.migration.v252', JSON.stringify({ done: true, at: Date.now(), build: '20251204-333', folders: Object.keys(folio252Set) })); } catch (e) {}
+          try { localStorage.setItem('folio.migration.v252', JSON.stringify({ done: true, at: Date.now(), build: '20251204-334', folders: Object.keys(folio252Set) })); } catch (e) {}
         }
         function folio252SaveSnap() {
           try { localStorage.setItem('folio252.syncsnap', JSON.stringify(folio252Snap)); } catch (e) {}
@@ -103771,6 +104025,12 @@
             b.className = 'menu-item' + (it.danger ? ' danger' : '');
             b.setAttribute('role', 'menuitem');
             if (it.disabled) b.disabled = true;
+            if (it.icon) {
+              var ic280 = document.createElement('span');
+              ic280.className = 'm-icon';
+              ic280.innerHTML = it.icon;
+              b.appendChild(ic280);
+            }
             var s2 = document.createElement('span');
             s2.className = 'm-label';
             s2.textContent = it.label;
@@ -105320,7 +105580,7 @@
         }
         function folio307Pass() {
           var pairs = folio307Enumerate();
-          var report = { done: true, at: Date.now(), build: '20251204-333', pairs: [], folded: 0, conflicts: 0, removedOnly: 0, retired: 0, failed: 0 };
+          var report = { done: true, at: Date.now(), build: '20251204-334', pairs: [], folded: 0, conflicts: 0, removedOnly: 0, retired: 0, failed: 0 };
           if (!pairs.length) {
             folio307State.remaining = 0;
             /* An earlier boot's report is the audit record of
@@ -107681,7 +107941,7 @@
             (converted || []).forEach(function (p) { conv[p.folderId] = { folder: p.folderId, survivor: p.survivorId, name: p.name || '' }; });
             if (prev && prev.done && !(converted && converted.length)) return;
             localStorage.setItem(FOLIO315_KEY, JSON.stringify({
-              done: true, at: Date.now(), build: '20251204-333',
+              done: true, at: Date.now(), build: '20251204-334',
               converted: Object.keys(conv).map(function (k) { return conv[k]; }),
               skipped: (skipped || []).map(function (s) { return { folder: s.folderId, name: s.name || '', why: s.why || '' }; }),
             }));
