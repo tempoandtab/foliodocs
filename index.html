@@ -25,7 +25,7 @@
          cached bundle can never ride along under fresh HTML
          — the menu stamp and the editor code can no longer
          silently disagree. Bump the ?v= value with this one. -->
-    <meta name="folio-build" content="20251205-336" />
+    <meta name="folio-build" content="20251205-337" />
     <title>FolioDocs</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -9663,6 +9663,17 @@
         <section class="var-sec">
           <h3 class="var-sec-head"><span>Name</span></h3>
           <input class="text-input" id="objEditName" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Record name" style="width:100%;margin-top:6px" />
+          <!-- Build -337 (Item A): the parked-name line. The
+               -336 park announced itself only on the shared
+               error line at the foot of the panel — in the
+               hosted workspace that line sits below the
+               scroll area and the owner's eye never reached
+               it (his ss1: the name parked, no reason
+               anywhere). This line lives directly under the
+               Name field itself, inside the section, and is
+               painted by folio337PaintNamePark whenever the
+               park state or the open record changes. -->
+          <p class="var-sh-error" id="objEditNamePark" hidden style="margin-top:6px"></p>
         </section>
         <section class="var-sec">
           <h3 class="var-sec-head"><span>Kind &amp; face</span></h3>
@@ -25217,6 +25228,25 @@
              any stale copy. */
           if (typeof r.bodyProvMs === 'number' && r.bodyProvMs > 0) out.bodyProvMs = r.bodyProvMs;
           if (typeof r.bodyProvSig === 'string' && r.bodyProvSig) out.bodyProvSig = r.bodyProvSig;
+          /* Build -337 (Item D): the record's created /
+             updated stamps ride the record exactly like
+             bodyMs — present only when set. Before -337 the
+             normalizer dropped BOTH: every load rebuilt each
+             record with no updated stamp at all, so the
+             registry exported modified_ms 0 for every object
+             record and the -332/-333 face adjudication read
+             every local icon/color claim at stamp 0 — a tie
+             against the cloud claim, settled by the value
+             tie-break, which the owner's new emoji lost
+             whenever it sorted after the stored one. That is
+             why emoji edits "never applied": the commit
+             wrote the face, and the next records pull
+             re-crowned the cloud value over it. Face commits
+             now stamp the record (folio337StampFace), and
+             the stamp survives normalization, so the claim
+             the push exports is the claim the owner made. */
+          if (typeof r.created === 'number' && r.created > 0) out.created = r.created;
+          if (typeof r.updated === 'number' && r.updated > 0) out.updated = r.updated;
           if (Array.isArray(r.props)) r.props.forEach(function (p) { var n = objNormalizeProp(p); if (n) out.props.push(n); });
           if (out.headline && !out.props.some(function (p) { return p.id === out.headline; })) out.headline = null;
           if (out.art && !out.props.some(function (p) { return p.id === out.art && p.type === 'image'; })) out.art = null;
@@ -26075,7 +26105,7 @@
               try { console.error('[FolioDocs migration -237] refused:', problems); } catch (e3) {}
               return false;
             }
-            var payload = { version: 3, build: '20251205-336', migratedAt: Date.now(), records: built.records, counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
+            var payload = { version: 3, build: '20251205-337', migratedAt: Date.now(), records: built.records, counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
             /* Build -241: persistence IS the chunked unify
                sequence (folioChunkedUnify241, in the -241 block
                below). The -239/-240 single-key persist wrote
@@ -26464,8 +26494,8 @@
         }
         function folioCommitUnify241(built, before, memberSum, diskPayload) {
           try {
-            localStorage.setItem(MIG_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251205-336', total: before.total, members: before.members }));
-            localStorage.setItem(RET_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251205-336', total: before.total, members: before.members }));
+            localStorage.setItem(MIG_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251205-337', total: before.total, members: before.members }));
+            localStorage.setItem(RET_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251205-337', total: before.total, members: before.members }));
           } catch (e) {
             folioUnifyState241 = { status: 'write-failed', detail: 'the unified store is whole on disk, but the completion markers could not be written — the next boot will finish the retirement from the saved store' };
             return false;
@@ -26482,7 +26512,7 @@
           } catch (e) {}
           folioDrain241 = null;
           folioRetired239 = true;
-          folioRegistry = { version: 3, build: '20251205-336', migratedAt: (diskPayload && diskPayload.migratedAt) || Date.now(), records: built.records, counts: { total: before.total, members: memberSum }, checksum: before.checksum, stores: { library: lib, objects: objStore } };
+          folioRegistry = { version: 3, build: '20251205-337', migratedAt: (diskPayload && diskPayload.migratedAt) || Date.now(), records: built.records, counts: { total: before.total, members: memberSum }, checksum: before.checksum, stores: { library: lib, objects: objStore } };
           folioUnifyState241 = { status: 'retired', detail: before.total + ' records, ' + memberSum + ' stored memberships' };
           folioRetireState239 = { status: 'retired', detail: folioUnifyState241.detail };
           folioClearStateBanner241();
@@ -26534,7 +26564,7 @@
             if (disk0 && disk0.version >= 3 && disk0.stores && disk0.counts && disk0.counts.total === before.total && disk0.counts.members === before.members && disk0.checksum === before.checksum) {
               return folioCommitUnify241(built, before, memberSum, disk0);
             }
-            var base = { version: 3, build: '20251205-336', chunked: true, recordsSlim: true, migratedAt: (folioRegistry && folioRegistry.migratedAt) || Date.now(), records: folioSlimRecords241(built.records), counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
+            var base = { version: 3, build: '20251205-337', chunked: true, recordsSlim: true, migratedAt: (folioRegistry && folioRegistry.migratedAt) || Date.now(), records: folioSlimRecords241(built.records), counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
             set = folioBuildChunkSet241(lib, objStore, base);
             journal = folioReadJournal241();
             if (!journal || journal.checksum !== before.checksum || !journal.done || typeof journal.done !== 'object') {
@@ -26640,7 +26670,7 @@
              restores the previous whole store rather than
              leaving a torn one. */
           var base = {
-            version: 3, build: '20251205-336', chunked: true, recordsSlim: true,
+            version: 3, build: '20251205-337', chunked: true, recordsSlim: true,
             migratedAt: (prev && prev.migratedAt) || Date.now(),
             records: folioSlimRecords241(built.records),
             counts: { total: built.records.length, members: memberSum },
@@ -28219,7 +28249,7 @@
             lastReg: function () { return folioLastRegSig270; },
           };
         } catch (e) {}
-        folioEvent270('boot', { route: 'build-270', outcome: 'SESSION-START', msg: 'build 20251205-336 · ' + folioEventsRestored270 + ' earlier event(s) restored from the previous session' + (folioEventsRestored270 ? ' — events above this line predate the last reload' : '') + ' · IndexedDB ' + (folioIDBSettled242 ? 'already settled' : 'not yet settled') + ' · degraded ' + (folioIDBDegraded253 ? 'yes' : 'no') });
+        folioEvent270('boot', { route: 'build-270', outcome: 'SESSION-START', msg: 'build 20251205-337 · ' + folioEventsRestored270 + ' earlier event(s) restored from the previous session' + (folioEventsRestored270 ? ' — events above this line predate the last reload' : '') + ' · IndexedDB ' + (folioIDBSettled242 ? 'already settled' : 'not yet settled') + ' · degraded ' + (folioIDBDegraded253 ? 'yes' : 'no') });
         /* ============================================================
            BUILD -271 — SESSION BINDING BY IDENTITY.
            What -270's session log proved on the owner's iPad:
@@ -28380,7 +28410,7 @@
         var folioIDBState242 = { status: 'pending', detail: '' };
         var folioIDBEstimate242 = null;
         function folioStamp242() {
-          try { return (typeof FOLIO_BUILD === 'string' && FOLIO_BUILD) ? FOLIO_BUILD : '20251205-336'; } catch (e) { return '20251205-336'; }
+          try { return (typeof FOLIO_BUILD === 'string' && FOLIO_BUILD) ? FOLIO_BUILD : '20251205-337'; } catch (e) { return '20251205-337'; }
         }
         function folioIDBMarkerParsed242() {
           if (folioIDBMarkerParsed242Cache) return folioIDBMarkerParsed242Cache;
@@ -35314,6 +35344,36 @@
            parks HERE instead of aborting the live-apply
            save. See the objSaveEdit seam below. */
         var folio336NamePending = null;
+        /* Build -337 (Item A): paint the parked-name line
+           under the Name field. The line stands while a name
+           is parked for the record the editor currently
+           holds; it clears when the name lands (the save
+           clears folio336NamePending) or when the field is
+           emptied back to the stored name (the park is then
+           moot and is dropped here, so a later reopen never
+           resurrects it). Called from the editor open, the
+           save's park/land points, and the Name field's own
+           input, so the line tracks the park live. */
+        function folio337PaintNamePark() {
+          var el = document.getElementById('objEditNamePark');
+          if (!el) return;
+          var show = '';
+          try {
+            if (folio336NamePending && objEditCtx && objEditCtx.id && folio336NamePending.id === objEditCtx.id) {
+              var f337 = objFindAny(objEditCtx.id);
+              var stored337 = f337 && f337.rec ? (f337.rec.name || '') : '';
+              var field337 = document.getElementById('objEditName');
+              var fieldVal337 = field337 ? String(field337.value || '') : folio336NamePending.value;
+              if (stored337 && fieldVal337 === stored337) {
+                folio336NamePending = null;
+              } else if (folio336NamePending.value !== stored337) {
+                show = 'The name you typed — “' + folio336NamePending.value + '” — is not applied yet: record names start with a letter and use only letters, digits, spaces and underscores (no hyphens or other punctuation). Everything else saved as normal. This name will be applied automatically as soon as it is legal.';
+              }
+            }
+          } catch (e) {}
+          el.hidden = !show;
+          el.textContent = show;
+        }
         function wsOnEditorOpened() {
           if (!objWsCtx || !objEditCtx) return;
           var isSaveReopen283 = !!rec283SaveReopen;
@@ -35334,6 +35394,11 @@
           if (folio336NamePending && objEditCtx.id && folio336NamePending.id === objEditCtx.id) {
             try { objEditError('“' + folio336NamePending.value + '” is not a legal record name yet (a letter first, then letters, digits, spaces and underscores) — everything else saved; the name lands as soon as it is legal.'); } catch (e) {}
           }
+          /* Build -337 (Item A): the same announcement on the
+             dedicated line under the Name field — the one
+             place in the pane the owner is guaranteed to
+             see, error line or no error line. */
+          try { folio337PaintNamePark(); } catch (e) {}
           objWsMembersSig = wsMembersSignature();
           wsPaintEditorHead();
           wsRenderMembers();
@@ -40020,6 +40085,10 @@
           if (folio336NamePending && rec && folio336NamePending.id === rec.id && folio336NamePending.value !== rec.name) {
             document.getElementById('objEditName').value = folio336NamePending.value;
           }
+          /* Build -337 (Item A): the parked-name line under
+             the Name field paints on every editor seating,
+             modal path included. */
+          try { folio337PaintNamePark(); } catch (e) {}
           /* Build -312 (Part 5): a stored 'Collection' kind
              presents as Freeform in the picker — the option no
              longer exists, and the Collection label derives
@@ -41005,6 +41074,7 @@
             if (stored336) {
               folio336NamePending = { id: ctx.id, value: name };
               try { folioEvent270('save', { route: 'name-336', outcome: 'NAME-PENDING', msg: 'record ' + ctx.id + ': name "' + String(name).slice(0, 60) + '" is not a legal record name yet — the rest of the edit saved under the stored name; the name lands when it is legal' }); } catch (e) {}
+              try { folio337PaintNamePark(); } catch (e) {}
               name = stored336;
             } else {
               objEditError('The name must start with a letter; letters, digits, spaces and underscores after that — no period, since formulas refer to it as Name.Property.');
@@ -41013,6 +41083,7 @@
           } else if (!isDocPage226 && folio336NamePending && ctx.id && folio336NamePending.id === ctx.id) {
             try { folioEvent270('save', { route: 'name-336', outcome: 'NAME-LANDED', msg: 'record ' + ctx.id + ': the parked name now applies — "' + String(name).slice(0, 60) + '"' }); } catch (e) {}
             folio336NamePending = null;
+            try { folio337PaintNamePark(); } catch (e) {}
           }
           /* Build -219 (WS5): the record name FOLLOWS the
              headline — the headline property's value is the
@@ -41185,8 +41256,14 @@
             rec.name = name; rec.kind = kind;
             /* Build -335 (Cluster D): cleaned like the
                doc-page icon above. */
+            var oldFace337 = (rec.emoji || '') + '|' + (rec.color || '');
             rec.emoji = folio335CleanEmoji(document.getElementById('objEditEmoji').value, rec.emoji || '');
             rec.color = document.getElementById('objEditColor').value || '';
+            /* Build -337 (Item D): a face change carried by
+               the staged save mints the authored stamp too —
+               whichever door changes the face, the claim
+               that reaches sync is stamped with this edit. */
+            if (((rec.emoji || '') + '|' + (rec.color || '')) !== oldFace337) { try { folio337StampFace(rec); } catch (e) {} }
             rec.props = props; rec.headline = headlineId; rec.art = artId;
           } else {
             rec = objNormalizeRec({
@@ -44976,57 +45053,192 @@
            the record at once on input, on Enter, and on blur
            (the change event); -335's validation still decides
            what may be stored — junk text restores the stored
-           value and says why, it never becomes the icon. */
+           value and says why, it never becomes the icon.
+           Build -337 (Item D): the owner's -336 Sync details
+           contain NOT ONE emoji-336 line — on his device the
+           commit never journaled, so from the log's side it
+           never ran. Two device-shaped causes, both fixed
+           here. (1) THE APPEND TRAP: the field opens holding
+           the stored emoji (Books Library's 📚); typing a
+           new emoji APPENDS it, and the -336 pick took the
+           FIRST grapheme — the stored one — so the commit
+           read clean === stored and exited silently, the
+           field snapping back to the old emoji: "typing
+           doesn't apply any changes at all", in the owner's
+           own -335 words. The pick now takes the grapheme
+           the owner just typed — the last valid emoji
+           grapheme in the field when it differs from the
+           stored value. (2) THE SILENT EXITS: every early
+           return in the commit was unrevealed. Every attempt
+           now journals (route emoji-337) with the raw value,
+           the pick, the stored value and the outcome, and
+           the wiring is doubled — the element listeners
+           below PLUS a capture-phase delegation on the
+           document for #objEditEmoji, so a pane re-render
+           that ever replaced the element could not detach
+           the commit; a same-value guard keeps the two
+           channels from double-committing one keystroke.
+           And the commit now STAMPS the face
+           (folio337StampFace): before -337 a face write
+           minted no stamp, the registry exported
+           modified_ms 0 for the record (objNormalizeRec
+           dropped `updated` outright), and the -332/-333
+           face adjudication settled local-vs-cloud by the
+           value tie-break — the cloud's stored emoji won
+           over the owner's new one on the next pull
+           whenever it sorted first. */
+        function folio337StampFace(rec) {
+          if (!rec) return;
+          var now337 = Date.now();
+          rec.updated = now337;
+          /* A converted record's registry stamp is its
+             document twin's `updated` (the -297 registry
+             entry reads d.updated), so the twin is stamped
+             too — both faces speak the same authored time. */
+          try {
+            var twin337 = (lib.docs || []).find(function (x) { return x.id === rec.id; });
+            if (twin337) twin337.updated = now337;
+          } catch (e) {}
+        }
         (function () {
-          var em336 = document.getElementById('objEditEmoji');
-          if (!em336 || em336._folio336Wired) return;
-          em336._folio336Wired = true;
-          function stored336() {
+          var em337 = document.getElementById('objEditEmoji');
+          function stored337() {
             if (!objEditCtx) return '';
             if (objEditCtx.scope === 'docpage') {
-              var d336 = (lib.docs || []).find(function (x) { return x.id === objEditCtx.docId; });
-              return d336 ? (d336.icon || '') : '';
+              var d337 = (lib.docs || []).find(function (x) { return x.id === objEditCtx.docId; });
+              return d337 ? (d337.icon || '') : '';
             }
             if (!objEditCtx.id) return '';
-            var f336 = objFindAny(objEditCtx.id);
-            return f336 && f336.rec ? (f336.rec.emoji || '') : '';
+            var f337 = objFindAny(objEditCtx.id);
+            return f337 && f337.rec ? (f337.rec.emoji || '') : '';
           }
-          function commit336() {
-            if (!objEditCtx) return;
-            var raw = String(em336.value || '').trim();
-            var clean = raw ? folio335EmojiGrapheme(raw) : '';
+          /* The grapheme the owner MEANS: with one grapheme
+             in the field, the -335 rule decides (a valid
+             emoji or nothing). With several — the stored
+             emoji still sitting in the field and the new
+             one typed after it — the last grapheme that is
+             a valid emoji and differs from the stored value
+             is the intent; if every grapheme is the stored
+             value or junk, the -335 first-grapheme rule
+             stands. */
+          function pick337(raw, stored) {
+            var t = String(raw || '').trim();
+            if (!t) return '';
+            var grams = [];
+            try {
+              if (window.Intl && Intl.Segmenter) {
+                var seg337 = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+                for (var part337 of seg337.segment(t)) grams.push(part337.segment);
+              }
+            } catch (e) {}
+            if (!grams.length) grams = Array.from(t);
+            if (grams.length > 1) {
+              for (var gi337 = grams.length - 1; gi337 >= 0; gi337--) {
+                var cand337 = folio335EmojiGrapheme(grams[gi337]);
+                if (cand337 && cand337 !== stored) return cand337;
+              }
+            }
+            return folio335EmojiGrapheme(t);
+          }
+          var lastCommit337 = { v: null, at: 0 };
+          var lastAttempt337 = { sig: '', at: 0 };
+          function commit337(el, via) {
+            var raw = String((el && el.value) || '').trim();
+            /* One keystroke, two channels (the element
+               listeners and the delegation net): the second
+               firing of the same attempt — same field value
+               against the same stored value, inside 400 ms —
+               is the same attempt and neither re-writes nor
+               re-journals. */
+            var sig337 = raw + '|' + (objEditCtx ? (objEditCtx.scope === 'docpage' ? objEditCtx.docId : objEditCtx.id) : '') + '|' + stored337();
+            var at337 = Date.now();
+            if (sig337 === lastAttempt337.sig && at337 - lastAttempt337.at < 400) return;
+            lastAttempt337 = { sig: sig337, at: at337 };
+            function log337(outcome, msg) {
+              try { folioEvent270('face', { route: 'emoji-337', outcome: outcome, msg: msg }); } catch (e) {}
+            }
+            if (!objEditCtx) { log337('NO-CONTEXT', 'emoji commit attempted via ' + via + ' with no editor open (field held "' + raw + '")'); return; }
+            var who337 = objEditCtx.scope === 'docpage' ? 'document ' + objEditCtx.docId : 'record ' + objEditCtx.id;
+            var stored = stored337();
+            var clean = raw ? pick337(raw, stored) : '';
             if (raw && !clean) {
-              em336.value = stored336();
+              el.value = stored;
+              log337('REJECTED', 'emoji field for ' + who337 + ' via ' + via + ': "' + raw + '" is not a single emoji — the stored value "' + (stored || '(none)') + '" stands');
               try { folioToast('Icons are a single emoji — that text was not applied.'); } catch (e) {}
               return;
             }
-            if (clean === stored336()) { em336.value = clean; return; }
+            if (clean === stored) {
+              el.value = clean;
+              log337('NOOP', 'emoji field for ' + who337 + ' via ' + via + ': the pick "' + (clean || '(cleared)') + '" already equals the stored value — nothing to write');
+              return;
+            }
+            var nowMs337 = Date.now();
+            if (lastCommit337.v === clean && nowMs337 - lastCommit337.at < 400) return;
+            lastCommit337 = { v: clean, at: nowMs337 };
             if (objEditCtx.scope === 'docpage') {
-              var d336w = (lib.docs || []).find(function (x) { return x.id === objEditCtx.docId; });
-              if (!d336w) return;
-              d336w.icon = clean;
+              var d337w = (lib.docs || []).find(function (x) { return x.id === objEditCtx.docId; });
+              if (!d337w) { log337('NO-TARGET', 'emoji commit for ' + who337 + ' via ' + via + ': the document face is gone — nothing written'); return; }
+              d337w.icon = clean;
+              d337w.updated = nowMs337;
               try { persist(true); } catch (e) {}
             } else {
-              if (!objEditCtx.id) return;
-              var f336w = objFindAny(objEditCtx.id);
-              if (!f336w || !f336w.rec) return;
-              f336w.rec.emoji = clean;
+              if (!objEditCtx.id) { log337('NO-TARGET', 'emoji commit via ' + via + ': the editor holds no saved record yet — nothing written'); return; }
+              var f337w = objFindAny(objEditCtx.id);
+              if (!f337w || !f337w.rec) { log337('NO-TARGET', 'emoji commit for ' + who337 + ' via ' + via + ': the record face is gone — nothing written'); return; }
+              f337w.rec.emoji = clean;
+              folio337StampFace(f337w.rec);
               try { objSave(); } catch (e) {}
             }
-            em336.value = clean;
-            try { folioEvent270('face', { route: 'emoji-336', outcome: 'COMMITTED', msg: 'emoji field committed "' + (clean || '(cleared)') + '" for ' + (objEditCtx.scope === 'docpage' ? 'document ' + objEditCtx.docId : 'record ' + objEditCtx.id) + ' through the direct path' }); } catch (e) {}
+            el.value = clean;
+            log337('COMMITTED', 'emoji field committed "' + (clean || '(cleared)') + '" for ' + who337 + ' via ' + via + ' (was "' + (stored || '(none)') + '"), stamped ' + nowMs337 + ' so the claim carries this edit to sync');
             try { renderDocList(); } catch (e) {}
             try { renderObjWsList(); } catch (e) {}
             try { wsDirtySoon227(); } catch (e) {}
           }
-          em336.addEventListener('input', function () {
-            var raw = String(em336.value || '').trim();
-            if (raw && folio335EmojiGrapheme(raw)) commit336();
-          });
-          em336.addEventListener('change', commit336);
-          em336.addEventListener('keydown', function (ev) {
-            if (ev.key === 'Enter') commit336();
-          });
+          window.folio337EmojiCommit = commit337;
+          if (em337 && !em337._folio337Wired) {
+            em337._folio337Wired = true;
+            em337.addEventListener('input', function () {
+              var raw = String(em337.value || '').trim();
+              if (raw && pick337(raw, stored337())) commit337(em337, 'input');
+            });
+            em337.addEventListener('change', function () { commit337(em337, 'change'); });
+            em337.addEventListener('keydown', function (ev) {
+              if (ev.key === 'Enter') commit337(em337, 'enter');
+            });
+          }
+          /* The delegation net: capture-phase, on the
+             document, for the field BY ID — if the pane's
+             element is ever replaced, the commit still
+             reaches it. The 400 ms same-value guard in
+             commit337 keeps the net and the element
+             listeners from double-writing one keystroke. */
+          if (!window._folio337EmojiDelegated) {
+            window._folio337EmojiDelegated = true;
+            document.addEventListener('input', function (ev) {
+              var t = ev.target;
+              if (!t || t.id !== 'objEditEmoji') return;
+              var raw = String(t.value || '').trim();
+              if (raw && pick337(raw, stored337())) commit337(t, 'delegated-input');
+            }, true);
+            document.addEventListener('change', function (ev) {
+              var t = ev.target;
+              if (!t || t.id !== 'objEditEmoji') return;
+              commit337(t, 'delegated-change');
+            }, true);
+            document.addEventListener('keydown', function (ev) {
+              var t = ev.target;
+              if (!t || t.id !== 'objEditEmoji' || ev.key !== 'Enter') return;
+              commit337(t, 'delegated-enter');
+            }, true);
+          }
+          /* Build -337 (Item A): the Name field paints the
+             parked-name line live as the owner types. */
+          var nm337 = document.getElementById('objEditName');
+          if (nm337 && !nm337._folio337ParkWired) {
+            nm337._folio337ParkWired = true;
+            nm337.addEventListener('input', function () { try { folio337PaintNamePark(); } catch (e) {} });
+          }
         })();
         /* Build -183 (WS5): Enter walks the object modal.
            Pressing Enter inside a single-line input moves
@@ -62160,7 +62372,31 @@
              lossless, the template rule. Any other tab
              retires the stage first. */
           if (typeof tabRecIsObj228 === 'function' && tabRecIsObj228(r)) {
-            if (id === tabActiveId && rec228StageRef) { tabEnsureVisible(id, true); return; }
+            /* Build -337 (Item B): the already-active
+               shortcut must verify the STAGE holds this
+               tab's record, not merely that some stage is
+               up. The -336 device log shows the failure as
+               routine: an earlier activation moved
+               tabActiveId onto the new tab while the stage
+               kept the previous record, and every later
+               click on the tab took this shortcut and
+               returned — the tab was "active", the pane
+               showed the previous record, and only the
+               +160 ms assert (or the -306 fallback) ever
+               healed it, a beat after the owner's
+               screenshot caught header, star and pane
+               disagreeing. A stage naming a DIFFERENT
+               record falls through to the full activation
+               below, which seats this record in the same
+               call — first click, every click. */
+            if (id === tabActiveId && rec228StageRef) {
+              var want337 = tabObjRefOf228(r);
+              var stage337 = rec228StageRef;
+              var same337 = !!(want337 && stage337 && want337.kind === stage337.kind && want337.id === stage337.id &&
+                (want337.kind !== 'obj' || want337.scope === stage337.scope));
+              if (same337) { tabEnsureVisible(id, true); return; }
+              try { folioEvent270('tab', { route: 'tab-337', outcome: 'STAGE-MISMATCH', msg: 'tab ' + id + ' is marked active but the stage holds ' + (stage337.kind === 'obj' ? 'record ' + stage337.id : stage337.kind + ' ' + stage337.id) + ' — running the full activation so the pane lands on the tab\u2019s own record' }); } catch (e) {}
+            }
             tabSaveNav();
             tabActiveId = id;
             tabLoadNav(r);
@@ -63846,6 +64082,13 @@
         }
         function tabRender() {
           if (!tabStripEl || !tabBandsEl) return;
+          /* Build -337 (Item B): a re-render retires any
+             in-flight spine scroll animation — the elements
+             it was animating are about to be rebuilt, and a
+             surviving anim flag would leave the new layout
+             in the continuous mapping (see the tabLayout
+             clamp) instead of the snapped resting one. */
+          try { tabScrollAnimStop265(); } catch (e) {}
           tabStripEl.innerHTML = '';
           tabBandsEl.innerHTML = '';
           if (paperSheetsEl) paperSheetsEl.innerHTML = '';
@@ -64519,6 +64762,24 @@
              is consumed (drag centres included). */
           if (zoneTop) tabLayoutCache.forEach(function (c) { c.top += zoneTop; });
           tabLayoutCache.forEach(function (c) {
+            /* Build -337 (Item B): no spine ever renders
+               TALLER than its natural height. In the -264
+               continuous (in-flight) mapping a spine
+               straddling the window is stretched across the
+               window's whole span; when a layout lands in
+               that mapping and no snapped re-layout follows
+               — the owner's newly created Test Record tab,
+               photographed stretched over most of the pane
+               while its siblings sat at natural height —
+               the stretch persists as the resting state.
+               The clamp makes spine height a pure function
+               of the tab's own title (tabNaturalHeight's
+               64–184px), uniform for every tab however the
+               record was created; edge-zone slivers below
+               the window keep their thinner rendering,
+               which is the pile cue and never exceeds the
+               natural height either. */
+            if (c.vh && c.sh > c.vh) c.sh = c.vh;
             c.el.style.top = c.top + 'px';
             c.el.style.height = c.sh + 'px';
             c.el.classList.toggle('sliver', c.sh < 26);
@@ -77609,7 +77870,7 @@
         }
         function uniWriteMarker237() {
           if (!sb || !sbUser) return Promise.resolve(false);
-          var row = { key: UNI_SYNC_KEY237, data: { unified: true, build: '20251205-336', at: Date.now() }, updated_at: new Date().toISOString() };
+          var row = { key: UNI_SYNC_KEY237, data: { unified: true, build: '20251205-337', at: Date.now() }, updated_at: new Date().toISOString() };
           return Promise.resolve(sb.from('theme_styles').upsert(row, { onConflict: 'key' })).then(function (r) {
             return !(r && r.error);
           }).catch(function () { return false; });
@@ -81849,7 +82110,7 @@
               if (nLib239.tagMeta && typeof nLib239.tagMeta === 'object') Object.keys(nLib239.tagMeta).forEach(function (k) { if (nLib239.tagMeta[k] && typeof nLib239.tagMeta[k] === 'object') nLib239.tagMeta[k].updated = now; });
               if (newRec239.stores.objects && typeof newRec239.stores.objects.updated === 'number') newRec239.stores.objects.updated = now;
               if (newRecChunked241) {
-                var baseN241 = { version: 3, build: newRec239.build || '20251205-336', chunked: true, recordsSlim: true, migratedAt: newRec239.migratedAt || now, records: newRec239.records, counts: newRec239.counts, checksum: newRec239.checksum };
+                var baseN241 = { version: 3, build: newRec239.build || '20251205-337', chunked: true, recordsSlim: true, migratedAt: newRec239.migratedAt || now, records: newRec239.records, counts: newRec239.counts, checksum: newRec239.checksum };
                 var setN241 = folioBuildChunkSet241(newRec239.stores.library, newRec239.stores.objects, baseN241);
                 Object.keys(newStorage).forEach(function (k) { if (k.indexOf(REC_KEY + '.k') === 0 || k.indexOf(REC_KEY + '.g') === 0) delete newStorage[k]; });
                 setN241.chunks.forEach(function (c) { newStorage[c.key] = c.value; });
@@ -95266,59 +95527,114 @@
         function rec230MembersOf(ref) {
           var out = [];
           var seen = {};
-          function pushDoc(d, byRule) {
-            if (!d) return;
-            var k = 'doc:' + d.id;
-            /* Build -299 (Part 1): stored wins, in both
-               directions. A rule sighting must never POISON a
-               member the stored list also claims (the old line
-               upgraded a stored member to by-rule on a second
-               sighting); a stored sighting always clears a
-               by-rule mark left by an earlier source. */
-            if (seen[k]) { if (!byRule) seen[k].byRule = false; return; }
-            /* Build -335 (Cluster B exhibit): the dedupe is
-               by IDENTITY across faces. A converted document
-               sighted earlier through its record face (an
-               'obj:global:' entry) is the SAME member — the
-               document face wins (the standing -297 rule: a
-               converted document's record never also renders
-               as an object row), so the object sighting is
-               withdrawn and the document sighting stands.
-               Before this, the two namespaces ('doc:' vs
-               'obj:global:') never met, and a member held
-               under both spellings — exactly what a "Move
-               all members here" writes — rendered TWICE
-               under its host (the owner's Yiddish Lullabies,
-               Video 5). */
-            var ok335 = 'obj:global:' + d.id;
-            if (seen[ok335]) {
-              var oi335 = out.indexOf(seen[ok335]);
-              if (oi335 !== -1) out.splice(oi335, 1);
-              delete seen[ok335];
-            }
-            var m = { t: 'doc', doc: d, byRule: !!byRule };
-            seen[k] = m; out.push(m);
+          /* Build -337 (Item C): the dedupe key is the
+             CANONICAL identity — the -262 redirect-resolved
+             id — shared by every face and every spelling.
+             The -335 dedupe keyed raw ids in two namespaces
+             ('doc:<id>' vs 'obj:global:<id>'), so it only
+             ever met when both faces carried the SAME id.
+             On the owner's device the duplicated members of
+             Jew Stuff are sighted under two DIFFERENT ids:
+             the stored lists still name a pre-merge loser
+             (Grief of A People: dmvfrxo5wqz4qp0) while the
+             other enumeration names the survivor
+             (b7928ec3-cab9-5008-abb7-7e12e7978fd3) — the
+             raw keys never met, both rows painted (one
+             plain document row, one badged record row), and
+             the -336 dedupe never fired at all because it
+             lives in folderEl, a render path these
+             collection rows do not take: an expanded
+             collection's children are painted HERE, by
+             rec230MembersBox out of this enumeration (the
+             owner's -336 session log holds not one tree-336
+             line, and its heal-313 line proves his stored
+             lists really do hold the same record under two
+             faces). Every sighting below is keyed by
+             canon337(id); the document face wins a contested
+             identity (the -297 rule), a survivor face wins
+             over its redirected loser, and every suppression
+             journals (route tree-337) with both raw ids, so
+             the next paste names the source lists that fed
+             the duplicate. */
+          function canon337(id) {
+            if (!id) return '';
+            try { return folioIdRedirResolve262(id) || String(id); } catch (e) { return String(id); }
           }
-          function pushObj(rec, scope) {
-            if (!rec) return;
-            /* Build -335 (Cluster B exhibit): a GLOBAL
-               record whose identity is a document is that
-               document — the sighting is handed to pushDoc,
-               so the member renders once, on its document
-               face, whichever spelling the member list used. */
-            if (scope === 'global') {
-              var dd335 = null;
-              try { dd335 = lib.docs.find(function (x) { return x.id === rec.id; }) || null; } catch (e) {}
-              if (dd335) { pushDoc(dd335, false); return; }
+          function hostName337() {
+            try {
+              if (ref.kind === 'folder') { var hf337 = folderById(ref.id); return hf337 ? (hf337.name || ref.id) : ref.id; }
+              var hr337 = rec228Resolve(ref);
+              return hr337 ? (objHeadline(hr337, null) || ref.id) : ref.id;
+            } catch (e) { return ref.id || '?'; }
+          }
+          function dropLog337(keptDesc, dropDesc, c) {
+            try { folioEvent270('tree', { route: 'tree-337', outcome: 'DEDUPED', msg: 'members of "' + hostName337() + '": ' + dropDesc + ' suppressed — ' + keptDesc + ' already stands for canonical identity ' + c + '; one row per identity per host' }); } catch (e) {}
+          }
+          function pushDoc(d, byRule, src337) {
+            if (!d) return;
+            var c = canon337(d.id);
+            /* A sighting naming a redirected loser renders
+               the SURVIVOR's document face when this device
+               holds it — the row the owner opens is the
+               surviving record, never the loser's ghost. */
+            var face = d;
+            if (c && c !== d.id) {
+              var sd337 = (lib.docs || []).find(function (x) { return x.id === c; });
+              if (sd337) face = sd337;
             }
-            var k = 'obj:' + scope + ':' + rec.id;
-            if (seen[k]) return;
-            var m = { t: 'obj', rec: rec, scope: scope };
-            seen[k] = m; out.push(m);
+            var ex = seen[c];
+            if (ex) {
+              if (ex.t === 'obj') {
+                var oi337 = out.indexOf(ex);
+                if (oi337 !== -1) out.splice(oi337, 1);
+                dropLog337('document face ' + face.id + ' (via ' + (src337 || 'stored') + ')', 'record face ' + ex.rec.id + ' (via ' + (ex.src337 || 'stored') + ')', c);
+              } else {
+                /* Build -299 (Part 1): stored wins, in both
+                   directions — a stored sighting clears a
+                   by-rule mark left by an earlier source. */
+                if (!byRule) ex.byRule = false;
+                return;
+              }
+            }
+            var m = { t: 'doc', doc: face, byRule: !!byRule, src337: src337 || '' };
+            seen[c] = m; out.push(m);
+          }
+          function pushObj(rec, scope, src337) {
+            if (!rec) return;
+            var c = canon337(rec.id);
+            /* A record whose CANONICAL identity is a
+               document is that document — whichever
+               spelling the member list used, the loser's
+               included (the -335 test compared the raw id
+               against the document list and missed every
+               redirected spelling). */
+            var docFace337 = null;
+            try {
+              docFace337 = (lib.docs || []).find(function (x) { return x.id === c; }) ||
+                (lib.docs || []).find(function (x) { return canon337(x.id) === c; }) || null;
+            } catch (e) {}
+            if (docFace337) { pushDoc(docFace337, false, src337); return; }
+            var ex = seen[c];
+            if (ex) {
+              if (ex.t === 'obj' && ex.rec.id !== c && rec.id === c) {
+                var loser337 = ex.rec.id;
+                ex.rec = rec;
+                dropLog337('survivor record face ' + c + ' (via ' + (src337 || 'stored') + ')', 'redirected loser record face ' + loser337 + ' (via ' + (ex.src337 || 'stored') + ')', c);
+              }
+              return;
+            }
+            /* A loser spelling renders the survivor's
+               record face when held in the same scope. */
+            var faceRec = rec;
+            if (c && c !== rec.id) {
+              try { var sf337 = objFindAny(c); if (sf337 && sf337.rec && sf337.scope === scope) faceRec = sf337.rec; } catch (e) {}
+            }
+            var m = { t: 'obj', rec: faceRec, scope: scope, src337: src337 || '' };
+            seen[c] = m; out.push(m);
           }
           function pushFolder(f) {
             if (!f) return;
-            var k = 'folder:' + f.id;
+            var k = 'folder:' + canon337(f.id);
             if (seen[k]) return;
             var m = { t: 'folder', folder: f };
             seen[k] = m; out.push(m);
@@ -95329,8 +95645,8 @@
                the objects homed in it. Subcollections are
                structural — the tree already nests them. */
             sortedDocs().filter(function (d) { return d.folderId === ref.id; })
-              .forEach(function (d) { pushDoc(d, false); });
-            rec228FolderObjects(ref.id).forEach(function (r) { pushObj(r, 'global'); });
+              .forEach(function (d) { pushDoc(d, false, 'folder-file'); });
+            rec228FolderObjects(ref.id).forEach(function (r) { pushObj(r, 'global', 'folder-homed'); });
             return out;
           }
           var rec = rec228Resolve(ref);
@@ -95339,7 +95655,7 @@
           objWsCollProps(rec.props).forEach(function (p) {
             if (p.smart === true) {
               (smartMemberDocs({ smart: true, source: p.source, excluded: p.excluded }) || [])
-                .forEach(function (d) { pushDoc(d, true); });
+                .forEach(function (d) { pushDoc(d, true, 'rule'); });
               return;
             }
             var stored = {};
@@ -95371,10 +95687,10 @@
                   } catch (e2) {}
                 }
                 if (!isStored299) { try { if (folioStoredCoversHost301(rec, pr.docId)) isStored299 = true; } catch (e3) {} }
-                pushDoc(lib.docs.find(function (x) { return x.id === pr.docId; }), !isStored299);
+                pushDoc(lib.docs.find(function (x) { return x.id === pr.docId; }), !isStored299, isStored299 ? 'stored' : 'rule');
                 return;
               }
-              pushObj(e.rec, e.scope);
+              pushObj(e.rec, e.scope, 'stored');
             });
           });
           return out;
@@ -95391,7 +95707,29 @@
              dragged out of a collection in the sidebar. */
           var hostKey300 = '';
           try { hostKey300 = ref.kind === 'folder' ? 'folder:' + ref.id : rec228TabIdFor(ref); } catch (e) {}
-          rec230MembersOf(ref).forEach(function (m) {
+          var members337 = rec230MembersOf(ref);
+          /* Build -337 (Item C): for one boot, every host's
+             enumeration is journaled row by row — the face
+             each row renders on, the source list that
+             sighted it, and its canonical identity — so a
+             paste from the device names the exact sources
+             behind any row, duplicate or not, instead of
+             another round of inference. */
+          try {
+            if (hostKey300 && !rec230MemberRows._enumLogged337) rec230MemberRows._enumLogged337 = {};
+            if (hostKey300 && !rec230MemberRows._enumLogged337[hostKey300]) {
+              rec230MemberRows._enumLogged337[hostKey300] = true;
+              var parts337 = members337.map(function (m) {
+                var nm337 = m.t === 'doc' ? (m.doc.title || m.doc.id) : (m.t === 'folder' ? (m.folder.name || m.folder.id) : (objHeadline(m.rec, null) || m.rec.id));
+                var id337 = m.t === 'doc' ? m.doc.id : (m.t === 'folder' ? m.folder.id : m.rec.id);
+                var cn337 = id337;
+                try { cn337 = folioIdRedirResolve262(id337) || id337; } catch (e) {}
+                return '"' + nm337 + '" [' + m.t + ' via ' + (m.src337 || 'stored') + ', id ' + id337 + (cn337 !== id337 ? ', canon ' + cn337 : '') + ']';
+              });
+              folioEvent270('tree', { route: 'tree-337', outcome: 'ENUMERATED', msg: 'members of host ' + hostKey300 + ': ' + members337.length + ' row(s) — ' + parts337.join(' · ') });
+            }
+          } catch (e) {}
+          members337.forEach(function (m) {
             try {
               if (m.t === 'doc') {
                 /* Build -312 (Part 4c): the member row threads
@@ -95942,6 +96280,12 @@
         function folio309SetObjFace(rec, scope, field, value) {
           if (field === 'emoji') rec.emoji = value || '';
           else rec.color = value || '';
+          /* Build -337 (Item D): a face pick mints the
+             authored stamp, like the Properties field's
+             commit — an unstamped face write is exactly
+             what the sync adjudication used to overrule. */
+          try { folio337StampFace(rec); } catch (e) {}
+          try { folioEvent270('face', { route: 'emoji-337', outcome: 'COMMITTED', msg: 'face popover committed ' + field + ' "' + (value || '(cleared)') + '" for record ' + rec.id + ', stamped ' + (rec.updated || 0) }); } catch (e) {}
           try { objSave(); } catch (e) {}
           try { renderDocList(); } catch (e) {}
           try { renderObjWsList(); } catch (e) {}
@@ -96569,10 +96913,35 @@
           if (objEditCtx && objEditCtx.id === ctx.id) { wsSetTab(ws); return; }
           var f = objFindAny(ctx.id);
           if (!f) return;
-          wsSelectObject(f.scope, f.rec.id);
-          setTimeout(function () {
+          /* Build -337 (Item B): land in THIS render, not a
+             tick later. The -336 device log shows the
+             guarded hand-off (wsSelectObject ->
+             wsGuardDirty) leaving the workbench on the
+             previous record as a matter of routine — the
+             tab-336 assert then healed it at +160 ms, and
+             the owner's screenshots catch the wrong pane
+             in between (08:29: Books Library's pane under
+             Test Record's header). When the seated editor
+             is CLEAN, the guard has nothing to ask: start
+             the edit on the tab's record directly, here,
+             synchronously, and set the pane in the same
+             pass — header, star and pane all read the
+             landed record before anything paints. A DIRTY
+             editor keeps the guarded path exactly as
+             before (the Save/Discard confirm is a real
+             question, and it is the only case the guard
+             exists for). */
+          var clean337 = true;
+          try { clean337 = (typeof wsIsDirty === 'function') ? !wsIsDirty() : true; } catch (e) { clean337 = false; }
+          if (clean337) {
+            wsStartEdit(f.scope, f.rec);
             if (objEditCtx && objEditCtx.id === ctx.id && objWsCtx) wsSetTab(ws);
-          }, 30);
+          } else {
+            wsSelectObject(f.scope, f.rec.id);
+            setTimeout(function () {
+              if (objEditCtx && objEditCtx.id === ctx.id && objWsCtx) wsSetTab(ws);
+            }, 30);
+          }
           /* Build -336 (Cluster B): the landing is ASSERTED,
              not hoped for. The -335 heal re-showed the record
              through the same guarded hand-off
@@ -97646,7 +98015,7 @@
             try { tabRender(); } catch (e) {}
             rec228PaintRail();
           });
-          rec228PropRow(host, 'Emoji', rec.emoji || '', function (v) { rec.emoji = v; objSave(); renderDocList(); try { tabRender(); } catch (e) {} });
+          rec228PropRow(host, 'Emoji', rec.emoji || '', function (v) { rec.emoji = v; try { folio337StampFace(rec); } catch (e) {} objSave(); renderDocList(); try { tabRender(); } catch (e) {} });
           var crow = document.createElement('div');
           crow.className = 'rec-rail228-row';
           var cnm = document.createElement('span');
@@ -101753,7 +102122,7 @@
           rec250MigState.failed = failed.length;
           if (converted) { try { objSave(); } catch (e) {} }
           try {
-            localStorage.setItem('folio.bodymig.v250', JSON.stringify({ at: Date.now(), build: '20251205-336', runs: rec250MigState.runs, converted: rec250MigState.converted, failed: failed.length }));
+            localStorage.setItem('folio.bodymig.v250', JSON.stringify({ at: Date.now(), build: '20251205-337', runs: rec250MigState.runs, converted: rec250MigState.converted, failed: failed.length }));
           } catch (e) {}
           if (failed.length) rec250ShowBodyBanner(failed.length);
           else rec250HideBodyBanner();
@@ -102800,7 +103169,7 @@
         } catch (e) {}
         try { folio252Snap = JSON.parse(localStorage.getItem('folio252.syncsnap') || '{}') || {}; } catch (e) { folio252Snap = {}; }
         function folio252SaveMarker() {
-          try { localStorage.setItem('folio.migration.v252', JSON.stringify({ done: true, at: Date.now(), build: '20251205-336', folders: Object.keys(folio252Set) })); } catch (e) {}
+          try { localStorage.setItem('folio.migration.v252', JSON.stringify({ done: true, at: Date.now(), build: '20251205-337', folders: Object.keys(folio252Set) })); } catch (e) {}
         }
         function folio252SaveSnap() {
           try { localStorage.setItem('folio252.syncsnap', JSON.stringify(folio252Snap)); } catch (e) {}
@@ -106212,7 +106581,7 @@
         }
         function folio307Pass() {
           var pairs = folio307Enumerate();
-          var report = { done: true, at: Date.now(), build: '20251205-336', pairs: [], folded: 0, conflicts: 0, removedOnly: 0, retired: 0, failed: 0 };
+          var report = { done: true, at: Date.now(), build: '20251205-337', pairs: [], folded: 0, conflicts: 0, removedOnly: 0, retired: 0, failed: 0 };
           if (!pairs.length) {
             folio307State.remaining = 0;
             /* An earlier boot's report is the audit record of
@@ -108573,7 +108942,7 @@
             (converted || []).forEach(function (p) { conv[p.folderId] = { folder: p.folderId, survivor: p.survivorId, name: p.name || '' }; });
             if (prev && prev.done && !(converted && converted.length)) return;
             localStorage.setItem(FOLIO315_KEY, JSON.stringify({
-              done: true, at: Date.now(), build: '20251205-336',
+              done: true, at: Date.now(), build: '20251205-337',
               converted: Object.keys(conv).map(function (k) { return conv[k]; }),
               skipped: (skipped || []).map(function (s) { return { folder: s.folderId, name: s.name || '', why: s.why || '' }; }),
             }));
