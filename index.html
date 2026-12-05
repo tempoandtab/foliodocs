@@ -25,7 +25,7 @@
          cached bundle can never ride along under fresh HTML
          — the menu stamp and the editor code can no longer
          silently disagree. Bump the ?v= value with this one. -->
-    <meta name="folio-build" content="20251205-337" />
+    <meta name="folio-build" content="20251205-338" />
     <title>FolioDocs</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26105,7 +26105,7 @@
               try { console.error('[FolioDocs migration -237] refused:', problems); } catch (e3) {}
               return false;
             }
-            var payload = { version: 3, build: '20251205-337', migratedAt: Date.now(), records: built.records, counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
+            var payload = { version: 3, build: '20251205-338', migratedAt: Date.now(), records: built.records, counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
             /* Build -241: persistence IS the chunked unify
                sequence (folioChunkedUnify241, in the -241 block
                below). The -239/-240 single-key persist wrote
@@ -26494,8 +26494,8 @@
         }
         function folioCommitUnify241(built, before, memberSum, diskPayload) {
           try {
-            localStorage.setItem(MIG_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251205-337', total: before.total, members: before.members }));
-            localStorage.setItem(RET_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251205-337', total: before.total, members: before.members }));
+            localStorage.setItem(MIG_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251205-338', total: before.total, members: before.members }));
+            localStorage.setItem(RET_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251205-338', total: before.total, members: before.members }));
           } catch (e) {
             folioUnifyState241 = { status: 'write-failed', detail: 'the unified store is whole on disk, but the completion markers could not be written — the next boot will finish the retirement from the saved store' };
             return false;
@@ -26512,7 +26512,7 @@
           } catch (e) {}
           folioDrain241 = null;
           folioRetired239 = true;
-          folioRegistry = { version: 3, build: '20251205-337', migratedAt: (diskPayload && diskPayload.migratedAt) || Date.now(), records: built.records, counts: { total: before.total, members: memberSum }, checksum: before.checksum, stores: { library: lib, objects: objStore } };
+          folioRegistry = { version: 3, build: '20251205-338', migratedAt: (diskPayload && diskPayload.migratedAt) || Date.now(), records: built.records, counts: { total: before.total, members: memberSum }, checksum: before.checksum, stores: { library: lib, objects: objStore } };
           folioUnifyState241 = { status: 'retired', detail: before.total + ' records, ' + memberSum + ' stored memberships' };
           folioRetireState239 = { status: 'retired', detail: folioUnifyState241.detail };
           folioClearStateBanner241();
@@ -26564,7 +26564,7 @@
             if (disk0 && disk0.version >= 3 && disk0.stores && disk0.counts && disk0.counts.total === before.total && disk0.counts.members === before.members && disk0.checksum === before.checksum) {
               return folioCommitUnify241(built, before, memberSum, disk0);
             }
-            var base = { version: 3, build: '20251205-337', chunked: true, recordsSlim: true, migratedAt: (folioRegistry && folioRegistry.migratedAt) || Date.now(), records: folioSlimRecords241(built.records), counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
+            var base = { version: 3, build: '20251205-338', chunked: true, recordsSlim: true, migratedAt: (folioRegistry && folioRegistry.migratedAt) || Date.now(), records: folioSlimRecords241(built.records), counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
             set = folioBuildChunkSet241(lib, objStore, base);
             journal = folioReadJournal241();
             if (!journal || journal.checksum !== before.checksum || !journal.done || typeof journal.done !== 'object') {
@@ -26670,7 +26670,7 @@
              restores the previous whole store rather than
              leaving a torn one. */
           var base = {
-            version: 3, build: '20251205-337', chunked: true, recordsSlim: true,
+            version: 3, build: '20251205-338', chunked: true, recordsSlim: true,
             migratedAt: (prev && prev.migratedAt) || Date.now(),
             records: folioSlimRecords241(built.records),
             counts: { total: built.records.length, members: memberSum },
@@ -28249,7 +28249,7 @@
             lastReg: function () { return folioLastRegSig270; },
           };
         } catch (e) {}
-        folioEvent270('boot', { route: 'build-270', outcome: 'SESSION-START', msg: 'build 20251205-337 · ' + folioEventsRestored270 + ' earlier event(s) restored from the previous session' + (folioEventsRestored270 ? ' — events above this line predate the last reload' : '') + ' · IndexedDB ' + (folioIDBSettled242 ? 'already settled' : 'not yet settled') + ' · degraded ' + (folioIDBDegraded253 ? 'yes' : 'no') });
+        folioEvent270('boot', { route: 'build-270', outcome: 'SESSION-START', msg: 'build 20251205-338 · ' + folioEventsRestored270 + ' earlier event(s) restored from the previous session' + (folioEventsRestored270 ? ' — events above this line predate the last reload' : '') + ' · IndexedDB ' + (folioIDBSettled242 ? 'already settled' : 'not yet settled') + ' · degraded ' + (folioIDBDegraded253 ? 'yes' : 'no') });
         /* ============================================================
            BUILD -271 — SESSION BINDING BY IDENTITY.
            What -270's session log proved on the owner's iPad:
@@ -28410,7 +28410,7 @@
         var folioIDBState242 = { status: 'pending', detail: '' };
         var folioIDBEstimate242 = null;
         function folioStamp242() {
-          try { return (typeof FOLIO_BUILD === 'string' && FOLIO_BUILD) ? FOLIO_BUILD : '20251205-337'; } catch (e) { return '20251205-337'; }
+          try { return (typeof FOLIO_BUILD === 'string' && FOLIO_BUILD) ? FOLIO_BUILD : '20251205-338'; } catch (e) { return '20251205-338'; }
         }
         function folioIDBMarkerParsed242() {
           if (folioIDBMarkerParsed242Cache) return folioIDBMarkerParsed242Cache;
@@ -41186,8 +41186,19 @@
             ddoc226.updated = Date.now();
             /* Build -335 (Cluster D): the face field is
                cleaned at the save seam — a valid emoji or
-               empty; junk text keeps the stored icon. */
-            ddoc226.icon = folio335CleanEmoji(document.getElementById('objEditEmoji').value, ddoc226.icon || '');
+               empty; junk text keeps the stored icon.
+               Build -338 (Item D): an EMPTY field at the
+               save seam keeps the stored icon too — a clear
+               is an explicit act that rides the emoji
+               commit's armed path (commit337), never a
+               side effect of a save that happened to run
+               while the field was momentarily empty (the
+               -337 device sequence: the owner emptied the
+               junk 'Z', this seam's next save wrote ''
+               over the stored value before his pick ever
+               landed). */
+            var emRaw338d = String((document.getElementById('objEditEmoji') || {}).value || '').trim();
+            if (emRaw338d) ddoc226.icon = folio335CleanEmoji(emRaw338d, ddoc226.icon || '');
             var dc226 = document.getElementById('objEditColor').value || '';
             ddoc226.color = /^#[0-9a-fA-F]{6}$/.test(dc226) ? dc226 : (ddoc226.color || '');
             if (!objStore.docProps) objStore.docProps = {};
@@ -41255,9 +41266,14 @@
             var oldRecName283 = rec.name;
             rec.name = name; rec.kind = kind;
             /* Build -335 (Cluster D): cleaned like the
-               doc-page icon above. */
+               doc-page icon above.
+               Build -338 (Item D): an empty field at this
+               seam keeps the stored emoji, exactly as
+               above — clears ride commit337's armed path,
+               never a save that caught the field empty. */
             var oldFace337 = (rec.emoji || '') + '|' + (rec.color || '');
-            rec.emoji = folio335CleanEmoji(document.getElementById('objEditEmoji').value, rec.emoji || '');
+            var emRaw338o = String((document.getElementById('objEditEmoji') || {}).value || '').trim();
+            if (emRaw338o) rec.emoji = folio335CleanEmoji(emRaw338o, rec.emoji || '');
             rec.color = document.getElementById('objEditColor').value || '';
             /* Build -337 (Item D): a face change carried by
                the staged save mints the authored stamp too —
@@ -45142,8 +45158,30 @@
           }
           var lastCommit337 = { v: null, at: 0 };
           var lastAttempt337 = { sig: '', at: 0 };
-          function commit337(el, via) {
-            var raw = String((el && el.value) || '').trim();
+          /* Build -338 (Item D): the ARMED value — what the
+             field held when the owner entered it (focusin,
+             below) for this editor seat. A clear is an
+             explicit act: the field emptied from exactly the
+             stored value during one visit. An empty read at
+             change time after the field held anything else
+             is NOT a clear and never writes: on the owner's
+             -337 device the field held the junk letter 'Z'
+             over a stored '' on Yiddish Lullabies; he
+             emptied it, a save repainted the pane mid-pick
+             ("Saving…" is on camera), the system picker's
+             grapheme never reached the live field, and the
+             blur-time change read '' and journaled a
+             "(cleared)" NOOP against a stored '' — the face
+             then rendered its default glyph, which he read
+             as "it changed my emoji into a folder icon". */
+          var arm338 = { key: '', value: null };
+          function ctxKey338() {
+            if (!objEditCtx) return '';
+            return objEditCtx.scope === 'docpage' ? 'doc:' + objEditCtx.docId : 'rec:' + (objEditCtx.id || '');
+          }
+          function commit337(el, via, explicit338) {
+            var hasExplicit338 = explicit338 != null;
+            var raw = hasExplicit338 ? String(explicit338) : String((el && el.value) || '').trim();
             /* One keystroke, two channels (the element
                listeners and the delegation net): the second
                firing of the same attempt — same field value
@@ -45155,12 +45193,38 @@
             if (sig337 === lastAttempt337.sig && at337 - lastAttempt337.at < 400) return;
             lastAttempt337 = { sig: sig337, at: at337 };
             function log337(outcome, msg) {
-              try { folioEvent270('face', { route: 'emoji-337', outcome: outcome, msg: msg }); } catch (e) {}
+              try { folioEvent270('face', { route: 'emoji-338', outcome: outcome, msg: msg }); } catch (e) {}
             }
             if (!objEditCtx) { log337('NO-CONTEXT', 'emoji commit attempted via ' + via + ' with no editor open (field held "' + raw + '")'); return; }
             var who337 = objEditCtx.scope === 'docpage' ? 'document ' + objEditCtx.docId : 'record ' + objEditCtx.id;
             var stored = stored337();
-            var clean = raw ? pick337(raw, stored) : '';
+            var clean;
+            if (hasExplicit338) {
+              /* Build -338 (Item D): the pick event's OWN
+                 value — the grapheme the event carried —
+                 validated as itself. Never a re-read of the
+                 field, never the append-trap resolution over
+                 whatever the field happens to hold by the
+                 time a change handler runs. */
+              clean = raw ? (folio335EmojiGrapheme(raw) || '') : '';
+            } else if (!raw) {
+              /* Build -338 (Item D): an empty field read is
+                 a clear ONLY when armed — the owner entered
+                 the field while it held exactly the stored
+                 value and emptied it in that visit. Any
+                 other empty read (the field held junk, or a
+                 pick never landed) restores the stored value
+                 into the field and writes NOTHING. */
+              var armedClear338 = stored !== '' && arm338.key === ctxKey338() && arm338.value === stored;
+              if (!armedClear338) {
+                if (el) el.value = stored;
+                log337('EMPTY-READ', 'emoji field for ' + who337 + ' via ' + via + ': the field read empty at commit time, but it was entered holding "' + (arm338.value == null ? '(never focused)' : arm338.value) + '" against a stored value of "' + (stored || '(none)') + '" — not an explicit clear, so nothing was written and the stored value stands');
+                return;
+              }
+              clean = '';
+            } else {
+              clean = pick337(raw, stored);
+            }
             if (raw && !clean) {
               el.value = stored;
               log337('REJECTED', 'emoji field for ' + who337 + ' via ' + via + ': "' + raw + '" is not a single emoji — the stored value "' + (stored || '(none)') + '" stands');
@@ -45190,18 +45254,35 @@
               try { objSave(); } catch (e) {}
             }
             el.value = clean;
+            arm338 = { key: ctxKey338(), value: clean };
             log337('COMMITTED', 'emoji field committed "' + (clean || '(cleared)') + '" for ' + who337 + ' via ' + via + ' (was "' + (stored || '(none)') + '"), stamped ' + nowMs337 + ' so the claim carries this edit to sync');
             try { renderDocList(); } catch (e) {}
             try { renderObjWsList(); } catch (e) {}
             try { wsDirtySoon227(); } catch (e) {}
           }
           window.folio337EmojiCommit = commit337;
+          /* Build -338 (Item D): an input event commits the
+             value the EVENT carries — ev.data, the inserted
+             grapheme — whenever it carries one; the field's
+             current value is only the fallback for events
+             that carry no data. A platform emoji pick
+             delivers its grapheme as event data at the
+             moment of the pick, even when a concurrent pane
+             repaint keeps the field itself from ever
+             showing it — the -337 handlers, which re-read
+             the field at change time, could only ever see
+             the repaint's aftermath. */
+          function folio338FromInput(el, ev, via) {
+            if (ev && typeof ev.data === 'string' && ev.data) {
+              var g338 = folio335EmojiGrapheme(ev.data);
+              if (g338) { commit337(el, via + '-pick', ev.data); return; }
+            }
+            var raw = String((el && el.value) || '').trim();
+            if (raw && pick337(raw, stored337())) commit337(el, via);
+          }
           if (em337 && !em337._folio337Wired) {
             em337._folio337Wired = true;
-            em337.addEventListener('input', function () {
-              var raw = String(em337.value || '').trim();
-              if (raw && pick337(raw, stored337())) commit337(em337, 'input');
-            });
+            em337.addEventListener('input', function (ev) { folio338FromInput(em337, ev, 'input'); });
             em337.addEventListener('change', function () { commit337(em337, 'change'); });
             em337.addEventListener('keydown', function (ev) {
               if (ev.key === 'Enter') commit337(em337, 'enter');
@@ -45218,8 +45299,17 @@
             document.addEventListener('input', function (ev) {
               var t = ev.target;
               if (!t || t.id !== 'objEditEmoji') return;
-              var raw = String(t.value || '').trim();
-              if (raw && pick337(raw, stored337())) commit337(t, 'delegated-input');
+              folio338FromInput(t, ev, 'delegated-input');
+            }, true);
+            /* Build -338 (Item D): entering the field arms
+               the clear — the value it holds at focusin,
+               against this editor seat, is the only value
+               whose later absence reads as a deliberate
+               clear (see commit337's EMPTY-READ rule). */
+            document.addEventListener('focusin', function (ev) {
+              var t = ev.target;
+              if (!t || t.id !== 'objEditEmoji') return;
+              arm338 = { key: ctxKey338(), value: String(t.value || '') };
             }, true);
             document.addEventListener('change', function (ev) {
               var t = ev.target;
@@ -64080,6 +64170,185 @@
              tab of the same title. */
           return Math.max(isTpl ? 76 : 64, Math.min(184, 34 + len * 7.4));
         }
+        /* Build -338 (Item A): the in-place spine refresh.
+           tabRender used to tear the whole stack down
+           (innerHTML = '' on the strip, the sheets, the bars
+           and the plates) and rebuild every element on EVERY
+           call — and tabRender is called by commit paths,
+           sync applies and pane switches alike, so the spine
+           visibly flickered on any committed change and on
+           pane switches (the owner's -337 line 1), each
+           rebuild painting a beat of empty stack and then
+           the new one over it. When the stack's STRUCTURE is
+           unchanged since the last full render — same items
+           in the same order, same group bars, same kind
+           bands — the existing elements are refreshed in
+           place instead: titles, bands, active state, ranks
+           and spine colours are re-read onto the live
+           elements and tabLayout re-runs, so nothing is
+           destroyed and nothing repaints twice. Any
+           structural difference (a tab opened or closed, a
+           group collapsed, expanded or re-membered, a band
+           gained or lost) falls through to the full rebuild
+           below, exactly as before. The structural key is
+           computed from the tab records before the teardown
+           and from the built cache after it; equality of the
+           two is what licenses the refresh. */
+        var tabRenderKey338 = null;
+        function tabBandSig338(r) {
+          try {
+            if (typeof tabRecIsTpl === 'function' && tabRecIsTpl(r)) return 'tpl';
+            if (typeof tabRecIsObj228 === 'function' && tabRecIsObj228(r)) {
+              var oref338 = tabObjRefOf228(r);
+              return 'obj:' + (oref338 && oref338.kind === 'folder' ? 'Collection' : (rec228KindOf(oref338) || 'Record'));
+            }
+            var lk338 = null;
+            try { lk338 = findLinkedObject(r.docId); } catch (e) {}
+            if (!lk338 || !lk338.rec) {
+              try {
+                var ow338 = (typeof objFindAny === 'function') ? objFindAny(r.docId) : null;
+                if (ow338 && ow338.rec) lk338 = { scope: ow338.scope || 'global', rec: ow338.rec };
+              } catch (e) {}
+            }
+            if (lk338 && lk338.rec) return 'doc:' + (rec228KindOf({ kind: 'obj', scope: lk338.scope, id: lk338.rec.id, homeDocId: lk338.scope === 'doc' ? objHomeKeyOf(lk338.rec.id) : null }) || 'Record');
+          } catch (e) {}
+          return 'none';
+        }
+        function tabItems338() {
+          /* The render's own item walk, mirrored: group
+             heads for collapsed groups, one tab item per
+             visible record — and, exactly as in the render,
+             a tab item counts only when its face exists. */
+          var items = [];
+          var headSeen = {};
+          tabRecords.forEach(function (r0) {
+            var g0 = r0.group && wsGroupById(r0.group) ? wsGroupById(r0.group) : null;
+            if (g0 && !headSeen[g0.id]) {
+              headSeen[g0.id] = 1;
+              if (groupIsCollapsed(g0.id)) items.push({ kind: 'ghead', group: g0 });
+            }
+            if (g0 && groupIsCollapsed(g0.id)) return;
+            var isTpl338 = false, isObj338 = false;
+            try { isTpl338 = tabRecIsTpl(r0); } catch (e) {}
+            try { isObj338 = typeof tabRecIsObj228 === 'function' && tabRecIsObj228(r0); } catch (e) {}
+            if (!isTpl338 && !isObj338 && !tabDoc(r0.docId)) return;
+            items.push({ kind: 'tab', rec: r0 });
+          });
+          return items;
+        }
+        function tabKeyOfItems338(items) {
+          var parts = items.map(function (it) {
+            if (it.kind === 'ghead') return 'G:' + it.group.id + ':' + groupMembers(it.group.id).length;
+            return 'T:' + it.rec.docId + ':' + tabBandSig338(it.rec);
+          });
+          var bars = [];
+          var seenB338 = {};
+          tabRecords.forEach(function (r0) {
+            var g0 = r0.group && wsGroupById(r0.group) ? wsGroupById(r0.group) : null;
+            if (g0 && !groupIsCollapsed(g0.id) && !seenB338[g0.id]) { seenB338[g0.id] = 1; bars.push('B:' + g0.id + ':' + groupMembers(g0.id).length); }
+          });
+          return parts.join('|') + '#' + bars.join('|');
+        }
+        function tabKeyFromCache338() {
+          var parts = tabLayoutCache.map(function (c) {
+            if (c.ghead) return 'G:' + c.gid + ':' + groupMembers(c.gid).length;
+            return 'T:' + (c.rec ? c.rec.docId : '?') + ':' + (c.rec ? tabBandSig338(c.rec) : 'none');
+          });
+          var bars = (tabBars || []).map(function (b) { return 'B:' + b.gid + ':' + groupMembers(b.gid).length; });
+          return parts.join('|') + '#' + bars.join('|');
+        }
+        function tabRefreshInPlace338(items) {
+          var nextRank = 1;
+          for (var i338 = 0; i338 < items.length; i338++) {
+            var it = items[i338], c = tabLayoutCache[i338];
+            if (!c || !c.el) return false;
+            if (it.kind === 'ghead') {
+              var hg = it.group, hcount = groupMembers(hg.id).length;
+              c.rec = null; c.gid = hg.id; c.groupCollapsed = true;
+              c.unitLabel = hg.name + ' · ' + hcount;
+              c.gColor = hg.color || null;
+              c.rank = nextRank++;
+              c.recIdx = hcount ? tabIndexOf(groupMembers(hg.id)[0].docId) : 0;
+              var hel = c.el;
+              hel.setAttribute('aria-label', hg.name + ' group, ' + hcount + ' tabs, collapsed');
+              hel.setAttribute('data-tip', hg.name + ' · ' + hcount + ' — tap to expand');
+              if (hg.color) {
+                hel.style.setProperty('--gt-bg', 'color-mix(in srgb, ' + hg.color + ' 32%, var(--surface))');
+                hel.style.setProperty('--gt-bd', hg.color);
+              } else {
+                hel.style.removeProperty('--gt-bg');
+                hel.style.removeProperty('--gt-bd');
+              }
+              var hnm = hel.querySelector('.group-tab-name');
+              if (hnm) {
+                var hd338 = hnm.querySelector('.gt-drop'); if (hd338) hd338.textContent = (hg.name || 'Group').charAt(0);
+                var hr338 = hnm.querySelector('.gt-rest'); if (hr338) hr338.textContent = (hg.name || 'Group').slice(1);
+                var hc338 = hnm.querySelector('.gt-count'); if (hc338) hc338.textContent = ' · ' + hcount;
+              }
+              continue;
+            }
+            var r = it.rec;
+            var isActive338 = r.docId === tabActiveId;
+            var rank338 = isActive338 ? 0 : nextRank++;
+            c.rec = r; c.rank = rank338;
+            c.gid = (r.group && wsGroupById(r.group) && !groupIsCollapsed(r.group)) ? r.group : null;
+            c.recIdx = tabIndexOf(r.docId);
+            var el = c.el;
+            el.classList.toggle('active', isActive338);
+            el.classList.toggle('is-grouped', !!c.gid);
+            el.setAttribute('aria-selected', isActive338 ? 'true' : 'false');
+            var title338 = tabDisplayTitle(r);
+            var isTpl338 = false;
+            try { isTpl338 = tabRecIsTpl(r); } catch (e) {}
+            el.setAttribute('aria-label', isTpl338 ? 'Template: ' + title338 : title338);
+            el.setAttribute('data-tip', isTpl338 ? 'Template · ' + title338 : title338);
+            var effRank338 = Math.min(rank338, 6);
+            el.style.setProperty('--tab-face', 'color-mix(in srgb, var(--surface) ' + (100 - effRank338 * 6) + '%, black)');
+            var isObj338 = false;
+            try { isObj338 = typeof tabRecIsObj228 === 'function' && tabRecIsObj228(r); } catch (e) {}
+            var bandTxt338 = el.querySelector('.folio-tab-obj-band-txt');
+            if (isTpl338 || isObj338 || bandTxt338) {
+              el.style.setProperty('--tab-lc', 'var(--accent)');
+              if (bandTxt338) bandTxt338.textContent = tabBandSig338(r).slice(4);
+            } else {
+              var d338 = tabDoc(r.docId);
+              var tabFolder338 = d338 && d338.folderId ? folderById(d338.folderId) : null;
+              if (tabFolder338 && tabFolder338.color) el.style.setProperty('--tab-lc', tabFolder338.color);
+              else el.style.removeProperty('--tab-lc');
+            }
+            var nm338 = el.querySelector('.folio-tab-name');
+            if (nm338) tabFillName(nm338, title338);
+          }
+          (tabBars || []).forEach(function (b) {
+            var g338 = wsGroupById(b.gid);
+            if (!g338) return;
+            b.group = g338;
+            b.caches = tabLayoutCache.filter(function (cc) { return cc.gid === b.gid; });
+            var cnt338 = groupMembers(b.gid).length;
+            b.el.setAttribute('aria-label', g338.name + ' group, ' + cnt338 + ' tabs — tap to collapse');
+            b.el.setAttribute('data-tip', g338.name + ' · ' + cnt338 + ' — tap to collapse');
+            if (g338.color) {
+              b.el.style.setProperty('--gt-bg', 'color-mix(in srgb, ' + g338.color + ' 32%, var(--surface))');
+              b.el.style.setProperty('--gt-bd', g338.color);
+            }
+            var bnm338 = b.el.querySelector('.group-tab-name');
+            if (bnm338) {
+              var bd338 = bnm338.querySelector('.gt-drop'); if (bd338) bd338.textContent = (g338.name || 'Group').charAt(0);
+              var br338 = bnm338.querySelector('.gt-rest'); if (br338) br338.textContent = (g338.name || 'Group').slice(1);
+              var bc338 = bnm338.querySelector('.gt-count'); if (bc338) bc338.textContent = ' · ' + cnt338;
+            }
+          });
+          if (tabRailEl) tabRailEl.classList.toggle('has-bars', (tabBars || []).length > 0);
+          var pillCount338 = document.getElementById('tabPillCount');
+          if (pillCount338) pillCount338.textContent = String(tabRecords.length);
+          wsIndicatorSync();
+          tabLayout();
+          tabSyncSlim();
+          refSync();
+          tabHoverSync();
+          tabMorphPlay();
+          return true;
+        }
         function tabRender() {
           if (!tabStripEl || !tabBandsEl) return;
           /* Build -337 (Item B): a re-render retires any
@@ -64089,6 +64358,18 @@
              in the continuous mapping (see the tabLayout
              clamp) instead of the snapped resting one. */
           try { tabScrollAnimStop265(); } catch (e) {}
+          /* Build -338 (Item A): when the stack's structure
+             is unchanged, refresh the live elements in place
+             (see the -338 block above) — no teardown, no
+             empty beat, one paint. */
+          try {
+            if (tabRenderKey338 && tabLayoutCache.length) {
+              var items338 = tabItems338();
+              if (items338.length === tabLayoutCache.length && tabKeyOfItems338(items338) === tabRenderKey338) {
+                if (tabRefreshInPlace338(items338)) return;
+              }
+            }
+          } catch (e) {}
           tabStripEl.innerHTML = '';
           tabBandsEl.innerHTML = '';
           if (paperSheetsEl) paperSheetsEl.innerHTML = '';
@@ -64561,6 +64842,11 @@
              expand, play its morph now that the final layout
              is on the page (a no-op for every other render). */
           tabMorphPlay();
+          /* Build -338 (Item A): remember this build's
+             structural key — the next render whose records
+             compute the same key refreshes in place instead
+             of tearing the stack down. */
+          try { tabRenderKey338 = tabKeyFromCache338(); } catch (e) { tabRenderKey338 = null; }
         }
         /* ----- build -91: the paper's vertical span -----
            The paper's top and bottom inside the editor body,
@@ -77870,7 +78156,7 @@
         }
         function uniWriteMarker237() {
           if (!sb || !sbUser) return Promise.resolve(false);
-          var row = { key: UNI_SYNC_KEY237, data: { unified: true, build: '20251205-337', at: Date.now() }, updated_at: new Date().toISOString() };
+          var row = { key: UNI_SYNC_KEY237, data: { unified: true, build: '20251205-338', at: Date.now() }, updated_at: new Date().toISOString() };
           return Promise.resolve(sb.from('theme_styles').upsert(row, { onConflict: 'key' })).then(function (r) {
             return !(r && r.error);
           }).catch(function () { return false; });
@@ -82110,7 +82396,7 @@
               if (nLib239.tagMeta && typeof nLib239.tagMeta === 'object') Object.keys(nLib239.tagMeta).forEach(function (k) { if (nLib239.tagMeta[k] && typeof nLib239.tagMeta[k] === 'object') nLib239.tagMeta[k].updated = now; });
               if (newRec239.stores.objects && typeof newRec239.stores.objects.updated === 'number') newRec239.stores.objects.updated = now;
               if (newRecChunked241) {
-                var baseN241 = { version: 3, build: newRec239.build || '20251205-337', chunked: true, recordsSlim: true, migratedAt: newRec239.migratedAt || now, records: newRec239.records, counts: newRec239.counts, checksum: newRec239.checksum };
+                var baseN241 = { version: 3, build: newRec239.build || '20251205-338', chunked: true, recordsSlim: true, migratedAt: newRec239.migratedAt || now, records: newRec239.records, counts: newRec239.counts, checksum: newRec239.checksum };
                 var setN241 = folioBuildChunkSet241(newRec239.stores.library, newRec239.stores.objects, baseN241);
                 Object.keys(newStorage).forEach(function (k) { if (k.indexOf(REC_KEY + '.k') === 0 || k.indexOf(REC_KEY + '.g') === 0) delete newStorage[k]; });
                 setN241.chunks.forEach(function (c) { newStorage[c.key] = c.value; });
@@ -96285,7 +96571,7 @@
              commit — an unstamped face write is exactly
              what the sync adjudication used to overrule. */
           try { folio337StampFace(rec); } catch (e) {}
-          try { folioEvent270('face', { route: 'emoji-337', outcome: 'COMMITTED', msg: 'face popover committed ' + field + ' "' + (value || '(cleared)') + '" for record ' + rec.id + ', stamped ' + (rec.updated || 0) }); } catch (e) {}
+          try { folioEvent270('face', { route: 'emoji-338', outcome: 'COMMITTED', msg: 'face popover committed ' + field + ' "' + (value || '(cleared)') + '" for record ' + rec.id + ', stamped ' + (rec.updated || 0) }); } catch (e) {}
           try { objSave(); } catch (e) {}
           try { renderDocList(); } catch (e) {}
           try { renderObjWsList(); } catch (e) {}
@@ -96913,60 +97199,92 @@
           if (objEditCtx && objEditCtx.id === ctx.id) { wsSetTab(ws); return; }
           var f = objFindAny(ctx.id);
           if (!f) return;
-          /* Build -337 (Item B): land in THIS render, not a
-             tick later. The -336 device log shows the
-             guarded hand-off (wsSelectObject ->
-             wsGuardDirty) leaving the workbench on the
-             previous record as a matter of routine — the
-             tab-336 assert then healed it at +160 ms, and
-             the owner's screenshots catch the wrong pane
-             in between (08:29: Books Library's pane under
-             Test Record's header). When the seated editor
-             is CLEAN, the guard has nothing to ask: start
-             the edit on the tab's record directly, here,
-             synchronously, and set the pane in the same
-             pass — header, star and pane all read the
-             landed record before anything paints. A DIRTY
-             editor keeps the guarded path exactly as
-             before (the Save/Discard confirm is a real
-             question, and it is the only case the guard
-             exists for). */
+          /* Build -338 (Item B): the landing is synchronous
+             AND the deferred nets are currency-checked.
+             The -337 device log shows the tab-336 assert
+             still doing the landing six times in five
+             minutes: the seated editor read DIRTY at switch
+             time (an unflushed live edit — the app commits
+             continuously, so at any given tap the snapshot
+             can be a keystroke ahead of the clean mark),
+             the guarded hand-off's confirm stranded the
+             switch, the in-flight save then cleaned the
+             snapshot, and the +160 ms assert seated the
+             record a beat late — the owner's video catches
+             header, star and pane disagreeing in that beat.
+             Worse, the assert (and the +30 ms tab-set timer)
+             never checked that their record was STILL the
+             stage's record when they fired: an assert armed
+             by an earlier switch to Test collection could
+             fire after the owner had already moved on to
+             Yiddish Lullabies and re-seat Test collection
+             over the newer activation — the video's final
+             state, Yiddish's header over Test collection's
+             Properties, name field selected by the stale
+             re-seat's own focus pass. Three changes:
+             (1) A dirty seated editor is FLUSHED through
+             its own save first — the exact call the guard's
+             Save button makes (objSaveEdit) — and the tab's
+             record is then seated in the SAME pass, so the
+             landing is one render. Only a save that refuses
+             (returns false: a genuine validation stop, with
+             its error already showing) falls back to the
+             guarded hand-off, where the Save/Discard
+             question is real.
+             (2) Every deferred agent below stands down
+             unless the stage still names THIS ctx when it
+             fires (folio338CtxCurrent) — a stale timer can
+             never re-seat a previous record over a newer
+             activation again.
+             (3) The assert keeps its net, currency-checked,
+             and journals under tab-338 so the next paste
+             shows which door did the landing. */
+          function folio338CtxCurrent() {
+            try {
+              var sr338 = (typeof rec228StageRef !== 'undefined') ? rec228StageRef : null;
+              if (!sr338) return false;
+              return sr338.kind === ctx.kind && sr338.id === ctx.id &&
+                (ctx.kind !== 'obj' || sr338.scope === ctx.scope);
+            } catch (e) { return false; }
+          }
           var clean337 = true;
           try { clean337 = (typeof wsIsDirty === 'function') ? !wsIsDirty() : true; } catch (e) { clean337 = false; }
+          if (!clean337) {
+            var flushed338 = false;
+            try { flushed338 = (typeof objSaveEdit === 'function') ? !!objSaveEdit() : false; } catch (e) { flushed338 = false; }
+            if (flushed338 && objWsCtx) {
+              clean337 = true;
+              try { folioEvent270('tab', { route: 'tab-338', outcome: 'LANDING-FLUSHED', msg: 'tab for record ' + ctx.id + ': the seated editor (' + (objEditCtx ? objEditCtx.id : '?') + ') held unflushed edits at switch time — saved through its own save and seated this record in the same pass, no guard, no assert' }); } catch (e) {}
+            }
+          }
           if (clean337) {
             wsStartEdit(f.scope, f.rec);
             if (objEditCtx && objEditCtx.id === ctx.id && objWsCtx) wsSetTab(ws);
           } else {
             wsSelectObject(f.scope, f.rec.id);
             setTimeout(function () {
+              if (!folio338CtxCurrent()) return;
               if (objEditCtx && objEditCtx.id === ctx.id && objWsCtx) wsSetTab(ws);
             }, 30);
           }
-          /* Build -336 (Cluster B): the landing is ASSERTED,
-             not hoped for. The -335 heal re-showed the record
-             through the same guarded hand-off
-             (wsSelectObject -> wsGuardDirty) that had just
-             declined to land it, so a still-dirty editor —
-             in the owner's sequence, the created record's
-             own frozen-name editor (Cluster A) — left the
-             tab switched and the pane on the previous
-             record forever. Cluster A's fix means that
-             editor is no longer stranded dirty; this assert
-             covers the rest: after the guarded switch has
-             had its tick, a CLEAN editor that still does
-             not hold the tab's record is switched directly,
-             and a DIRTY one is journaled by name (both
-             identities) instead of failing silently. */
+          /* Build -336 (Cluster B), currency-checked in
+             -338: the landing is ASSERTED, not hoped for —
+             but only while this record is still the stage's
+             record. A clean editor that still does not hold
+             the tab's record is switched directly, and a
+             DIRTY one is journaled by name (both identities)
+             instead of failing silently. */
           setTimeout(function () {
             try {
+              if (!folio338CtxCurrent()) return;
               if (!objWsCtx || !objEditCtx || objEditCtx.id === ctx.id) return;
               if (typeof wsIsDirty === 'function' && wsIsDirty()) {
-                folioEvent270('tab', { route: 'tab-336', outcome: 'LANDING-BLOCKED', msg: 'tab for record ' + ctx.id + ' is front, but the workbench still holds record ' + objEditCtx.id + ' with unsaved changes the guard would not pass — the pane follows once those changes save or are discarded' });
+                folioEvent270('tab', { route: 'tab-338', outcome: 'LANDING-BLOCKED', msg: 'tab for record ' + ctx.id + ' is front, but the workbench still holds record ' + objEditCtx.id + ' with unsaved changes the guard would not pass — the pane follows once those changes save or are discarded' });
                 return;
               }
               var f336 = objFindAny(ctx.id);
               if (!f336) return;
-              folioEvent270('tab', { route: 'tab-336', outcome: 'LANDING-ASSERTED', msg: 'tab for record ' + ctx.id + ' landed by direct switch — the guarded hand-off had left the workbench on record ' + objEditCtx.id });
+              folioEvent270('tab', { route: 'tab-338', outcome: 'LANDING-ASSERTED', msg: 'tab for record ' + ctx.id + ' landed by direct switch — the guarded hand-off had left the workbench on record ' + objEditCtx.id });
               wsStartEdit(f336.scope, f336.rec);
               if (objWsCtx) wsSetTab(ws);
             } catch (e) {}
@@ -100358,14 +100676,59 @@
           );
         }
         var origRec230MembersOf231 = rec230MembersOf;
+        var folio338TreeDedupHosts = {};
         rec230MembersOf = function (ref) {
           var out = origRec230MembersOf231(ref);
           if (ref && ref.kind === 'obj') {
+            /* Build -338 (Item C): the seen set is keyed by
+               CANONICAL identity across BOTH faces. The -337
+               device log (tree-337 ENUMERATED, host Jew Stuff)
+               shows the doubling entering HERE, not in the
+               base enumeration: the base list carries each
+               dual-faced member once, as its DOCUMENT row
+               (via the stored list), and this wrapper's homed-
+               objects loop then pushed the same record AGAIN
+               as an object row — its seen set tracked only
+               obj-typed rows, so a member already standing as
+               a document row was invisible to it. The five
+               Jew Stuff members are all homed in Jew Stuff,
+               so each was sighted twice with the SAME id,
+               once per face; Yiddish Lullabies, a pure object
+               record with no document face, was sighted once
+               — the pattern matches the log exactly. The
+               -252 wrapper below already seeds its seen set
+               from both faces; this loop now does the same,
+               canonicalized through the -262 redirect
+               resolution so a loser-spelled home entry also
+               meets its survivor's row. Every suppression
+               journals (route tree-338) once per host per
+               boot, naming the member, so the next Sync
+               details paste shows the collapse happening. */
+            function canon338(id) {
+              if (!id) return '';
+              try { return folioIdRedirResolve262(id) || String(id); } catch (e) { return String(id); }
+            }
             var seen = {};
-            out.forEach(function (m) { if (m.t === 'obj' && m.rec) seen[m.rec.id] = true; });
-            (objStore.globals || []).forEach(function (r) {
-              if (r.home === 'obj:' + ref.id && !seen[r.id]) out.push({ t: 'obj', rec: r, scope: 'global' });
+            out.forEach(function (m) {
+              if (m.t === 'obj' && m.rec) seen[canon338(m.rec.id)] = true;
+              if (m.t === 'doc' && m.doc) seen[canon338(m.doc.id)] = true;
+              if (m.t === 'folder' && m.folder) seen['folder:' + canon338(m.folder.id)] = true;
             });
+            var suppressed338 = [];
+            (objStore.globals || []).forEach(function (r) {
+              if (r.home !== 'obj:' + ref.id) return;
+              if (seen[canon338(r.id)]) { suppressed338.push(r); return; }
+              seen[canon338(r.id)] = true;
+              out.push({ t: 'obj', rec: r, scope: 'global' });
+            });
+            if (suppressed338.length && !folio338TreeDedupHosts[ref.id]) {
+              folio338TreeDedupHosts[ref.id] = true;
+              try {
+                var host338 = null;
+                try { host338 = rec228Resolve(ref); } catch (e) {}
+                folioEvent270('tree', { route: 'tree-338', outcome: 'DEDUPED', msg: 'members of "' + (host338 ? (objHeadline(host338, null) || ref.id) : ref.id) + '": ' + suppressed338.length + ' homed record sighting(s) suppressed by the -231 home loop — ' + suppressed338.map(function (r) { return '"' + (objHeadline(r, null) || r.id) + '" (id ' + r.id + ') already stands in the enumeration under its other face; one row per canonical identity per host' }).join(' · ') });
+              } catch (e) {}
+            }
             /* Build -296: documents homed in this record (the
                drag home move) are its members by home, exactly
                like the homed objects above — surfaced from the
@@ -100375,10 +100738,14 @@
             /* Build -297: a converted document IS its record —
                when the record face is already listed (the homed-
                objects loop above), the document face must not
-               list the same identity a second time. */
-            out.forEach(function (m) { if (m.t === 'doc' && m.doc) docSeen296[m.doc.id] = true; if (m.t === 'obj' && m.rec) docSeen296[m.rec.id] = true; });
+               list the same identity a second time.
+               Build -338 (Item C): the set is canonicalized
+               like the one above — a document homed under a
+               redirected loser spelling meets the survivor's
+               row, not a second listing. */
+            out.forEach(function (m) { if (m.t === 'doc' && m.doc) docSeen296[canon338(m.doc.id)] = true; if (m.t === 'obj' && m.rec) docSeen296[canon338(m.rec.id)] = true; });
             (lib.docs || []).forEach(function (d) {
-              if (d && d.home === 'obj:' + ref.id && !docSeen296[d.id]) out.push({ t: 'doc', doc: d, byRule: false });
+              if (d && d.home === 'obj:' + ref.id && !docSeen296[canon338(d.id)]) out.push({ t: 'doc', doc: d, byRule: false });
             });
           }
           return out;
@@ -102122,7 +102489,7 @@
           rec250MigState.failed = failed.length;
           if (converted) { try { objSave(); } catch (e) {} }
           try {
-            localStorage.setItem('folio.bodymig.v250', JSON.stringify({ at: Date.now(), build: '20251205-337', runs: rec250MigState.runs, converted: rec250MigState.converted, failed: failed.length }));
+            localStorage.setItem('folio.bodymig.v250', JSON.stringify({ at: Date.now(), build: '20251205-338', runs: rec250MigState.runs, converted: rec250MigState.converted, failed: failed.length }));
           } catch (e) {}
           if (failed.length) rec250ShowBodyBanner(failed.length);
           else rec250HideBodyBanner();
@@ -103169,7 +103536,7 @@
         } catch (e) {}
         try { folio252Snap = JSON.parse(localStorage.getItem('folio252.syncsnap') || '{}') || {}; } catch (e) { folio252Snap = {}; }
         function folio252SaveMarker() {
-          try { localStorage.setItem('folio.migration.v252', JSON.stringify({ done: true, at: Date.now(), build: '20251205-337', folders: Object.keys(folio252Set) })); } catch (e) {}
+          try { localStorage.setItem('folio.migration.v252', JSON.stringify({ done: true, at: Date.now(), build: '20251205-338', folders: Object.keys(folio252Set) })); } catch (e) {}
         }
         function folio252SaveSnap() {
           try { localStorage.setItem('folio252.syncsnap', JSON.stringify(folio252Snap)); } catch (e) {}
@@ -106581,7 +106948,7 @@
         }
         function folio307Pass() {
           var pairs = folio307Enumerate();
-          var report = { done: true, at: Date.now(), build: '20251205-337', pairs: [], folded: 0, conflicts: 0, removedOnly: 0, retired: 0, failed: 0 };
+          var report = { done: true, at: Date.now(), build: '20251205-338', pairs: [], folded: 0, conflicts: 0, removedOnly: 0, retired: 0, failed: 0 };
           if (!pairs.length) {
             folio307State.remaining = 0;
             /* An earlier boot's report is the audit record of
@@ -108942,7 +109309,7 @@
             (converted || []).forEach(function (p) { conv[p.folderId] = { folder: p.folderId, survivor: p.survivorId, name: p.name || '' }; });
             if (prev && prev.done && !(converted && converted.length)) return;
             localStorage.setItem(FOLIO315_KEY, JSON.stringify({
-              done: true, at: Date.now(), build: '20251205-337',
+              done: true, at: Date.now(), build: '20251205-338',
               converted: Object.keys(conv).map(function (k) { return conv[k]; }),
               skipped: (skipped || []).map(function (s) { return { folder: s.folderId, name: s.name || '', why: s.why || '' }; }),
             }));
