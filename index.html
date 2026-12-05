@@ -25,7 +25,7 @@
          cached bundle can never ride along under fresh HTML
          — the menu stamp and the editor code can no longer
          silently disagree. Bump the ?v= value with this one. -->
-    <meta name="folio-build" content="20251204-332" />
+    <meta name="folio-build" content="20251204-333" />
     <title>FolioDocs</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26046,7 +26046,7 @@
               try { console.error('[FolioDocs migration -237] refused:', problems); } catch (e3) {}
               return false;
             }
-            var payload = { version: 3, build: '20251204-332', migratedAt: Date.now(), records: built.records, counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
+            var payload = { version: 3, build: '20251204-333', migratedAt: Date.now(), records: built.records, counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
             /* Build -241: persistence IS the chunked unify
                sequence (folioChunkedUnify241, in the -241 block
                below). The -239/-240 single-key persist wrote
@@ -26435,8 +26435,8 @@
         }
         function folioCommitUnify241(built, before, memberSum, diskPayload) {
           try {
-            localStorage.setItem(MIG_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251204-332', total: before.total, members: before.members }));
-            localStorage.setItem(RET_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251204-332', total: before.total, members: before.members }));
+            localStorage.setItem(MIG_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251204-333', total: before.total, members: before.members }));
+            localStorage.setItem(RET_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251204-333', total: before.total, members: before.members }));
           } catch (e) {
             folioUnifyState241 = { status: 'write-failed', detail: 'the unified store is whole on disk, but the completion markers could not be written — the next boot will finish the retirement from the saved store' };
             return false;
@@ -26453,7 +26453,7 @@
           } catch (e) {}
           folioDrain241 = null;
           folioRetired239 = true;
-          folioRegistry = { version: 3, build: '20251204-332', migratedAt: (diskPayload && diskPayload.migratedAt) || Date.now(), records: built.records, counts: { total: before.total, members: memberSum }, checksum: before.checksum, stores: { library: lib, objects: objStore } };
+          folioRegistry = { version: 3, build: '20251204-333', migratedAt: (diskPayload && diskPayload.migratedAt) || Date.now(), records: built.records, counts: { total: before.total, members: memberSum }, checksum: before.checksum, stores: { library: lib, objects: objStore } };
           folioUnifyState241 = { status: 'retired', detail: before.total + ' records, ' + memberSum + ' stored memberships' };
           folioRetireState239 = { status: 'retired', detail: folioUnifyState241.detail };
           folioClearStateBanner241();
@@ -26505,7 +26505,7 @@
             if (disk0 && disk0.version >= 3 && disk0.stores && disk0.counts && disk0.counts.total === before.total && disk0.counts.members === before.members && disk0.checksum === before.checksum) {
               return folioCommitUnify241(built, before, memberSum, disk0);
             }
-            var base = { version: 3, build: '20251204-332', chunked: true, recordsSlim: true, migratedAt: (folioRegistry && folioRegistry.migratedAt) || Date.now(), records: folioSlimRecords241(built.records), counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
+            var base = { version: 3, build: '20251204-333', chunked: true, recordsSlim: true, migratedAt: (folioRegistry && folioRegistry.migratedAt) || Date.now(), records: folioSlimRecords241(built.records), counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
             set = folioBuildChunkSet241(lib, objStore, base);
             journal = folioReadJournal241();
             if (!journal || journal.checksum !== before.checksum || !journal.done || typeof journal.done !== 'object') {
@@ -26611,7 +26611,7 @@
              restores the previous whole store rather than
              leaving a torn one. */
           var base = {
-            version: 3, build: '20251204-332', chunked: true, recordsSlim: true,
+            version: 3, build: '20251204-333', chunked: true, recordsSlim: true,
             migratedAt: (prev && prev.migratedAt) || Date.now(),
             records: folioSlimRecords241(built.records),
             counts: { total: built.records.length, members: memberSum },
@@ -28190,7 +28190,7 @@
             lastReg: function () { return folioLastRegSig270; },
           };
         } catch (e) {}
-        folioEvent270('boot', { route: 'build-270', outcome: 'SESSION-START', msg: 'build 20251204-332 · ' + folioEventsRestored270 + ' earlier event(s) restored from the previous session' + (folioEventsRestored270 ? ' — events above this line predate the last reload' : '') + ' · IndexedDB ' + (folioIDBSettled242 ? 'already settled' : 'not yet settled') + ' · degraded ' + (folioIDBDegraded253 ? 'yes' : 'no') });
+        folioEvent270('boot', { route: 'build-270', outcome: 'SESSION-START', msg: 'build 20251204-333 · ' + folioEventsRestored270 + ' earlier event(s) restored from the previous session' + (folioEventsRestored270 ? ' — events above this line predate the last reload' : '') + ' · IndexedDB ' + (folioIDBSettled242 ? 'already settled' : 'not yet settled') + ' · degraded ' + (folioIDBDegraded253 ? 'yes' : 'no') });
         /* ============================================================
            BUILD -271 — SESSION BINDING BY IDENTITY.
            What -270's session log proved on the owner's iPad:
@@ -28351,7 +28351,7 @@
         var folioIDBState242 = { status: 'pending', detail: '' };
         var folioIDBEstimate242 = null;
         function folioStamp242() {
-          try { return (typeof FOLIO_BUILD === 'string' && FOLIO_BUILD) ? FOLIO_BUILD : '20251204-332'; } catch (e) { return '20251204-332'; }
+          try { return (typeof FOLIO_BUILD === 'string' && FOLIO_BUILD) ? FOLIO_BUILD : '20251204-333'; } catch (e) { return '20251204-333'; }
         }
         function folioIDBMarkerParsed242() {
           if (folioIDBMarkerParsed242Cache) return folioIDBMarkerParsed242Cache;
@@ -77023,7 +77023,7 @@
         }
         function uniWriteMarker237() {
           if (!sb || !sbUser) return Promise.resolve(false);
-          var row = { key: UNI_SYNC_KEY237, data: { unified: true, build: '20251204-332', at: Date.now() }, updated_at: new Date().toISOString() };
+          var row = { key: UNI_SYNC_KEY237, data: { unified: true, build: '20251204-333', at: Date.now() }, updated_at: new Date().toISOString() };
           return Promise.resolve(sb.from('theme_styles').upsert(row, { onConflict: 'key' })).then(function (r) {
             return !(r && r.error);
           }).catch(function () { return false; });
@@ -81263,7 +81263,7 @@
               if (nLib239.tagMeta && typeof nLib239.tagMeta === 'object') Object.keys(nLib239.tagMeta).forEach(function (k) { if (nLib239.tagMeta[k] && typeof nLib239.tagMeta[k] === 'object') nLib239.tagMeta[k].updated = now; });
               if (newRec239.stores.objects && typeof newRec239.stores.objects.updated === 'number') newRec239.stores.objects.updated = now;
               if (newRecChunked241) {
-                var baseN241 = { version: 3, build: newRec239.build || '20251204-332', chunked: true, recordsSlim: true, migratedAt: newRec239.migratedAt || now, records: newRec239.records, counts: newRec239.counts, checksum: newRec239.checksum };
+                var baseN241 = { version: 3, build: newRec239.build || '20251204-333', chunked: true, recordsSlim: true, migratedAt: newRec239.migratedAt || now, records: newRec239.records, counts: newRec239.counts, checksum: newRec239.checksum };
                 var setN241 = folioBuildChunkSet241(newRec239.stores.library, newRec239.stores.objects, baseN241);
                 Object.keys(newStorage).forEach(function (k) { if (k.indexOf(REC_KEY + '.k') === 0 || k.indexOf(REC_KEY + '.g') === 0) delete newStorage[k]; });
                 setN241.chunks.forEach(function (c) { newStorage[c.key] = c.value; });
@@ -100902,7 +100902,7 @@
           rec250MigState.failed = failed.length;
           if (converted) { try { objSave(); } catch (e) {} }
           try {
-            localStorage.setItem('folio.bodymig.v250', JSON.stringify({ at: Date.now(), build: '20251204-332', runs: rec250MigState.runs, converted: rec250MigState.converted, failed: failed.length }));
+            localStorage.setItem('folio.bodymig.v250', JSON.stringify({ at: Date.now(), build: '20251204-333', runs: rec250MigState.runs, converted: rec250MigState.converted, failed: failed.length }));
           } catch (e) {}
           if (failed.length) rec250ShowBodyBanner(failed.length);
           else rec250HideBodyBanner();
@@ -101949,7 +101949,7 @@
         } catch (e) {}
         try { folio252Snap = JSON.parse(localStorage.getItem('folio252.syncsnap') || '{}') || {}; } catch (e) { folio252Snap = {}; }
         function folio252SaveMarker() {
-          try { localStorage.setItem('folio.migration.v252', JSON.stringify({ done: true, at: Date.now(), build: '20251204-332', folders: Object.keys(folio252Set) })); } catch (e) {}
+          try { localStorage.setItem('folio.migration.v252', JSON.stringify({ done: true, at: Date.now(), build: '20251204-333', folders: Object.keys(folio252Set) })); } catch (e) {}
         }
         function folio252SaveSnap() {
           try { localStorage.setItem('folio252.syncsnap', JSON.stringify(folio252Snap)); } catch (e) {}
@@ -105320,7 +105320,7 @@
         }
         function folio307Pass() {
           var pairs = folio307Enumerate();
-          var report = { done: true, at: Date.now(), build: '20251204-332', pairs: [], folded: 0, conflicts: 0, removedOnly: 0, retired: 0, failed: 0 };
+          var report = { done: true, at: Date.now(), build: '20251204-333', pairs: [], folded: 0, conflicts: 0, removedOnly: 0, retired: 0, failed: 0 };
           if (!pairs.length) {
             folio307State.remaining = 0;
             /* An earlier boot's report is the audit record of
@@ -107681,7 +107681,7 @@
             (converted || []).forEach(function (p) { conv[p.folderId] = { folder: p.folderId, survivor: p.survivorId, name: p.name || '' }; });
             if (prev && prev.done && !(converted && converted.length)) return;
             localStorage.setItem(FOLIO315_KEY, JSON.stringify({
-              done: true, at: Date.now(), build: '20251204-332',
+              done: true, at: Date.now(), build: '20251204-333',
               converted: Object.keys(conv).map(function (k) { return conv[k]; }),
               skipped: (skipped || []).map(function (s) { return { folder: s.folderId, name: s.name || '', why: s.why || '' }; }),
             }));
@@ -115761,6 +115761,717 @@
           } catch (e) {}
         }
 
+        /* ============================================================
+           Build -333: THE TWO -332 RESIDUALS — FACE-KIND IS ONE
+           FACT, AND THE ICON/COLOR WINNER IS A PURE FUNCTION.
+
+           Proven by the owner's two -332 Sync details pastes
+           (iPad Pasted_text-263a508b.txt, phone
+           Pasted_text-0e2f1feb.txt). Both devices report
+           registry 279 and "Home reconciliation: no
+           disagreement" — the -332 merges landed. Two claims
+           -332 made do not survive its own pastes:
+
+           ITEM 1 — THE COMPOSITION SPLIT IS NOT CLOSED, AND
+           THE -332 ROW NAMED THE WRONG THREE IDENTITIES.
+           -332's Face agreement row said the identities the
+           devices counted differently were the three directed-
+           merge LOSERS, retired on both devices, closing the
+           split. The composition lines in the SAME pastes say
+           iPad 279 = 54 documents · 224 global records · 1
+           hosted, phone 279 = 57 documents · 221 global · 1
+           hosted. The losers ARE retired on both — and exactly
+           three identities are STILL documents on the phone and
+           global records on the iPad. The differently-counted
+           three are the merge SURVIVORS (dmw6eite7hsudmj The
+           Philosophical Baby, dmvz4al67cxfkp9 The Gardener And
+           The Carpenter, dmvl3iut9eeo3vw House of Suns):
+           doc-era identities the phone holds with document
+           faces (lib.docs entries — folio323Composition counts
+           a docs face first) while the iPad holds them as
+           global records only. Face-kind never propagated
+           because NOTHING carries it: the folio_records row has
+           no face field, the -325 admission leg materializes
+           every cloud row as a global record, and the legacy
+           documents sync that once carried lib.docs was retired
+           in -239. The one channel that still reaches every
+           device for every record is the BODY channel:
+           folio_bodies rows exist for every body owner, and
+           -259 already rides a metadata marker inside the
+           pushed body (folioProv259, stripped before any
+           signature is computed). -333 rides the same channel:
+           (a) the push (folioBodyRows256 wrap) stamps
+           folioFace333:'doc' into a shallow copy of the pushed
+           body whenever the body owner on this device is a
+           DOCUMENT — the stored body is never mutated;
+           (b) the pull's merge (folioBodyMerge256 wrap) strips
+           the key from every received row BEFORE the merge
+           computes any signature, and records the claim against
+           the (redirect-resolved) identity;
+           (c) after the pull (uniPull256 wrap),
+           folio333FaceKindPass materializes the missing
+           document face on a device that holds the identity as
+           a global record only: a lib.docs entry built from the
+           body this device ALREADY holds (the global record's
+           bodyDoc / text mirror, or the received row's body),
+           wearing the record's name, icon, color, favorite,
+           provenance pair and home. The claim is MONOTONIC —
+           it only ever says "document": a document face is a
+           birth fact (nothing in the app unmakes one short of
+           deleting the record), so no device is ever asked to
+           demote a face, and a stale claim can do no harm.
+           The registry is rebuilt in the same cycle, so the
+           materialized face counts at once: on the evidence
+           shapes, the iPad goes 54→57 documents, 224→221
+           global records, meeting the phone's 57 · 221 · 1.
+
+           ITEM 2 — THE -332 ICON/COLOR WINNER WAS A FUNCTION
+           OF THE OBSERVING DEVICE. Evidence, Books Library
+           color: the iPad's row reads "this device held
+           #e8590c · cloud held #7a8a99 → winner #e8590c"; the
+           phone's reads "this device held #7a8a99 · cloud held
+           #e8590c → winner #7a8a99". Each device crowned its own
+           value. Cause: folio332PickValue compared the cloud
+           row's modified_ms against folio331LocalEvidence's
+           stamp — a DEVICE-RELATIVE quantity (the max of this
+           device's face stamps, body stamps included, on faces
+           sync surgery itself re-stamps), so on each device the
+           "local" stamp was the freshest number in the room and
+           local won both times; the value tie-break never
+           engaged. The fix makes the winner a pure function of
+           the two CLAIMS: a claim is a (stamp, value) pair
+           whose stamp is the modified_ms that value carries in
+           the shared record space — for the cloud claim, the
+           row's modified_ms; for the local claim, THIS record's
+           registry modified, the exact number this device's
+           push exports as modified_ms, so the peer sees the
+           identical unordered pair {(lv, my modified), (cv,
+           their modified)}. folio333PickClaim sorts the pair by
+           (stamp desc, value asc) and takes the first: the same
+           extreme from either side, by construction. On a stamp
+           tie the smaller canonical value wins — for the Books
+           Library evidence (#e8590c vs #7a8a99) that is #7a8a99
+           on BOTH devices. folio333FaceReconcile re-runs the
+           adjudication for icon and color on every records
+           pull, writes the winner into the faces and into the
+           captured cloud-row view (so this cycle's push carries
+           it), and journals each settlement (route face-333).
+
+           REPORTING: the -333 Sync details row SUPERSEDES the
+           -332 Face agreement row (the pass removes it): it
+           names the converged icon/color winners, names the
+           face-kind identities (the three survivors) with the
+           face form THIS device holds and whether a document
+           face was materialized, and prints the composition
+           MEASURED on this device at panel time. It asserts
+           closure only in the measured numbers themselves.
+
+           The -332 merges, -329 delete durability, -331 home
+           adjudication and -330 ordering are untouched; -332's
+           own face pass still runs inside the plan, and -333's
+           pass runs after it on the faces it left.
+           ============================================================ */
+        var FOLIO_FACE_KEY333 = 'folioFace333';
+        var folio333State = { faceFixed: [], faceScanned: 0, faceLastAt: 0, claims: {}, materialized: [], held: {}, ledger: {}, oscillations: [], harvested: {}, released: [] };
+        try {
+          var savedLedger333 = JSON.parse(localStorage.getItem('folio.homesettled.v333') || 'null');
+          if (savedLedger333 && typeof savedLedger333 === 'object') folio333State.ledger = savedLedger333;
+        } catch (e) {}
+        function folio333LedgerSave() {
+          try { localStorage.setItem('folio.homesettled.v333', JSON.stringify(folio333State.ledger)); } catch (e) {}
+        }
+        /* The winner rule, pure: a function of the two
+           (stamp, value) claims only — never of which side is
+           local. Sorting the pair by (stamp desc, value asc)
+           and taking the first yields the identical winner
+           from either device's perspective. */
+        function folio333PickClaim(x, y) {
+          var arr = [x, y].slice().sort(function (a, b) {
+            if (a.stamp !== b.stamp) return b.stamp - a.stamp;
+            if (a.value < b.value) return -1;
+            if (a.value > b.value) return 1;
+            return 0;
+          });
+          var w = arr[0], l = arr[1];
+          var why = (w.stamp !== l.stamp)
+            ? 'the claim carrying the newer authored stamp wins — ' + w.value + ' @ ' + w.stamp + ' over ' + l.value + ' @ ' + l.stamp + ' — and the unordered pair of (stamp, value) claims is the same on every device, so the same extreme wins from either side'
+            : 'the authored stamps tie at ' + w.stamp + ', so the smaller canonical value wins — ' + w.value + ' over ' + l.value + ' — a pure function of the two claims, identical from either device';
+          return { winner: w.value, why: why };
+        }
+        function folio333PickValue(localVal, cloudVal, localStamp, cloudStamp) {
+          return folio333PickClaim({ stamp: localStamp || 0, value: localVal }, { stamp: cloudStamp || 0, value: cloudVal });
+        }
+        /* ITEM 2: icon / color re-adjudication under the pure
+           rule. The local claim's stamp is the registry
+           modified for the record — the exact modified_ms
+           this device's push exports — so the pair of claims
+           is identical on both devices. */
+        function folio333FaceReconcile() {
+          var rows = folio332State.cloudRows;
+          if (!rows || !Object.keys(rows).length) return 0;
+          var changed = 0, scanned = 0;
+          Object.keys(rows).forEach(function (id) {
+            var row = rows[id];
+            if (!row) return;
+            try {
+              try { if (folio329IsDeleted(id)) return; } catch (e) {}
+              try { if (folio319Retired(id)) return; } catch (e) {}
+              try { var resF3 = folioIdRedirResolve262(id); if (resF3 && resF3 !== id) return; } catch (e) {}
+              var ev = null;
+              try { ev = folio331LocalEvidence(id); } catch (e) {}
+              if (!ev || !ev.faces.length || ev.hosted) return;
+              if (row.host_id) return;
+              scanned++;
+              var reg = null;
+              try { reg = folioRecordById237(id); } catch (e) {}
+              var localStamp = reg ? (reg.modified || 0) : 0;
+              var cloudStamp = row.modified_ms || 0;
+              var name = row.name || '';
+              ev.faces.forEach(function (f) { if (!name) name = folio332FaceNameOf(f); });
+              ['icon', 'color'].forEach(function (field) {
+                var lv = '';
+                ev.faces.forEach(function (f) { if (!lv) lv = folio332FaceFieldOf(f, field); });
+                var cv = row[field] || '';
+                if (lv && cv && lv !== cv) {
+                  var pick = folio333PickClaim({ stamp: localStamp, value: lv }, { stamp: cloudStamp, value: cv });
+                  var entry = { id: id, name: name || id, field: field, local: lv, cloud: cv, localStamp: localStamp, cloudStamp: cloudStamp, winner: pick.winner, why: pick.why, at: Date.now() };
+                  if (!folio333State.faceFixed.some(function (x) { return x.id === id && x.field === field && x.winner === pick.winner && x.local === lv && x.cloud === cv; })) {
+                    folio333State.faceFixed.push(entry);
+                    if (folio333State.faceFixed.length > 40) folio333State.faceFixed = folio333State.faceFixed.slice(-40);
+                  }
+                  try { folioEvent270('merge', { route: 'face-333', id: id, outcome: field === 'icon' ? 'ICON-CONVERGED' : 'COLOR-CONVERGED', msg: '“' + (name || id) + '”: ' + field + ' disagreement — claims (' + lv + ' @ ' + localStamp + ') and (' + cv + ' @ ' + cloudStamp + '); the winner is ' + pick.winner + ' because ' + pick.why + ' (the -332 rule crowned each device’s own value; this rule cannot)' }); } catch (e) {}
+                  if (pick.winner !== lv) { if (folio332ApplyFaceField(ev.faces, field, pick.winner)) changed++; }
+                  if (row[field] !== pick.winner) row[field] = pick.winner;
+                } else if (cv && !lv) {
+                  if (folio332ApplyFaceField(ev.faces, field, cv)) changed++;
+                } else if (lv && !cv) {
+                  if (folio332ApplyFaceField(ev.faces, field, lv)) changed++;
+                }
+              });
+            } catch (e) {}
+          });
+          folio333State.faceScanned = scanned;
+          folio333State.faceLastAt = Date.now();
+          if (changed) {
+            try { objSave(); } catch (e) {}
+            try { persist(false); } catch (e) {}
+            try { folioRunMigration237(true); } catch (e) {}
+            try { renderDocList(); } catch (e) {}
+            try { renderObjWsList(); } catch (e) {}
+          }
+          return changed;
+        }
+        /* ============================================================
+           ITEM 3 — SETTLED HOMES ARE STABLE (the Hello / Heyyyy
+           oscillation, confirmed by the owner Dec 4, 16:26: both
+           records blip between root and Test collection across
+           sync cycles on -332, the tree following each flip).
+
+           THE TWO ALTERNATING WRITERS, confirmed in source:
+           (A) The settler: the -332 dead-home pass strikes
+           Hello's and Heyyyy's home claim — obj:omwnn5n0gceoobd,
+           the USER-DELETED Test collection twin — from the faces
+           and from its captured row maps, and settles root. But
+           it never rewrites the recon DESCRIPTORS, and the
+           actual cloud row keeps carrying the dead claim until
+           a push overwrites it. (B) The re-minter:
+           folio318WriteBackHomes runs INSIDE the same plan call,
+           after the settlement (wrap order 332 → 331 → 318),
+           clones those still-stale descriptors, and
+           folio317UnifyDescHomes crowns the dead claim the
+           winner — it is the one non-empty claim in the group —
+           and writes it back into the record faces. The write
+           itself is unstamped, but the push that follows carries
+           the re-minted home with modified_ms read from faces
+           the settlement just stamped, so next cycle the claim
+           arrives looking fresh and deliberate. The pastes prove
+           the loop: the identical DEAD-HOME-VOIDED strike fires
+           at 16:13:18, :29, :39, :53, 16:14:16, 16:15:00 — a
+           stable settlement fires ONCE. The tree shows whichever
+           writer wrote last: root just after a settlement, Test
+           collection after the write-back and push.
+
+           THE FIX, three layers:
+           (1) DESCRIPTOR SCRUB (folio333ScrubDeadDescHomes,
+           the -333 plan wrap's pre-phase, before any inner
+           machinery reads the descriptors): any descriptor home
+           the -332 pass itself would judge dead
+           (folio332HomeTargetDead — user-deleted, retired, or
+           vanished) is struck from the descriptor, completing
+           on the descriptor path what -332 did on the face
+           path. The -318 unification then sees only live
+           claims and cannot re-mint a dead one. MEMBERSHIP IS
+           NEVER CONSULTED: the scrub reads home slots only,
+           exactly as -331/-332 do.
+           (2) THE SETTLEMENT LEDGER (folio333HarvestSettlements
+           + folio333EnforceHomeLedger, the plan wrap's
+           post-phase, persisted in localStorage
+           folio.homesettled.v333): every -331 adjudication and
+           -332 dead-home settlement is harvested into a ledger
+           {home, evidence stamp}. After the inner plan runs,
+           any ledgered record whose faces no longer speak the
+           settled home is judged: if the record's evidence
+           stamp is NEWER than the settlement's, a stamped
+           (deliberate, or -331-applied) change landed after
+           the settlement — the ledger RELEASES and the new
+           state stands (this is how the owner's own filing of
+           Hello into Test collection, or a future directed
+           assignment, takes permanent effect). If the stamp is
+           NOT newer, the move was made by unstamped sync
+           machinery — an oscillation: the settled home is
+           re-asserted into the faces WITHOUT touching any
+           stamp (a reconciliation write must never mint a
+           fresh stamp that makes its own output look like a
+           newer claim next cycle), the captured cloud row is
+           corrected to match, and the event is journaled by
+           name (route home-333, OSCILLATION-SETTLED). A stale
+           captured row that disagrees with settled faces is
+           likewise corrected, so the next cycle's -331 leg
+           sees agreement and adjudicates nothing.
+           (3) REPORTING: the -333 Sync details row names, for
+           Hello and Heyyyy, the home each currently holds, the
+           ledgered settlement and why, and any suppressed
+           oscillations — so a paste shows the state instead of
+           the owner watching blips.
+
+           END STATE FOR HELLO / HEYYYY: the owner states their
+           expected home is Test collection ("gone from root and
+           only shows in test collection, as expected"); the
+           -332 root settlement was only ever a fallback (no
+           live claim survived the strike). This build does NOT
+           move them — the owner is deciding between filing
+           them himself and a directed assignment — but the
+           ledger's release rule guarantees whichever deliberate
+           claim lands last (his filing carries a fresh stamp,
+           exactly as his What To Expect filing did) sticks
+           permanently, with no oscillation back. (The owner has
+           since filed Hello and Heyyyy into Test collection
+           himself; those stamped filings release the ledger
+           exactly as designed and settle those two.)
+
+           GENERALIZATION (owner, Dec 4 16:35): the owner then
+           caught BOOKSHELF flickering between sidebar positions
+           as syncs landed (screen recording, iPad, 16:33, build
+           -332). Bookshelf's biography is identical: its home
+           claim on obj:02573327-0f43-5a8c-a806-4d53d3210d84 (the
+           deleted "Books" record) was struck dead in -332 and
+           settled to root while the stale claim still
+           circulated. The oscillation is therefore NOT specific
+           to Hello/Heyyyy or Test collection — it can surface
+           on ANY record settled by the -332 strike/fallback
+           while another claim still circulates (the struck
+           set: House of Suns, The Philosophical Baby, What To
+           Expect When You're Expecting, Bookshelf, The
+           Gardener And The Carpenter, Hello, Heyyyy). Nothing
+           in this fix is name-keyed: the descriptor scrub walks
+           every descriptor, the harvest ledgers EVERY -331
+           adjudication and -332 dead-home settlement, and the
+           enforcement walks every ledger entry. Bookshelf joins
+           Hello/Heyyyy as a named exhibit in the Sync details
+           row and in the verification harness: its settled home
+           (root) must survive repeated cycles with zero further
+           home writes unless the owner deliberately re-files
+           it.
+           ============================================================ */
+        function folio333ScrubDeadDescHomes(localDescs, cloudDescs) {
+          var n = 0;
+          [localDescs, cloudDescs].forEach(function (list) {
+            (list || []).forEach(function (d) {
+              if (!d || d.home == null || d.home === '') return;
+              var c = '';
+              try { c = folio331Canon(d.home); } catch (e) {}
+              if (!c) return;
+              var dead = false;
+              try { dead = !!folio332HomeTargetDead(c); } catch (e) {}
+              if (dead) { d.home = null; n++; }
+            });
+          });
+          return n;
+        }
+        function folio333HarvestSettlements() {
+          var added = 0;
+          function eat(entry, via) {
+            if (!entry || !entry.id) return;
+            var key = entry.id + '|' + (entry.winner || '') + '|' + (entry.at || 0);
+            if (folio333State.harvested[key]) return;
+            folio333State.harvested[key] = true;
+            var ev = null;
+            try { ev = folio331LocalEvidence(entry.id); } catch (e) {}
+            folio333State.ledger[entry.id] = { home: entry.winner || '', name: entry.name || entry.id, evStamp: ev ? (ev.stamp || 0) : 0, via: via, at: Date.now() };
+            added++;
+          }
+          try { (folio331State.reconciled || []).forEach(function (x) { eat(x, 'home-331 adjudication'); }); } catch (e) {}
+          try { (folio332State.deadHomes || []).forEach(function (x) { eat(x, 'home-332 dead-home settlement'); }); } catch (e) {}
+          if (added) folio333LedgerSave();
+          return added;
+        }
+        /* Write a home into the faces WITHOUT stamping — the
+           -331 apply stamps because it records a new claim;
+           re-asserting a settlement records nothing new, and
+           must not mint a stamp that would make the settled
+           state look like a fresh claim next cycle. */
+        function folio333WriteHomeFaces(faces, winner) {
+          (faces || []).forEach(function (f) {
+            if (f.rec) {
+              if (winner) { if (f.rec.home !== winner) f.rec.home = winner; }
+              else if (f.rec.home) delete f.rec.home;
+            }
+            if (f.doc) {
+              if (!winner) { if (f.doc.home) delete f.doc.home; if (f.doc.folderId) f.doc.folderId = null; }
+              else if (winner.indexOf('obj:') === 0) { if (f.doc.home !== winner) f.doc.home = winner; }
+              else { f.doc.folderId = winner; if (f.doc.home) delete f.doc.home; }
+            }
+          });
+        }
+        function folio333EnforceHomeLedger() {
+          var changed = 0, releasedAny = false;
+          Object.keys(folio333State.ledger).forEach(function (id) {
+            var L = folio333State.ledger[id];
+            if (!L) return;
+            try {
+              try { if (folio329IsDeleted(id) || folio319Retired(id)) { delete folio333State.ledger[id]; releasedAny = true; return; } } catch (e) {}
+              try { var resL = folioIdRedirResolve262(id); if (resL && resL !== id) { delete folio333State.ledger[id]; releasedAny = true; return; } } catch (e) {}
+              var ev = null;
+              try { ev = folio331LocalEvidence(id); } catch (e) {}
+              if (!ev || !ev.faces.length || ev.hosted) return;
+              var row = null;
+              try { row = folio331State.cloudRows[id] || null; } catch (e) {}
+              var faceHome = ev.home || '';
+              if (faceHome === L.home) {
+                /* Faces speak the settlement; a captured row
+                   that still disagrees is the stale claim the
+                   oscillation fed on — correct the capture so
+                   the next cycle adjudicates nothing. */
+                if (row && folio331Canon(row.home_id || null) !== L.home) row.home_id = L.home || null;
+                return;
+              }
+              if ((ev.stamp || 0) > (L.evStamp || 0)) {
+                /* A stamped change landed after the settlement
+                   — a deliberate filing (or a -331 application
+                   of one). The ledger releases; the new state
+                   stands and its own settlement, if any, is
+                   harvested from the -331/-332 journals. */
+                delete folio333State.ledger[id];
+                releasedAny = true;
+                folio333State.released.push({ id: id, name: L.name || id, from: L.home, to: faceHome, at: Date.now() });
+                try { folioEvent270('merge', { route: 'home-333', id: id, outcome: 'LEDGER-RELEASED', msg: '“' + (L.name || id) + '”: the -333 settlement ledger held home ' + (L.home ? (folio331HomeLabel(L.home) || L.home) : 'root') + ', but a stamped change (evidence stamp ' + ev.stamp + ' > settlement stamp ' + (L.evStamp || 0) + ') moved it to ' + (faceHome ? (folio331HomeLabel(faceHome) || faceHome) : 'root') + ' — a deliberate filing outranks a settlement, so the ledger releases and the new home stands' }); } catch (e) {}
+                return;
+              }
+              /* Unstamped move: sync machinery re-minted the
+                 settled-away claim (the -318 write-back over a
+                 stale descriptor). Re-assert the settlement
+                 without stamping, correct the capture, and
+                 journal the oscillation by name. */
+              folio333WriteHomeFaces(ev.faces, L.home);
+              if (row) row.home_id = L.home || null;
+              var osc = { id: id, name: L.name || id, from: faceHome, to: L.home, at: Date.now() };
+              folio333State.oscillations.push(osc);
+              if (folio333State.oscillations.length > 40) folio333State.oscillations = folio333State.oscillations.slice(-40);
+              changed++;
+              try { folioEvent270('merge', { route: 'home-333', id: id, outcome: 'OSCILLATION-SETTLED', msg: '“' + (L.name || id) + '”: home oscillation suppressed — sync machinery moved the home to ' + (faceHome ? (folio331HomeLabel(faceHome) || faceHome) : 'root') + ' with no stamp newer than the settlement (evidence stamp ' + (ev.stamp || 0) + ' ≤ settlement stamp ' + (L.evStamp || 0) + '), so no deliberate filing occurred; the settled home ' + (L.home ? (folio331HomeLabel(L.home) || L.home) : 'root') + ' (' + L.via + ') was re-asserted without minting a stamp. Membership was not read as home evidence.' }); } catch (e) {}
+            } catch (e) {}
+          });
+          if (releasedAny) folio333LedgerSave();
+          if (changed) {
+            try { objSave(); } catch (e) {}
+            try { persist(false); } catch (e) {}
+            try { folioRunMigration237(true); } catch (e) {}
+            try { renderDocList(); } catch (e) {}
+            try { renderObjWsList(); } catch (e) {}
+          }
+          return changed;
+        }
+        function folio333IsStoredMember(collId, mid) {
+          var found = false;
+          try {
+            folio317FindFace(collId).forEach(function (f) {
+              if (!f.rec) return;
+              (f.rec.props || []).forEach(function (p) {
+                if (p && p.type === 'coll' && Array.isArray(p.value)) p.value.forEach(function (m) { if (m && m.oid === mid) found = true; });
+              });
+            });
+          } catch (e) {}
+          return found;
+        }
+
+        /* ITEM 1: split a received body into its clean content
+           and its face-kind claim. The key is stripped here,
+           before the body's signature is computed anywhere, so
+           the claim never enters content, signatures or the
+           stored body — exactly the folioProv259 discipline. */
+        function folio333StripFace(body) {
+          if (!body || typeof body !== 'object' || Array.isArray(body)) return { body: body, face: null };
+          if (!Object.prototype.hasOwnProperty.call(body, FOLIO_FACE_KEY333)) return { body: body, face: null };
+          var face = body[FOLIO_FACE_KEY333] === 'doc' ? 'doc' : null;
+          var clean = {};
+          Object.keys(body).forEach(function (k) { if (k !== FOLIO_FACE_KEY333) clean[k] = body[k]; });
+          return { body: clean, face: face };
+        }
+        /* Materialize a claimed document face for an identity
+           this device holds as a global record only. The body
+           comes from this device's own stores (the global
+           record's body, synced through folio_bodies like every
+           body), falling back to the received row's body. */
+        function folio333FaceKindPass() {
+          var made = 0;
+          Object.keys(folio333State.claims).forEach(function (id) {
+            try {
+              try { if (folio329IsDeleted(id)) return; } catch (e) {}
+              try { if (folio319Retired(id)) return; } catch (e) {}
+              try { var resK = folioIdRedirResolve262(id); if (resK && resK !== id) return; } catch (e) {}
+              var faces = [];
+              try { faces = folio317FindFace(id); } catch (e) {}
+              if (!faces.length) { folio333State.held[id] = 'claimed a document face by a body row, but this device holds no face for the identity — nothing to materialize from'; return; }
+              if (faces.some(function (f) { return f.t === 'doc'; })) { folio333State.held[id] = 'this device already holds the document face'; return; }
+              var gf = null;
+              faces.forEach(function (f) { if (!gf && f.t === 'obj' && f.scope === 'global' && f.rec) gf = f.rec; });
+              if (!gf) { folio333State.held[id] = 'claimed a document face by a body row, but this device holds the identity in no global-record face — nothing to materialize from'; return; }
+              var body = gf.bodyDoc || null;
+              if (!body && typeof gf.body === 'string' && gf.body) { try { body = rec250TextToJson(gf.body); } catch (e) {} }
+              if (!body) body = (folio333State.claims[id] && folio333State.claims[id].body) || null;
+              if (!body) { folio333State.held[id] = 'claimed a document face by a body row, but no body is held or was received for it — deferred, retried on the next pull'; return; }
+              var name = gf.name || '';
+              try { var h333 = objHeadline(gf, null); if (h333) name = h333; } catch (e) {}
+              var doc = {
+                id: id, title: name || 'Untitled', content: body, folderId: null,
+                favorite: !!gf.favorite, icon: gf.emoji || null, color: gf.color || null,
+                created: gf.created || gf.updated || Date.now(),
+                updated: gf.bodyMs || gf.updated || Date.now(),
+                bodyProvMs: gf.bodyProvMs || 0, bodyProvSig: gf.bodyProvSig || ''
+              };
+              var canon = '';
+              try { canon = folio331Canon(gf.home || ''); } catch (e) {}
+              if (canon) { if (canon.indexOf('obj:') === 0) doc.home = canon; else doc.folderId = canon; }
+              lib.docs.push(doc);
+              made++;
+              folio333State.held[id] = 'document face materialized on this device from the body it already held';
+              if (!folio333State.materialized.some(function (x) { return x.id === id; })) {
+                folio333State.materialized.push({ id: id, name: name || id, at: Date.now() });
+                if (folio333State.materialized.length > 40) folio333State.materialized = folio333State.materialized.slice(-40);
+              }
+              try { folioEvent270('merge', { route: 'face-333', id: id, outcome: 'FACE-MATERIALIZED', msg: '“' + (name || id) + '”: a body row claimed a document face for this identity (the other device holds it as a document), and this device held it as a global record only — a document face was materialized from the body this device already held, so both devices now count and show the same face-kind' }); } catch (e) {}
+            } catch (e) {}
+          });
+          if (made) {
+            try { persist(false); } catch (e) {}
+            try { folioRunMigration237(true); } catch (e) {}
+            try { renderDocList(); } catch (e) {}
+            try { renderObjWsList(); } catch (e) {}
+          }
+          return made;
+        }
+        function folio333SyncDetailsPass() {
+          var body = document.getElementById('syncDetailsBody');
+          if (!body) return;
+          body.querySelectorAll('.folio333-sd-row').forEach(function (el) { el.remove(); });
+          /* The -332 Face agreement row asserted a closure its
+             own composition lines contradicted; this row
+             supersedes it. The directed-merges row stays. */
+          body.querySelectorAll('.folio332-sd-row').forEach(function (el) {
+            var l = el.querySelector('.sd-label');
+            if (l && l.textContent.indexOf('Face agreement') === 0) el.remove();
+          });
+          var r = document.createElement('div');
+          r.className = 'sd-row folio333-sd-row';
+          var l = document.createElement('span');
+          l.className = 'sd-label';
+          l.textContent = 'Face agreement (-333)';
+          r.appendChild(l);
+          var v = document.createElement('span');
+          v.className = 'sd-value';
+          var parts = [];
+          try {
+            if (folio333State.faceFixed.length) {
+              parts.push('Icon/color settled by the pure (stamp, value) rule: ' + folio333State.faceFixed.slice(-8).map(function (x) { return '“' + x.name + '” ' + x.field + ': claims ' + x.local + ' @ ' + x.localStamp + ' · ' + x.cloud + ' @ ' + x.cloudStamp + ' → winner ' + x.winner + ' on every device'; }).join(' · '));
+            } else if (folio333State.faceLastAt) {
+              parts.push('Icon/color: no disagreement — the last records pull compared ' + folio333State.faceScanned + ' record(s) held on both sides under the pure (stamp, value) rule and every icon and color agreed');
+            } else {
+              parts.push('Icon/color: no records pull has completed yet — after a sync cycle, this names every icon/color disagreement and the winner the pure (stamp, value) rule picks identically on both devices');
+            }
+          } catch (e) {}
+          try {
+            var fk = [];
+            FOLIO332_DIRECTED.forEach(function (pair) {
+              var faces = [];
+              try { faces = folio317FindFace(pair.survivor); } catch (e) {}
+              var form = !faces.length ? 'not held on this device' : faces.some(function (f) { return f.t === 'doc'; }) ? 'a document face' : 'a global-record face only';
+              var claim = folio333State.claims[pair.survivor] ? 'a body row from the other device claims a document face' : 'no document-face claim received yet';
+              var heldNote = folio333State.held[pair.survivor] ? ' · ' + folio333State.held[pair.survivor] : '';
+              fk.push('“' + pair.name + '” (' + pair.survivor + '): this device holds ' + form + ' · ' + claim + heldNote);
+            });
+            parts.push('Face-kind: the identities the two devices counted differently are the directed-merge SURVIVORS, not the retired losers (-332’s row named the losers; the losers are retired on both devices and cannot explain a live split) — ' + fk.join(' · '));
+          } catch (e) {}
+          try {
+            var hs = [];
+            var allRecs = [];
+            try { allRecs = folioAllRecords237() || []; } catch (e) {}
+            var testRec = null;
+            allRecs.forEach(function (r) { if (r && r.name === 'Test collection' && !testRec) testRec = r; });
+            ['Hello', 'Heyyyy', 'Bookshelf'].forEach(function (nm) {
+              var rec = null;
+              allRecs.forEach(function (r) { if (r && r.name === nm && !rec) rec = r; });
+              if (!rec) { hs.push('“' + nm + '”: not held on this device'); return; }
+              var evH = null;
+              try { evH = folio331LocalEvidence(rec.id); } catch (e) {}
+              var cur = evH ? (evH.home || '') : '';
+              var L = folio333State.ledger[rec.id];
+              var oscN = folio333State.oscillations.filter(function (o) { return o.id === rec.id; }).length;
+              var mem = testRec ? folio333IsStoredMember(testRec.id, rec.id) : false;
+              var tail = '';
+              if (nm === 'Bookshelf') {
+                tail = ' · its only non-root claim named the deleted Books record (obj:02573327-0f43-5a8c-a806-4d53d3210d84), struck in -332; root is its settled home and stands unless the owner deliberately files it elsewhere — the location flicker the owner recorded at 16:33 was this same oscillation, and the -333 ledger covers every -332 settlement, not only the named exhibits';
+              } else {
+                tail = (mem ? ' · a stored member of Test collection, so it shows there by membership whatever its home' : '')
+                  + ' · the -332 root settlement was a fallback (their only non-root claim named the deleted Test collection twin, obj:omwnn5n0gceoobd); the owner’s expected home for it is Test collection, and the first deliberate filing there — his own move or a directed assignment — carries a newer stamp, releases the ledger, and sticks permanently';
+              }
+              hs.push('“' + nm + '”: home now ' + (cur ? (folio331HomeLabel(cur) || cur) : 'root')
+                + (L ? ' · settled ' + (L.home ? (folio331HomeLabel(L.home) || L.home) : 'root') + ' by ' + L.via + ', ledgered by -333 so sync cycles write nothing further for it' : ' · no -333 settlement ledgered yet')
+                + (oscN ? ' · ' + oscN + ' oscillation(s) suppressed this session (a sync writer re-minted the settled-away claim; the settlement was re-asserted without a new stamp)' : '')
+                + tail);
+            });
+            try {
+              var namedSet = { 'Hello': 1, 'Heyyyy': 1, 'Bookshelf': 1 };
+              var otherLed = Object.keys(folio333State.ledger).filter(function (id) { var e2 = folio333State.ledger[id]; return e2 && !namedSet[e2.name || '']; });
+              if (otherLed.length) {
+                hs.push('Also ledgered under -333 stability (' + otherLed.length + ' more): ' + otherLed.slice(0, 6).map(function (id) { var e3 = folio333State.ledger[id]; return '“' + (e3.name || id) + '” → ' + (e3.home ? (folio331HomeLabel(e3.home) || e3.home) : 'root'); }).join(' · ') + ' — every -331 adjudication and -332 dead-home settlement is ledgered, so the stability rule is general, not a special case');
+              } else {
+                hs.push('The -333 stability ledger covers every -331 adjudication and -332 dead-home settlement — the full struck set (House of Suns, The Philosophical Baby, What To Expect When You’re Expecting, Bookshelf, The Gardener And The Carpenter, Hello, Heyyyy) — not only the named exhibits');
+              }
+            } catch (e) {}
+            if (folio333State.oscillations.length) {
+              hs.push('Oscillations suppressed this session: ' + folio333State.oscillations.slice(-6).map(function (o) { return '“' + o.name + '” ' + (o.from ? (folio331HomeLabel(o.from) || o.from) : 'root') + ' → settled ' + (o.to ? (folio331HomeLabel(o.to) || o.to) : 'root'); }).join(' · '));
+            }
+            if (folio333State.released.length) {
+              hs.push('Settlement(s) released to a deliberate filing: ' + folio333State.released.slice(-4).map(function (x) { return '“' + x.name + '” now ' + (x.to ? (folio331HomeLabel(x.to) || x.to) : 'root'); }).join(' · '));
+            }
+            parts.push('Home stability (-333): ' + hs.join(' · '));
+          } catch (e) {}
+          try {
+            var comp = (typeof folio323Composition === 'function') ? folio323Composition() : null;
+            if (comp && comp.counts) parts.push('Composition measured on this device now: ' + comp.total + ' counted — documents ' + comp.counts.docs + ' · global records ' + comp.counts.globals + ' · document-hosted ' + comp.counts.docObjs + ' · folders ' + comp.counts.folders + ' · legacy collections ' + (comp.counts.gColls + comp.counts.docColls));
+          } catch (e) {}
+          v.textContent = parts.join('. ') + '.';
+          r.appendChild(v);
+          body.appendChild(r);
+        }
+        function folio333Init() {
+          /* Item 2 rides the recon plan, outermost: the pure
+             adjudication runs after -332's pass on the faces
+             it left. */
+          try {
+            if (typeof folioIdReconPlan272 === 'function' && !folioIdReconPlan272.__folio333Wrapped) {
+              var planPrev333 = folioIdReconPlan272;
+              var planWrap333 = function (localDescs, cloudDescs, canon) {
+                try { folio333ScrubDeadDescHomes(localDescs, cloudDescs); } catch (e) {}
+                var ret = planPrev333.apply(null, arguments);
+                try { folio333HarvestSettlements(); } catch (e) {}
+                try { folio333EnforceHomeLedger(); } catch (e) {}
+                try { folio333FaceReconcile(); } catch (e) {}
+                return ret;
+              };
+              planWrap333.__folio333Wrapped = true;
+              folioIdReconPlan272 = planWrap333;
+            }
+          } catch (e) {}
+          /* Item 1, claim capture: strip the face key from
+             every received body row inside the merge, before
+             signatures are computed, and record the claim. */
+          try {
+            if (typeof folioBodyMerge256 === 'function' && !folioBodyMerge256.__folio333Wrapped) {
+              var mergePrev333 = folioBodyMerge256;
+              var mergeWrap333 = function (owners, remoteRows, isBusy, watchId) {
+                var cleaned = (remoteRows || []).map(function (row) {
+                  if (!row || !row.body) return row;
+                  var s = null;
+                  try { s = folio333StripFace(row.body); } catch (e) {}
+                  if (!s || !s.face) return row;
+                  var copy = {};
+                  Object.keys(row).forEach(function (k) { copy[k] = row[k]; });
+                  copy.body = s.body;
+                  var eff = row.record_id;
+                  try { var rr3 = folioIdRedirResolve262(row.record_id); if (rr3) eff = rr3; } catch (e) {}
+                  folio333State.claims[eff] = { face: 'doc', body: s.body, at: Date.now() };
+                  return copy;
+                });
+                return mergePrev333.call(this, owners, cleaned, isBusy, watchId);
+              };
+              mergeWrap333.__folio333Wrapped = true;
+              folioBodyMerge256 = mergeWrap333;
+            }
+          } catch (e) {}
+          /* Item 1, claim publication: a document owner's
+             pushed body carries the claim in a shallow copy —
+             the stored body is never mutated. */
+          try {
+            if (typeof folioBodyRows256 === 'function' && !folioBodyRows256.__folio333Wrapped) {
+              var rowsPrev333 = folioBodyRows256;
+              var rowsWrap333 = function () {
+                var rows = rowsPrev333.apply(this, arguments);
+                try {
+                  var docIds = {};
+                  folioBodyOwners256().forEach(function (o) { if (o && o.kind === 'doc') docIds[o.id] = true; });
+                  (rows || []).forEach(function (row) {
+                    if (!row || !docIds[row.record_id] || !row.body || typeof row.body !== 'object' || Array.isArray(row.body)) return;
+                    var copy = {};
+                    Object.keys(row.body).forEach(function (k) { copy[k] = row.body[k]; });
+                    copy[FOLIO_FACE_KEY333] = 'doc';
+                    row.body = copy;
+                  });
+                } catch (e) {}
+                return rows;
+              };
+              rowsWrap333.__folio333Wrapped = true;
+              folioBodyRows256 = rowsWrap333;
+            }
+          } catch (e) {}
+          /* Item 1, materialization: after each body pull,
+             build the missing document faces from the bodies
+             this device already holds. */
+          try {
+            if (typeof uniPull256 === 'function' && !uniPull256.__folio333Wrapped) {
+              var pullPrev333 = uniPull256;
+              var pullWrap333 = function () {
+                var self = this, args = arguments;
+                return Promise.resolve(pullPrev333.apply(self, args)).then(function (ret) {
+                  try { folio333FaceKindPass(); } catch (e) {}
+                  return ret;
+                });
+              };
+              pullWrap333.__folio333Wrapped = true;
+              uniPull256 = pullWrap333;
+            }
+          } catch (e) {}
+          try {
+            if (typeof openSyncDetails === 'function' && !openSyncDetails.__folio333Wrapped) {
+              var sdPrev333 = openSyncDetails;
+              var sdWrap333 = function () {
+                var ret;
+                try { ret = sdPrev333.apply(this, arguments); } catch (e) { ret = undefined; }
+                try { folio333SyncDetailsPass(); } catch (e) {}
+                return ret;
+              };
+              sdWrap333.__folio333Wrapped = true;
+              openSyncDetails = sdWrap333;
+            }
+          } catch (e) {}
+          try {
+            window.folio333 = {
+              state: function () { return folio333State; },
+              pickClaim: folio333PickClaim,
+              pickValue: folio333PickValue,
+              faceReconcile: folio333FaceReconcile,
+              faceKindPass: folio333FaceKindPass,
+              stripFace: folio333StripFace,
+              scrubDeadDescHomes: folio333ScrubDeadDescHomes,
+              harvestSettlements: folio333HarvestSettlements,
+              enforceHomeLedger: folio333EnforceHomeLedger,
+              writeHomeFaces: folio333WriteHomeFaces,
+              ledger: function () { return folio333State.ledger; },
+              composition: function () { return (typeof folio323Composition === 'function') ? folio323Composition() : null; }
+            };
+          } catch (e) {}
+        }
+
         try { folio320Init(); } catch (e) { folioBootError('init: -320 repair (flicker killed by render evidence, retirement retraction, hardened retirement guard, record-face field union)', e); }
         try { folio321Init(); } catch (e) { folioBootError('init: -321 repair (one flat search paint, convergence apply pass with named stalls, all-slot rule readout and union)', e); }
         try { folio322Init(); } catch (e) { folioBootError('init: -322 repair (full tags menu, commit hint, by-rule Open, omnisearch dedupe, local-only naming, pane-shared rule readout)', e); }
@@ -115774,6 +116485,7 @@
         try { folio330Init(); } catch (e) { folioBootError('init: -330 (Danger Zone always the last section in Settings — shared enforcement over every Settings surface)', e); }
         try { folio331Init(); } catch (e) { folioBootError('init: -331 (home is one fact — registry carries object-record homes, stamp-adjudicated home/kind reconciliation ahead of the -317/-318 unification, Sync details readout)', e); }
         try { folio332Init(); } catch (e) { folioBootError('init: -332 (the owner’s directed merges for the three contested pairs, dead-home voiding so a settled home is the tree’s home, face-kind naming, icon/color adjudication)', e); }
+        try { folio333Init(); } catch (e) { folioBootError('init: -333 (face-kind is one fact — document-face claims ride the body channel and the missing face materializes from the held body; icon/color winner is a pure function of the two (stamp, value) claims)', e); }
         try { rec252Init(); } catch (e) { folioBootError('init: ex-folder unification & grip gate (-252)', e); }
         try { folio280Init(); } catch (e) { folioBootError('init: new/import consolidation (-280)', e); }
         try { renderTagsSection(); } catch (e) { folioBootError('init: tags section', e); }
