@@ -25,7 +25,7 @@
          cached bundle can never ride along under fresh HTML
          — the menu stamp and the editor code can no longer
          silently disagree. Bump the ?v= value with this one. -->
-    <meta name="folio-build" content="20251205-339" />
+    <meta name="folio-build" content="20251205-340" />
     <title>FolioDocs</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26105,7 +26105,7 @@
               try { console.error('[FolioDocs migration -237] refused:', problems); } catch (e3) {}
               return false;
             }
-            var payload = { version: 3, build: '20251205-339', migratedAt: Date.now(), records: built.records, counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
+            var payload = { version: 3, build: '20251205-340', migratedAt: Date.now(), records: built.records, counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
             /* Build -241: persistence IS the chunked unify
                sequence (folioChunkedUnify241, in the -241 block
                below). The -239/-240 single-key persist wrote
@@ -26494,8 +26494,8 @@
         }
         function folioCommitUnify241(built, before, memberSum, diskPayload) {
           try {
-            localStorage.setItem(MIG_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251205-339', total: before.total, members: before.members }));
-            localStorage.setItem(RET_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251205-339', total: before.total, members: before.members }));
+            localStorage.setItem(MIG_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251205-340', total: before.total, members: before.members }));
+            localStorage.setItem(RET_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251205-340', total: before.total, members: before.members }));
           } catch (e) {
             folioUnifyState241 = { status: 'write-failed', detail: 'the unified store is whole on disk, but the completion markers could not be written — the next boot will finish the retirement from the saved store' };
             return false;
@@ -26512,7 +26512,7 @@
           } catch (e) {}
           folioDrain241 = null;
           folioRetired239 = true;
-          folioRegistry = { version: 3, build: '20251205-339', migratedAt: (diskPayload && diskPayload.migratedAt) || Date.now(), records: built.records, counts: { total: before.total, members: memberSum }, checksum: before.checksum, stores: { library: lib, objects: objStore } };
+          folioRegistry = { version: 3, build: '20251205-340', migratedAt: (diskPayload && diskPayload.migratedAt) || Date.now(), records: built.records, counts: { total: before.total, members: memberSum }, checksum: before.checksum, stores: { library: lib, objects: objStore } };
           folioUnifyState241 = { status: 'retired', detail: before.total + ' records, ' + memberSum + ' stored memberships' };
           folioRetireState239 = { status: 'retired', detail: folioUnifyState241.detail };
           folioClearStateBanner241();
@@ -26564,7 +26564,7 @@
             if (disk0 && disk0.version >= 3 && disk0.stores && disk0.counts && disk0.counts.total === before.total && disk0.counts.members === before.members && disk0.checksum === before.checksum) {
               return folioCommitUnify241(built, before, memberSum, disk0);
             }
-            var base = { version: 3, build: '20251205-339', chunked: true, recordsSlim: true, migratedAt: (folioRegistry && folioRegistry.migratedAt) || Date.now(), records: folioSlimRecords241(built.records), counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
+            var base = { version: 3, build: '20251205-340', chunked: true, recordsSlim: true, migratedAt: (folioRegistry && folioRegistry.migratedAt) || Date.now(), records: folioSlimRecords241(built.records), counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
             set = folioBuildChunkSet241(lib, objStore, base);
             journal = folioReadJournal241();
             if (!journal || journal.checksum !== before.checksum || !journal.done || typeof journal.done !== 'object') {
@@ -26670,7 +26670,7 @@
              restores the previous whole store rather than
              leaving a torn one. */
           var base = {
-            version: 3, build: '20251205-339', chunked: true, recordsSlim: true,
+            version: 3, build: '20251205-340', chunked: true, recordsSlim: true,
             migratedAt: (prev && prev.migratedAt) || Date.now(),
             records: folioSlimRecords241(built.records),
             counts: { total: built.records.length, members: memberSum },
@@ -27818,6 +27818,15 @@
                into the protected diagnostics store, which the
                200-event cap below cannot evict. */
             try { folioDiagNote274(ev); } catch (e) {}
+            /* Build -340 (Item B): every FACE event is also
+               mirrored into the protected folio.face340 store,
+               which the 200-event cap below cannot evict — the
+               -339 emoji lines were asserted absent from the
+               owner's paste, and this log's traffic (danger-
+               last, registrations) is exactly the kind that
+               pushes a handful of face lines out of 200 slots
+               before a paste happens. */
+            try { if (kind === 'face' && typeof folioFaceNote340 === 'function') folioFaceNote340(ev); } catch (e) {}
             if (folioEvents270.length > 200) folioEvents270 = folioEvents270.slice(-200);
             folioEventsSave270();
             return ev;
@@ -28249,7 +28258,7 @@
             lastReg: function () { return folioLastRegSig270; },
           };
         } catch (e) {}
-        folioEvent270('boot', { route: 'build-270', outcome: 'SESSION-START', msg: 'build 20251205-339 · ' + folioEventsRestored270 + ' earlier event(s) restored from the previous session' + (folioEventsRestored270 ? ' — events above this line predate the last reload' : '') + ' · IndexedDB ' + (folioIDBSettled242 ? 'already settled' : 'not yet settled') + ' · degraded ' + (folioIDBDegraded253 ? 'yes' : 'no') });
+        folioEvent270('boot', { route: 'build-270', outcome: 'SESSION-START', msg: 'build 20251205-340 · ' + folioEventsRestored270 + ' earlier event(s) restored from the previous session' + (folioEventsRestored270 ? ' — events above this line predate the last reload' : '') + ' · IndexedDB ' + (folioIDBSettled242 ? 'already settled' : 'not yet settled') + ' · degraded ' + (folioIDBDegraded253 ? 'yes' : 'no') });
         /* ============================================================
            BUILD -271 — SESSION BINDING BY IDENTITY.
            What -270's session log proved on the owner's iPad:
@@ -28410,7 +28419,7 @@
         var folioIDBState242 = { status: 'pending', detail: '' };
         var folioIDBEstimate242 = null;
         function folioStamp242() {
-          try { return (typeof FOLIO_BUILD === 'string' && FOLIO_BUILD) ? FOLIO_BUILD : '20251205-339'; } catch (e) { return '20251205-339'; }
+          try { return (typeof FOLIO_BUILD === 'string' && FOLIO_BUILD) ? FOLIO_BUILD : '20251205-340'; } catch (e) { return '20251205-340'; }
         }
         function folioIDBMarkerParsed242() {
           if (folioIDBMarkerParsed242Cache) return folioIDBMarkerParsed242Cache;
@@ -54637,11 +54646,17 @@
             /* Build -339 (Item C): click-pair expansion
                toggle for collection rows, as on the folder
                head — the native dblclick never survives the
-               first click's re-render. */
+               first click's re-render.
+               Build -340 (Item C): the pair is keyed by the
+               record's canonical identity (rec340PairHit /
+               rec340FoldToggle), not this row's place key —
+               the first click's activation can swap which
+               surface's row renders this collection, and the
+               pair must survive the swap. */
             try {
               if (folio314PropsLive(folio311DocCollProps(d.id))) {
-                var k339d = 'doc:' + d.id;
-                if (rec339SecondClick(k339d)) rec339DblToggle(k339d, function () { if (rec230Expanded[k339d]) delete rec230Expanded[k339d]; else rec230Expanded[k339d] = true; });
+                var k340d = 'doc:' + d.id;
+                if (rec340PairHit(d.id)) rec340FoldToggle(d.id, function () { return !!rec230Expanded[k340d]; }, function (to340) { if (to340) rec230Expanded[k340d] = true; else delete rec230Expanded[k340d]; }, 'row pair');
               }
             } catch (e) {}
             folioOpenDoc295(d.id);
@@ -54664,12 +54679,13 @@
               if (selectMode) return;
               if (!folio314PropsLive(folio311DocCollProps(d.id))) return;
               ev.preventDefault();
-              var k334d = 'doc:' + d.id;
-              /* Build -335 (Cluster B): burst-coalesced. */
-              if (!rec335ToggleBurst(k334d)) return;
-              if (rec230Expanded[k334d]) delete rec230Expanded[k334d];
-              else rec230Expanded[k334d] = true;
-              renderDocList();
+              var k340dd = 'doc:' + d.id;
+              /* Build -335 (Cluster B): burst-coalesced.
+                 Build -340 (Item C): through the identity-
+                 keyed toggle, so a pair-click toggle and a
+                 native dblclick on another surface of the
+                 same collection still net one toggle. */
+              rec340FoldToggle(d.id, function () { return !!rec230Expanded[k340dd]; }, function (to340) { if (to340) rec230Expanded[k340dd] = true; else delete rec230Expanded[k340dd]; }, 'native dblclick');
             } catch (e) {}
           });
           btn.addEventListener('auxclick', function (ev) {
@@ -54844,11 +54860,12 @@
             ev.stopPropagation();
             if (Date.now() - lastDragEndAt < 500) return;
             /* Build -335 (Cluster B): one toggle per burst —
-               the first click of a double-click performs it. */
-            if (!rec335ToggleBurst('libfolder:' + f.id)) return;
-            setFolderExpanded(f.id, !lib.expandedFolders[f.id]);
-            persist(false);
-            renderDocList();
+               the first click of a double-click performs it.
+               Build -340 (Item C): through the identity-keyed
+               toggle — the burst is the collection's, not this
+               surface's, so the caret, the head pair and the
+               native dblclick can never stack two toggles. */
+            rec340FoldToggle(f.id, function () { return !!lib.expandedFolders[f.id]; }, function (to340) { setFolderExpanded(f.id, to340); persist(false); }, 'caret');
           });
           /* Build -334 (Items 3+4), as amended by -335: a
              double-click on the caret strip toggles exactly
@@ -54955,8 +54972,8 @@
                the -334 handler waits for never fires. The
                native handler stays as a backstop; the burst
                key keeps the pair to exactly one toggle. */
-            if (!(ev.target.closest && ev.target.closest('.folder-toggle, .folder-menu-btn, .collection-add-sub, .collection-menu-btn, input, button')) && rec339SecondClick('libfolder:' + f.id)) {
-              rec339DblToggle('libfolder:' + f.id, function () { setFolderExpanded(f.id, !lib.expandedFolders[f.id]); persist(false); });
+            if (!(ev.target.closest && ev.target.closest('.folder-toggle, .folder-menu-btn, .collection-add-sub, .collection-menu-btn, input, button')) && rec340PairHit(f.id)) {
+              rec340FoldToggle(f.id, function () { return !!lib.expandedFolders[f.id]; }, function (to340) { setFolderExpanded(f.id, to340); persist(false); }, 'row pair');
             }
             /* Build -230 (WS4): clicking a collection opens it
                as a tab in the editor, like every other record —
@@ -54982,11 +54999,11 @@
             ev.preventDefault();
             /* Build -335 (Cluster B): burst-coalesced with
                the caret strip's own burst key, so a
-               double-click spanning both nets one toggle. */
-            if (!rec335ToggleBurst('libfolder:' + f.id)) return;
-            setFolderExpanded(f.id, !lib.expandedFolders[f.id]);
-            persist(false);
-            renderDocList();
+               double-click spanning both nets one toggle.
+               Build -340 (Item C): the burst key is the
+               collection's canonical identity, shared with
+               the caret and the click pair. */
+            rec340FoldToggle(f.id, function () { return !!lib.expandedFolders[f.id]; }, function (to340) { setFolderExpanded(f.id, to340); persist(false); }, 'native dblclick');
           });
           head.addEventListener('contextmenu', function (ev) {
             if (renamingFolderId === f.id) return;
@@ -78243,7 +78260,7 @@
         }
         function uniWriteMarker237() {
           if (!sb || !sbUser) return Promise.resolve(false);
-          var row = { key: UNI_SYNC_KEY237, data: { unified: true, build: '20251205-339', at: Date.now() }, updated_at: new Date().toISOString() };
+          var row = { key: UNI_SYNC_KEY237, data: { unified: true, build: '20251205-340', at: Date.now() }, updated_at: new Date().toISOString() };
           return Promise.resolve(sb.from('theme_styles').upsert(row, { onConflict: 'key' })).then(function (r) {
             return !(r && r.error);
           }).catch(function () { return false; });
@@ -81982,6 +81999,21 @@
               diagLines274.forEach(function (ln) { listLine(ln); });
             }
           } catch (e) {}
+          /* Build -340 (Item B): the PROTECTED face
+             forensics — every face event (the emoji-340 RAW
+             capture over the Kind & face section, the
+             beforeinput route, and every earlier face commit
+             route) mirrored into a store the session log's
+             200-event cap cannot evict, so the owner's next
+             paste shows what his touches produced even when
+             the session log has rolled over since. */
+          try {
+            var faceLines340 = (typeof folioFaceText340 === 'function') ? folioFaceText340(120) : [];
+            if (faceLines340.length) {
+              listHead('Face forensics (-340, protected)');
+              faceLines340.forEach(function (ln) { listLine(ln); });
+            }
+          } catch (e) {}
           try {
             listHead('Session event log (-270)');
             var evLines270 = (typeof folioEventsText270 === 'function') ? folioEventsText270(160) : [];
@@ -82483,7 +82515,7 @@
               if (nLib239.tagMeta && typeof nLib239.tagMeta === 'object') Object.keys(nLib239.tagMeta).forEach(function (k) { if (nLib239.tagMeta[k] && typeof nLib239.tagMeta[k] === 'object') nLib239.tagMeta[k].updated = now; });
               if (newRec239.stores.objects && typeof newRec239.stores.objects.updated === 'number') newRec239.stores.objects.updated = now;
               if (newRecChunked241) {
-                var baseN241 = { version: 3, build: newRec239.build || '20251205-339', chunked: true, recordsSlim: true, migratedAt: newRec239.migratedAt || now, records: newRec239.records, counts: newRec239.counts, checksum: newRec239.checksum };
+                var baseN241 = { version: 3, build: newRec239.build || '20251205-340', chunked: true, recordsSlim: true, migratedAt: newRec239.migratedAt || now, records: newRec239.records, counts: newRec239.counts, checksum: newRec239.checksum };
                 var setN241 = folioBuildChunkSet241(newRec239.stores.library, newRec239.stores.objects, baseN241);
                 Object.keys(newStorage).forEach(function (k) { if (k.indexOf(REC_KEY + '.k') === 0 || k.indexOf(REC_KEY + '.g') === 0) delete newStorage[k]; });
                 setN241.chunks.forEach(function (c) { newStorage[c.key] = c.value; });
@@ -96187,11 +96219,13 @@
             /* Build -335 (Cluster B): one toggle per burst —
                the first click of a double-click performs it,
                the second click is swallowed by the burst
-               guard instead of toggling back. */
-            if (!rec335ToggleBurst(key)) return;
-            if (rec230Expanded[key]) delete rec230Expanded[key];
-            else rec230Expanded[key] = true;
-            renderDocList();
+               guard instead of toggling back.
+               Build -340 (Item C): the burst is keyed by the
+               collection's canonical identity (rec340IdOfKey
+               reads it out of this place key), so a caret
+               toggle and a row-pair toggle on the same
+               collection can never stack. */
+            rec340FoldToggle(rec340IdOfKey(key), function () { return !!rec230Expanded[key]; }, function (to340) { if (to340) rec230Expanded[key] = true; else delete rec230Expanded[key]; }, 'caret');
           });
           /* Build -334 (Items 3+4), as amended by -335: a
              double-click landing on the caret strip toggles
@@ -96256,8 +96290,10 @@
           btn.addEventListener('click', function (ev) {
             if (Date.now() - lastDragEndAt < 500) return;
             /* Build -339 (Item C): click-pair expansion
-               toggle, as on the folder head. */
-            if (rec339SecondClick(key)) rec339DblToggle(key, function () { if (rec230Expanded[key]) delete rec230Expanded[key]; else rec230Expanded[key] = true; });
+               toggle, as on the folder head.
+               Build -340 (Item C): identity-keyed pair and
+               toggle, as everywhere. */
+            if (rec340PairHit(f.id)) rec340FoldToggle(f.id, function () { return !!rec230Expanded[key]; }, function (to340) { if (to340) rec230Expanded[key] = true; else delete rec230Expanded[key]; }, 'row pair');
             folioOpenFolder295(f.id, { newTab: !!(ev && (ev.metaKey || ev.ctrlKey)) });
           });
           /* Build -334 (Item 3): double-click toggles this
@@ -96268,10 +96304,8 @@
              repeated double-click storm renders once. */
           btn.addEventListener('dblclick', function (ev) {
             ev.preventDefault();
-            if (!rec335ToggleBurst(key)) return;
-            if (rec230Expanded[key]) delete rec230Expanded[key];
-            else rec230Expanded[key] = true;
-            renderDocList();
+            /* Build -340 (Item C): identity-keyed toggle. */
+            rec340FoldToggle(f.id, function () { return !!rec230Expanded[key]; }, function (to340) { if (to340) rec230Expanded[key] = true; else delete rec230Expanded[key]; }, 'native dblclick');
           });
           btn.addEventListener('contextmenu', function (ev) {
             ev.preventDefault();
@@ -96412,8 +96446,15 @@
             try {
               var isColl339 = rec228KindOf(ref) === 'Collection' || !!folio314PropsLive(rec.props);
               if (isColl339) {
-                var k339o = 'obj:' + scope + ':' + rec.id;
-                if (rec339SecondClick(k339o)) rec339DblToggle(k339o, function () { if (rec230Expanded[k339o]) delete rec230Expanded[k339o]; else rec230Expanded[k339o] = true; });
+                var k340o = 'obj:' + scope + ':' + rec.id;
+                /* Build -340 (Item C): the pair and the toggle
+                   are keyed by the record's canonical
+                   identity, not this row's place key — the
+                   first click's activation re-seat can swap
+                   this row for another face's row of the
+                   same collection, and the pair must still
+                   form. */
+                if (rec340PairHit(rec.id)) rec340FoldToggle(rec.id, function () { return !!rec230Expanded[k340o]; }, function (to340) { if (to340) rec230Expanded[k340o] = true; else delete rec230Expanded[k340o]; }, 'row pair');
               }
             } catch (e) {}
             folioOpenObj295(scope, rec, { newTab: !!(ev && (ev.metaKey || ev.ctrlKey || ev.shiftKey)) });
@@ -96436,13 +96477,13 @@
             try { isColl334 = rec228KindOf(ref) === 'Collection' || !!folio314PropsLive(rec.props); } catch (e) {}
             if (!isColl334) return;
             ev.preventDefault();
-            var k334 = 'obj:' + scope + ':' + rec.id;
+            var k340 = 'obj:' + scope + ':' + rec.id;
             /* Build -335 (Cluster B): burst-coalesced — one
-               toggle and one render per double-click burst. */
-            if (!rec335ToggleBurst(k334)) return;
-            if (rec230Expanded[k334]) delete rec230Expanded[k334];
-            else rec230Expanded[k334] = true;
-            renderDocList();
+               toggle and one render per double-click burst.
+               Build -340 (Item C): through the identity-keyed
+               toggle, burst-shared with the click pair and
+               the caret. */
+            rec340FoldToggle(rec.id, function () { return !!rec230Expanded[k340]; }, function (to340) { if (to340) rec230Expanded[k340] = true; else delete rec230Expanded[k340]; }, 'native dblclick');
           });
           btn.addEventListener('contextmenu', function (ev) {
             ev.preventDefault();
@@ -99745,9 +99786,19 @@
           try { rec283RestoreFocusOnce(snap, scTop, gen); } catch (e) {}
         }
         document.addEventListener('input', function (ev) {
+          /* Build -340 (Item B): the Emoji field never
+             schedules the staged live-apply. Its commits are
+             direct (-337), and the save-reopen this listener
+             exists to schedule is precisely the re-render
+             that can land between an iOS system emoji
+             keyboard tap and its insertion, discarding the
+             grapheme (and the keyboard session) before any
+             commit handler runs. */
+          if (ev.target && ev.target.id === 'objEditEmoji') return;
           if (ev.target && ev.target.closest && ev.target.closest('#objWorkspace, #objEditModal')) rec231ScheduleLive();
         }, true);
         document.addEventListener('change', function (ev) {
+          if (ev.target && ev.target.id === 'objEditEmoji') return;
           if (ev.target && ev.target.closest && ev.target.closest('#objWorkspace, #objEditModal')) rec231ScheduleLive();
         }, true);
         /* Switching away flushes staged edits first; only a
@@ -102650,7 +102701,7 @@
           rec250MigState.failed = failed.length;
           if (converted) { try { objSave(); } catch (e) {} }
           try {
-            localStorage.setItem('folio.bodymig.v250', JSON.stringify({ at: Date.now(), build: '20251205-339', runs: rec250MigState.runs, converted: rec250MigState.converted, failed: failed.length }));
+            localStorage.setItem('folio.bodymig.v250', JSON.stringify({ at: Date.now(), build: '20251205-340', runs: rec250MigState.runs, converted: rec250MigState.converted, failed: failed.length }));
           } catch (e) {}
           if (failed.length) rec250ShowBodyBanner(failed.length);
           else rec250HideBodyBanner();
@@ -103697,7 +103748,7 @@
         } catch (e) {}
         try { folio252Snap = JSON.parse(localStorage.getItem('folio252.syncsnap') || '{}') || {}; } catch (e) { folio252Snap = {}; }
         function folio252SaveMarker() {
-          try { localStorage.setItem('folio.migration.v252', JSON.stringify({ done: true, at: Date.now(), build: '20251205-339', folders: Object.keys(folio252Set) })); } catch (e) {}
+          try { localStorage.setItem('folio.migration.v252', JSON.stringify({ done: true, at: Date.now(), build: '20251205-340', folders: Object.keys(folio252Set) })); } catch (e) {}
         }
         function folio252SaveSnap() {
           try { localStorage.setItem('folio252.syncsnap', JSON.stringify(folio252Snap)); } catch (e) {}
@@ -107109,7 +107160,7 @@
         }
         function folio307Pass() {
           var pairs = folio307Enumerate();
-          var report = { done: true, at: Date.now(), build: '20251205-339', pairs: [], folded: 0, conflicts: 0, removedOnly: 0, retired: 0, failed: 0 };
+          var report = { done: true, at: Date.now(), build: '20251205-340', pairs: [], folded: 0, conflicts: 0, removedOnly: 0, retired: 0, failed: 0 };
           if (!pairs.length) {
             folio307State.remaining = 0;
             /* An earlier boot's report is the audit record of
@@ -109470,7 +109521,7 @@
             (converted || []).forEach(function (p) { conv[p.folderId] = { folder: p.folderId, survivor: p.survivorId, name: p.name || '' }; });
             if (prev && prev.done && !(converted && converted.length)) return;
             localStorage.setItem(FOLIO315_KEY, JSON.stringify({
-              done: true, at: Date.now(), build: '20251205-339',
+              done: true, at: Date.now(), build: '20251205-340',
               converted: Object.keys(conv).map(function (k) { return conv[k]; }),
               skipped: (skipped || []).map(function (s) { return { folder: s.folderId, name: s.name || '', why: s.why || '' }; }),
             }));
@@ -118401,6 +118452,226 @@
           try { folioEvent270('tree', { route: 'tree-339', outcome: 'DBL-TOGGLED', msg: 'a double-click (click pair) toggled expansion for ' + key }); } catch (e) {}
           try { renderDocList(); } catch (e) {}
         }
+        /* ============================================================
+           Build -340: the two remaining -339 items.
+
+           Item C (double-click folding): the -339 pair detector
+           keyed each pair by the PLACE key of the row that was
+           clicked ('obj:global:<id>', 'doc:<id>', 'libfolder:<id>').
+           A collection lives on several surfaces at once — its
+           record row, its document-twin row, its folder head, its
+           nested membership listings — and the first click's
+           activation re-render can replace the clicked row with a
+           DIFFERENT surface's row for the same collection (the
+           tree dedupe swaps which face renders once the record is
+           seated). The second click then reported to a different
+           key than the first, the pair never formed, and the fold
+           silently did nothing — exactly the owner's shape of the
+           bug: folding worked on collections he was NOT looking
+           at (both clicks met the same pre-activation row) and
+           failed on the ACTIVE one (the first click re-seated it
+           and swapped the row under his second click). The pair
+           detector and the toggle burst are now keyed by the
+           collection's CANONICAL RECORD IDENTITY alone (redirect-
+           resolved, via folio336TreeCanon), held in module maps
+           outside any row element, shared by every surface; the
+           expansion STATE each surface reads keeps its own place
+           key, only the pairing and the one-toggle-per-burst rule
+           are identity-wide. A landed toggle is also VERIFIED
+           after the activation settles: if the state the toggle
+           set is found flipped back with no newer toggle on the
+           identity, it is re-applied and journaled
+           (tree-340 FOLD-RESTORED), so a first click can neither
+           consume the pair nor visually undo the fold.
+
+           Item B (emoji, forensic edition): the owner's entry
+           route is the iOS SYSTEM emoji keyboard — tap the
+           field, switch the keyboard to its emoji panel, tap an
+           emoji, expecting it to insert as text. That insertion
+           arrives with NO ordinary key events; it surfaces as a
+           beforeinput (inputType insertText, data = the
+           grapheme) followed by an input event — and anything
+           that rebuilds the field or re-seats the pane between
+           the tap and the insertion (the staged live-apply's
+           save-reopen was schedulable by this very field) can
+           discard it before any -336..-339 commit handler ever
+           runs, which is how five builds of correct commit code
+           produced ZERO journal lines on his device. Three
+           changes. (1) FORENSICS: a capture-phase net over the
+           whole Kind & face section (and the face popover)
+           journals every beforeinput / input / change / click /
+           keydown / focusin under emoji-340 RAW, with the
+           target's identity and the value's length and content
+           class — never the raw text beyond its class. (2) A
+           PROTECTED MIRROR: every 'face' event is also kept in
+           folio.face340 (latest 150, its own localStorage
+           store), because the session log's 200-event cap can
+           evict a morning's emoji lines under the danger-last
+           and registration traffic before the owner pastes —
+           Sync details renders it as "Face forensics (-340,
+           protected)". (3) THE FIX at the route itself: a
+           capture-phase beforeinput listener on the Emoji field
+           commits the grapheme the event carries, through the
+           -337 direct commit, BEFORE the field's value or any
+           re-render can intervene; when the commit verifiably
+           landed, the event's own insertion is suppressed so
+           the field shows exactly the committed grapheme. And
+           the Emoji field no longer schedules the staged
+           live-apply at all (see the rec231 listeners): its
+           commits are direct, so no save-reopen can land
+           mid-entry and take the keyboard session with it.
+           ============================================================ */
+        /* ----- Item C: identity-keyed pairs and toggles ----- */
+        var rec340PairAt = {};
+        var rec340FoldBurstAt = {};
+        var rec340FoldCheck = {};
+        function rec340CanonId(id) {
+          if (!id) return '';
+          try { return folio336TreeCanon(id) || String(id); } catch (e) { return String(id); }
+        }
+        function rec340IdOfKey(key) {
+          var k = String(key || '');
+          if (k.indexOf('obj:') === 0) { var p340 = k.split(':'); return p340.length > 2 ? p340.slice(2).join(':') : k; }
+          var ix340 = k.indexOf(':');
+          return ix340 === -1 ? k : k.slice(ix340 + 1);
+        }
+        function rec340PairHit(id) {
+          var c = rec340CanonId(id);
+          if (!c) return false;
+          var now = Date.now();
+          var last = rec340PairAt[c] || 0;
+          if (last && now - last < 500) { rec340PairAt[c] = 0; return true; }
+          rec340PairAt[c] = now;
+          return false;
+        }
+        function rec340FoldToggle(id, readFn, applyFn, via) {
+          var c = rec340CanonId(id);
+          if (!c || typeof readFn !== 'function' || typeof applyFn !== 'function') return false;
+          var now = Date.now();
+          if (rec340FoldBurstAt[c] && now - rec340FoldBurstAt[c] < 500) return false;
+          rec340FoldBurstAt[c] = now;
+          var to = true;
+          try { to = !readFn(); applyFn(to); to = !!readFn(); } catch (e) { return false; }
+          rec340FoldCheck[c] = { to: to, at: now, read: readFn, apply: applyFn };
+          try { folioEvent270('tree', { route: 'tree-340', outcome: 'FOLD-TOGGLED', msg: 'expansion toggled to ' + (to ? 'expanded' : 'collapsed') + ' for ' + c + ' via ' + (via || 'toggle') + ' — one toggle for this burst on this identity, whichever surface was clicked' }); } catch (e) {}
+          try { renderDocList(); } catch (e) {}
+          setTimeout(function () {
+            var st = rec340FoldCheck[c];
+            if (!st || rec340FoldBurstAt[c] !== st.at) return;
+            var cur = null;
+            try { cur = !!st.read(); } catch (e) {}
+            if (cur !== null && cur !== st.to) {
+              try { st.apply(st.to); } catch (e) {}
+              try { folioEvent270('tree', { route: 'tree-340', outcome: 'FOLD-RESTORED', msg: 'the fold toggle on ' + c + ' was found flipped back to ' + (cur ? 'expanded' : 'collapsed') + ' after the activation settled, with no newer toggle on the identity — re-applied ' + (st.to ? 'expanded' : 'collapsed') }); } catch (e) {}
+              try { renderDocList(); } catch (e) {}
+            }
+          }, 700);
+          return true;
+        }
+        /* ----- Item B: the protected face-forensics store ----- */
+        var folioFace340 = [];
+        try {
+          var ff340raw = localStorage.getItem('folio.face340');
+          if (ff340raw) { var ff340p = JSON.parse(ff340raw); if (Array.isArray(ff340p)) folioFace340 = ff340p.filter(function (e) { return e && typeof e === 'object' && e.k; }); }
+        } catch (e) { folioFace340 = []; }
+        function folioFaceSave340() {
+          try { localStorage.setItem('folio.face340', JSON.stringify(folioFace340.slice(-150))); } catch (e) {}
+        }
+        function folioFaceNote340(ev) {
+          try {
+            if (!ev) return;
+            folioFace340.push({ t: ev.t || Date.now(), k: ev.k || 'face', route: ev.route || '', id: ev.id || '', outcome: ev.outcome || '', msg: ev.msg || '' });
+            if (folioFace340.length > 150) folioFace340 = folioFace340.slice(-150);
+            folioFaceSave340();
+          } catch (e) {}
+        }
+        function folioFaceText340(limit) {
+          var evs = folioFace340.slice(-(limit || 120));
+          return evs.map(function (e) {
+            var parts = [folioEventTime270(e.t), e.k];
+            if (e.route) parts.push('via ' + e.route);
+            if (e.id) parts.push('record ' + e.id);
+            if (e.outcome) parts.push('→ ' + e.outcome);
+            if (e.msg) parts.push('· ' + e.msg);
+            return parts.join(' · ');
+          });
+        }
+        /* ----- Item B: the forensic net + the beforeinput route ----- */
+        function folio340ValueClass(v) {
+          var t = String(v == null ? '' : v);
+          if (!t.trim()) return 'empty';
+          var g = '';
+          try { g = folio335EmojiGrapheme(t) || ''; } catch (e) {}
+          if (g) {
+            var rest = t.split(g).join('').trim();
+            return rest ? 'mixed (emoji + other text)' : 'emoji grapheme';
+          }
+          return 'letters/text (no emoji)';
+        }
+        function folio340TargetName(t) {
+          if (!t) return '(none)';
+          if (t.id) return '#' + t.id;
+          var al = t.getAttribute && t.getAttribute('aria-label');
+          if (al) return '"' + al + '"';
+          var tx = (t.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 24);
+          if (tx) return '<' + (t.tagName || '?').toLowerCase() + '> "' + tx + '"';
+          return '<' + (t.tagName || '?').toLowerCase() + (t.className ? ' .' + String(t.className).split(' ')[0] : '') + '>';
+        }
+        var folio340RawLast = { sig: '', at: 0 };
+        function folio340JournalRaw(type, ev) {
+          try {
+            var t = ev && ev.target;
+            if (!t || !t.closest) return;
+            var where = '';
+            var em340 = document.getElementById('objEditEmoji');
+            if (em340) { var sec340 = em340.closest('section'); if (sec340 && sec340.contains(t)) where = 'Kind & face'; }
+            if (!where && typeof folderPopEl !== 'undefined' && folderPopEl && !folderPopEl.hidden && folderPopEl.contains(t)) where = 'face popover';
+            if (!where) return;
+            var val = (typeof t.value === 'string') ? t.value : null;
+            var msg = type + ' on ' + folio340TargetName(t) + ' in the ' + where + ' section';
+            if (val !== null) msg += ' — value len ' + val.length + ', class ' + folio340ValueClass(val);
+            if (ev && typeof ev.data === 'string' && ev.data) msg += ' — event data len ' + ev.data.length + ', class ' + folio340ValueClass(ev.data);
+            if (type === 'keydown') msg += ' — key "' + String(ev.key || '') + '"';
+            if (type === 'beforeinput' && ev.inputType) msg += ' — inputType ' + ev.inputType;
+            var now = Date.now();
+            if (msg === folio340RawLast.sig && now - folio340RawLast.at < 250) return;
+            folio340RawLast = { sig: msg, at: now };
+            folioEvent270('face', { route: 'emoji-340', outcome: 'RAW', msg: msg });
+          } catch (e) {}
+        }
+        ['input', 'change', 'click', 'keydown', 'focusin'].forEach(function (ty340) {
+          document.addEventListener(ty340, function (ev) { folio340JournalRaw(ty340, ev); }, true);
+        });
+        document.addEventListener('beforeinput', function (ev) {
+          folio340JournalRaw('beforeinput', ev);
+          var t = ev && ev.target;
+          if (!t || t.id !== 'objEditEmoji') return;
+          if (typeof ev.data !== 'string' || !ev.data) return;
+          var g340 = '';
+          try { g340 = folio335EmojiGrapheme(ev.data) || ''; } catch (e) {}
+          if (!g340) return;
+          /* The system emoji keyboard's insertion, committed
+             from the event itself: the grapheme the event
+             carries goes through the -337 direct commit
+             before the insertion is applied to the field, so
+             no re-render, focus restore or field rebuild
+             between the tap and the commit can discard it. */
+          try { if (window.folio337EmojiCommit) window.folio337EmojiCommit(t, 'beforeinput', ev.data); } catch (e) {}
+          var landed340 = false;
+          try {
+            if (typeof objEditCtx !== 'undefined' && objEditCtx) {
+              if (objEditCtx.scope === 'docpage') {
+                var dd340 = (lib.docs || []).find(function (x) { return x.id === objEditCtx.docId; });
+                landed340 = !!dd340 && folio339EffectiveIcon(dd340.icon || '') === g340;
+              } else if (objEditCtx.id) {
+                var ff340 = objFindAny(objEditCtx.id);
+                landed340 = !!(ff340 && ff340.rec && folio339EffectiveIcon(ff340.rec.emoji || '') === g340);
+              }
+            }
+          } catch (e) {}
+          try { folioEvent270('face', { route: 'emoji-340', outcome: landed340 ? 'BEFOREINPUT-COMMIT' : 'BEFOREINPUT-SEEN', msg: 'system-keyboard insertion carried the grapheme "' + g340 + '" into the Emoji field — ' + (landed340 ? 'committed from the beforeinput event itself; the native insertion is suppressed so the field shows exactly the committed grapheme' : 'the direct commit did not land it (see the emoji-339 line above); the native insertion was left to proceed') }); } catch (e) {}
+          if (landed340) { try { ev.preventDefault(); } catch (e) {} }
+        }, true);
         /* ----- Item A: landing verification ----- */
         function folio339Problem(tabId) {
           try {
