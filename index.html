@@ -25,7 +25,7 @@
          cached bundle can never ride along under fresh HTML
          — the menu stamp and the editor code can no longer
          silently disagree. Bump the ?v= value with this one. -->
-    <meta name="folio-build" content="20251205-340" />
+    <meta name="folio-build" content="20251205-341" />
     <title>FolioDocs</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26105,7 +26105,7 @@
               try { console.error('[FolioDocs migration -237] refused:', problems); } catch (e3) {}
               return false;
             }
-            var payload = { version: 3, build: '20251205-340', migratedAt: Date.now(), records: built.records, counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
+            var payload = { version: 3, build: '20251205-341', migratedAt: Date.now(), records: built.records, counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
             /* Build -241: persistence IS the chunked unify
                sequence (folioChunkedUnify241, in the -241 block
                below). The -239/-240 single-key persist wrote
@@ -26494,8 +26494,8 @@
         }
         function folioCommitUnify241(built, before, memberSum, diskPayload) {
           try {
-            localStorage.setItem(MIG_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251205-340', total: before.total, members: before.members }));
-            localStorage.setItem(RET_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251205-340', total: before.total, members: before.members }));
+            localStorage.setItem(MIG_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251205-341', total: before.total, members: before.members }));
+            localStorage.setItem(RET_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251205-341', total: before.total, members: before.members }));
           } catch (e) {
             folioUnifyState241 = { status: 'write-failed', detail: 'the unified store is whole on disk, but the completion markers could not be written — the next boot will finish the retirement from the saved store' };
             return false;
@@ -26512,7 +26512,7 @@
           } catch (e) {}
           folioDrain241 = null;
           folioRetired239 = true;
-          folioRegistry = { version: 3, build: '20251205-340', migratedAt: (diskPayload && diskPayload.migratedAt) || Date.now(), records: built.records, counts: { total: before.total, members: memberSum }, checksum: before.checksum, stores: { library: lib, objects: objStore } };
+          folioRegistry = { version: 3, build: '20251205-341', migratedAt: (diskPayload && diskPayload.migratedAt) || Date.now(), records: built.records, counts: { total: before.total, members: memberSum }, checksum: before.checksum, stores: { library: lib, objects: objStore } };
           folioUnifyState241 = { status: 'retired', detail: before.total + ' records, ' + memberSum + ' stored memberships' };
           folioRetireState239 = { status: 'retired', detail: folioUnifyState241.detail };
           folioClearStateBanner241();
@@ -26564,7 +26564,7 @@
             if (disk0 && disk0.version >= 3 && disk0.stores && disk0.counts && disk0.counts.total === before.total && disk0.counts.members === before.members && disk0.checksum === before.checksum) {
               return folioCommitUnify241(built, before, memberSum, disk0);
             }
-            var base = { version: 3, build: '20251205-340', chunked: true, recordsSlim: true, migratedAt: (folioRegistry && folioRegistry.migratedAt) || Date.now(), records: folioSlimRecords241(built.records), counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
+            var base = { version: 3, build: '20251205-341', chunked: true, recordsSlim: true, migratedAt: (folioRegistry && folioRegistry.migratedAt) || Date.now(), records: folioSlimRecords241(built.records), counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
             set = folioBuildChunkSet241(lib, objStore, base);
             journal = folioReadJournal241();
             if (!journal || journal.checksum !== before.checksum || !journal.done || typeof journal.done !== 'object') {
@@ -26670,7 +26670,7 @@
              restores the previous whole store rather than
              leaving a torn one. */
           var base = {
-            version: 3, build: '20251205-340', chunked: true, recordsSlim: true,
+            version: 3, build: '20251205-341', chunked: true, recordsSlim: true,
             migratedAt: (prev && prev.migratedAt) || Date.now(),
             records: folioSlimRecords241(built.records),
             counts: { total: built.records.length, members: memberSum },
@@ -28258,7 +28258,7 @@
             lastReg: function () { return folioLastRegSig270; },
           };
         } catch (e) {}
-        folioEvent270('boot', { route: 'build-270', outcome: 'SESSION-START', msg: 'build 20251205-340 · ' + folioEventsRestored270 + ' earlier event(s) restored from the previous session' + (folioEventsRestored270 ? ' — events above this line predate the last reload' : '') + ' · IndexedDB ' + (folioIDBSettled242 ? 'already settled' : 'not yet settled') + ' · degraded ' + (folioIDBDegraded253 ? 'yes' : 'no') });
+        folioEvent270('boot', { route: 'build-270', outcome: 'SESSION-START', msg: 'build 20251205-341 · ' + folioEventsRestored270 + ' earlier event(s) restored from the previous session' + (folioEventsRestored270 ? ' — events above this line predate the last reload' : '') + ' · IndexedDB ' + (folioIDBSettled242 ? 'already settled' : 'not yet settled') + ' · degraded ' + (folioIDBDegraded253 ? 'yes' : 'no') });
         /* ============================================================
            BUILD -271 — SESSION BINDING BY IDENTITY.
            What -270's session log proved on the owner's iPad:
@@ -28419,7 +28419,7 @@
         var folioIDBState242 = { status: 'pending', detail: '' };
         var folioIDBEstimate242 = null;
         function folioStamp242() {
-          try { return (typeof FOLIO_BUILD === 'string' && FOLIO_BUILD) ? FOLIO_BUILD : '20251205-340'; } catch (e) { return '20251205-340'; }
+          try { return (typeof FOLIO_BUILD === 'string' && FOLIO_BUILD) ? FOLIO_BUILD : '20251205-341'; } catch (e) { return '20251205-341'; }
         }
         function folioIDBMarkerParsed242() {
           if (folioIDBMarkerParsed242Cache) return folioIDBMarkerParsed242Cache;
@@ -78260,7 +78260,7 @@
         }
         function uniWriteMarker237() {
           if (!sb || !sbUser) return Promise.resolve(false);
-          var row = { key: UNI_SYNC_KEY237, data: { unified: true, build: '20251205-340', at: Date.now() }, updated_at: new Date().toISOString() };
+          var row = { key: UNI_SYNC_KEY237, data: { unified: true, build: '20251205-341', at: Date.now() }, updated_at: new Date().toISOString() };
           return Promise.resolve(sb.from('theme_styles').upsert(row, { onConflict: 'key' })).then(function (r) {
             return !(r && r.error);
           }).catch(function () { return false; });
@@ -82515,7 +82515,7 @@
               if (nLib239.tagMeta && typeof nLib239.tagMeta === 'object') Object.keys(nLib239.tagMeta).forEach(function (k) { if (nLib239.tagMeta[k] && typeof nLib239.tagMeta[k] === 'object') nLib239.tagMeta[k].updated = now; });
               if (newRec239.stores.objects && typeof newRec239.stores.objects.updated === 'number') newRec239.stores.objects.updated = now;
               if (newRecChunked241) {
-                var baseN241 = { version: 3, build: newRec239.build || '20251205-340', chunked: true, recordsSlim: true, migratedAt: newRec239.migratedAt || now, records: newRec239.records, counts: newRec239.counts, checksum: newRec239.checksum };
+                var baseN241 = { version: 3, build: newRec239.build || '20251205-341', chunked: true, recordsSlim: true, migratedAt: newRec239.migratedAt || now, records: newRec239.records, counts: newRec239.counts, checksum: newRec239.checksum };
                 var setN241 = folioBuildChunkSet241(newRec239.stores.library, newRec239.stores.objects, baseN241);
                 Object.keys(newStorage).forEach(function (k) { if (k.indexOf(REC_KEY + '.k') === 0 || k.indexOf(REC_KEY + '.g') === 0) delete newStorage[k]; });
                 setN241.chunks.forEach(function (c) { newStorage[c.key] = c.value; });
@@ -102701,7 +102701,7 @@
           rec250MigState.failed = failed.length;
           if (converted) { try { objSave(); } catch (e) {} }
           try {
-            localStorage.setItem('folio.bodymig.v250', JSON.stringify({ at: Date.now(), build: '20251205-340', runs: rec250MigState.runs, converted: rec250MigState.converted, failed: failed.length }));
+            localStorage.setItem('folio.bodymig.v250', JSON.stringify({ at: Date.now(), build: '20251205-341', runs: rec250MigState.runs, converted: rec250MigState.converted, failed: failed.length }));
           } catch (e) {}
           if (failed.length) rec250ShowBodyBanner(failed.length);
           else rec250HideBodyBanner();
@@ -103748,7 +103748,7 @@
         } catch (e) {}
         try { folio252Snap = JSON.parse(localStorage.getItem('folio252.syncsnap') || '{}') || {}; } catch (e) { folio252Snap = {}; }
         function folio252SaveMarker() {
-          try { localStorage.setItem('folio.migration.v252', JSON.stringify({ done: true, at: Date.now(), build: '20251205-340', folders: Object.keys(folio252Set) })); } catch (e) {}
+          try { localStorage.setItem('folio.migration.v252', JSON.stringify({ done: true, at: Date.now(), build: '20251205-341', folders: Object.keys(folio252Set) })); } catch (e) {}
         }
         function folio252SaveSnap() {
           try { localStorage.setItem('folio252.syncsnap', JSON.stringify(folio252Snap)); } catch (e) {}
@@ -107160,7 +107160,7 @@
         }
         function folio307Pass() {
           var pairs = folio307Enumerate();
-          var report = { done: true, at: Date.now(), build: '20251205-340', pairs: [], folded: 0, conflicts: 0, removedOnly: 0, retired: 0, failed: 0 };
+          var report = { done: true, at: Date.now(), build: '20251205-341', pairs: [], folded: 0, conflicts: 0, removedOnly: 0, retired: 0, failed: 0 };
           if (!pairs.length) {
             folio307State.remaining = 0;
             /* An earlier boot's report is the audit record of
@@ -109521,7 +109521,7 @@
             (converted || []).forEach(function (p) { conv[p.folderId] = { folder: p.folderId, survivor: p.survivorId, name: p.name || '' }; });
             if (prev && prev.done && !(converted && converted.length)) return;
             localStorage.setItem(FOLIO315_KEY, JSON.stringify({
-              done: true, at: Date.now(), build: '20251205-340',
+              done: true, at: Date.now(), build: '20251205-341',
               converted: Object.keys(conv).map(function (k) { return conv[k]; }),
               skipped: (skipped || []).map(function (s) { return { folder: s.folderId, name: s.name || '', why: s.why || '' }; }),
             }));
@@ -118672,6 +118672,322 @@
           try { folioEvent270('face', { route: 'emoji-340', outcome: landed340 ? 'BEFOREINPUT-COMMIT' : 'BEFOREINPUT-SEEN', msg: 'system-keyboard insertion carried the grapheme "' + g340 + '" into the Emoji field — ' + (landed340 ? 'committed from the beforeinput event itself; the native insertion is suppressed so the field shows exactly the committed grapheme' : 'the direct commit did not land it (see the emoji-339 line above); the native insertion was left to proceed') }); } catch (e) {}
           if (landed340) { try { ev.preventDefault(); } catch (e) {} }
         }, true);
+        /* ============================================================
+           -341: three repairs on the -340 evidence.
+
+           A. SETTINGS GONE. On the owner's iPad the app Settings menu
+           opened holding only its first section ("Button labels" and
+           its two items) -- Sync details unreachable. The builder is
+           whole (verified: the menu builds fully in a clean profile),
+           so the loss is a runtime state: the menu opens through the
+           overlay host, whose fit pass can leave a stale inline
+           height cap behind from a transient tiny viewport (the emoji
+           keyboard had just closed), and nothing ever re-checked the
+           menu after it opened. Every open is now census-verified:
+           any stale cap is cleared before the open, the built
+           children are counted after it, a short menu is rebuilt
+           once in place, and a deferred re-fit restores full height
+           once the viewport settles. Sync details and the record
+           Settings pane get the same census, journaled as
+           settings-341 lines, so a recurrence is named in the paste
+           instead of silent.
+
+           B. EMOJI, SYSTEM-MENU ROUTE. Paste commits; Apple's emoji
+           menu does not. The field now commits on ANY input event it
+           receives, whatever its inputType, from the value the field
+           holds after the event; at blur and on Enter it commits any
+           valid grapheme the field then holds. And no staged save --
+           and therefore no pane re-render -- may run while the field
+           holds focus: a re-render detaches the focused field
+           mid-gesture and the system keyboard's insertion lands in a
+           dead node, which fits every symptom including the silent
+           logs. The -340 forensic net and its protected Sync details
+           section are untouched.
+
+           C. FOLDING. The pair detector and the toggle are re-keyed
+           so they cannot eat each other. The pair window widens to
+           750 ms (a deliberate double-tap on glass is slower than a
+           mouse double-click). The old 500 ms burst guard coalesced
+           a double-click's own two hits into a single burst and
+           starved the pair detector -- a triple-click spans two
+           bursts and finally registered a pair, which is the owner's
+           exact report. It is replaced by event-tail suppression:
+           only the native dblclick that tails the SAME physical
+           double-click as a pair toggle is swallowed; a dblclick
+           that arrives without a pair toggle toggles as the backstop
+           it always was. The toggle's paint is coalesced through one
+           rAF and skipped when the click's own activation already
+           painted the settled state, so the tree paints each settled
+           state once.
+           ============================================================ */
+        var folio341PairAt = {};
+        var folio341PairSeq = 0;
+        var folio341LastToggle = {};
+        var folio341RenderQueued = false;
+        var folio341RenderCount = 0;
+        var folio341RenderStamp = 0;
+        try {
+          var folio341OrigRenderDocList = renderDocList;
+          renderDocList = function () { folio341RenderCount++; return folio341OrigRenderDocList.apply(null, arguments); };
+        } catch (e) {}
+        function folio341TreeRender() {
+          folio341RenderStamp = folio341RenderCount;
+          if (folio341RenderQueued) return;
+          folio341RenderQueued = true;
+          var run = function () {
+            folio341RenderQueued = false;
+            if (folio341RenderCount !== folio341RenderStamp) return;
+            try { renderDocList(); } catch (e) {}
+          };
+          if (typeof requestAnimationFrame === 'function') requestAnimationFrame(run); else setTimeout(run, 16);
+        }
+        function folio341Canon(id) { try { return rec340CanonId(id); } catch (e) { return String(id || ''); } }
+
+        rec340PairHit = function (id) {
+          try {
+            var c = folio341Canon(id); if (!c) return false;
+            var now = Date.now();
+            var prev = folio341PairAt[c] || 0;
+            if (prev && now - prev <= 750) { folio341PairAt[c] = 0; folio341PairSeq++; return true; }
+            folio341PairAt[c] = now; return false;
+          } catch (e) { return false; }
+        };
+
+        rec340FoldToggle = function (id, readFn, applyFn, via) {
+          try {
+            var c = folio341Canon(id); if (!c || typeof readFn !== 'function' || typeof applyFn !== 'function') return false;
+            var now = Date.now();
+            var last = folio341LastToggle[c];
+            if (via === 'native dblclick') {
+              if (last && last.seq === folio341PairSeq && now - last.at <= 400) {
+                try { folioEvent270('tree', { route: 'tree-341', outcome: 'DBL-TAIL-SWALLOWED', msg: 'the native dblclick tailing a pair toggle on ' + c + ' was swallowed -- one double-click, one toggle' }); } catch (e) {}
+                return false;
+              }
+            } else if (via === 'caret') {
+              if (last && last.via === 'caret' && now - last.at <= 400) return false;
+            }
+            var was = !!readFn();
+            applyFn(!was);
+            folio341LastToggle[c] = { at: now, seq: folio341PairSeq, via: via || '' };
+            folio341TreeRender();
+            try { folioEvent270('tree', { route: 'tree-341', outcome: 'FOLD-TOGGLED', msg: 'collection ' + c + ' fold toggled via ' + (via || 'pair') + ': ' + (was ? 'expanded -> collapsed' : 'collapsed -> expanded') }); } catch (e) {}
+            var want341 = !was;
+            setTimeout(function () {
+              try {
+                var lt = folio341LastToggle[c];
+                if (!lt || lt.at !== now) return;
+                if (!!readFn() !== want341) {
+                  applyFn(want341);
+                  folio341TreeRender();
+                  try { folioEvent270('tree', { route: 'tree-341', outcome: 'FOLD-RESTORED', msg: 'collection ' + c + ': the toggle landed by ' + (via || 'pair') + ' was flipped back by a later render; restored once' }); } catch (e) {}
+                }
+              } catch (e) {}
+            }, 700);
+            return true;
+          } catch (e) { return false; }
+        };
+
+        /* ----- Item B: the Emoji field, hardened ----- */
+        var folio341EmojiFocus = false;
+        var folio341EmojiFocusValue = null;
+        var folio341DeferStreak = 0;
+        function folio341EmojiEl() { return document.getElementById('objEditEmoji'); }
+        function folio341StoredEmoji() {
+          try {
+            var ctx = (typeof objEditCtx !== 'undefined' && objEditCtx) ? objEditCtx : null;
+            if (!ctx || !ctx.id) return '';
+            var raw = '';
+            if (ctx.scope === 'docpage') {
+              var d = (lib.docs || []).filter(function (x) { return x && x.id === ctx.id; })[0];
+              raw = d ? d.icon : '';
+            } else {
+              var w = (typeof objFindAny === 'function') ? objFindAny(ctx.id) : null;
+              raw = w ? w.rec.emoji : '';
+            }
+            return folio339EffectiveIcon(raw) || '';
+          } catch (e) { return ''; }
+        }
+        function folio341FieldGrapheme() {
+          var el = folio341EmojiEl(); if (!el) return '';
+          var stored = folio341StoredEmoji();
+          var pick = folio339ResolveFieldIcon(el.value, stored);
+          return (pick && pick !== stored) ? pick : '';
+        }
+        function folio341CommitField(via) {
+          var el = folio341EmojiEl(); if (!el) return false;
+          var g = folio341FieldGrapheme();
+          if (!g) return false;
+          var ok = false;
+          try { ok = !!(window.folio337EmojiCommit && window.folio337EmojiCommit(el, via)); } catch (e) {}
+          if (!ok) {
+            /* The -337 commit returns false for a NOOP as well as for
+               a miss; tell them apart by re-reading the field against
+               the stored face now that the attempt has run. */
+            try { ok = !folio341FieldGrapheme(); } catch (e) {}
+          }
+          try { folioEvent270('face', { route: 'emoji-341', outcome: ok ? 'COMMITTED' : 'COMMIT-MISSED', msg: 'emoji field commit via ' + via + ': the field held grapheme ' + g + (ok ? ' and the stored face holds it' : ' and the stored face still does not hold it after the attempt') }); } catch (e) {}
+          return ok;
+        }
+        document.addEventListener('focusin', function (ev) {
+          try { if (ev.target && ev.target.id === 'objEditEmoji') { folio341EmojiFocus = true; folio341EmojiFocusValue = ev.target.value; } } catch (e) {}
+        }, true);
+        document.addEventListener('focusout', function (ev) {
+          try {
+            if (ev.target && ev.target.id === 'objEditEmoji') {
+              folio341EmojiFocus = false;
+              if (folio341EmojiFocusValue !== null && ev.target.value !== folio341EmojiFocusValue) folio341CommitField('blur-341');
+              folio341EmojiFocusValue = null;
+            }
+          } catch (e) {}
+        }, true);
+        document.addEventListener('input', function (ev) {
+          try {
+            var t = ev.target;
+            if (!t || t.id !== 'objEditEmoji') return;
+            var g0 = folio341FieldGrapheme();
+            if (!g0) return;
+            Promise.resolve().then(function () {
+              try { if (folio341FieldGrapheme() === g0) folio341CommitField('input-341'); } catch (e) {}
+            });
+          } catch (e) {}
+        }, true);
+        document.addEventListener('keydown', function (ev) {
+          try {
+            if (ev.target && ev.target.id === 'objEditEmoji' && (ev.key === 'Enter' || ev.keyCode === 13)) folio341CommitField('enter-341');
+          } catch (e) {}
+        }, true);
+
+        function folio341Init() {
+          /* B: no staged save (and therefore no pane re-render) while
+             the Emoji field holds focus. Deferred saves retry until
+             the field blurs, then run. */
+          function deferrable(orig) {
+            var wrapped = function () {
+              if (folio341EmojiFocus) {
+                if (folio341DeferStreak < 3) {
+                  folio341DeferStreak++;
+                  try { folioEvent270('face', { route: 'emoji-341', outcome: 'LIVE-DEFERRED', msg: 'a staged save was deferred because the Emoji field holds focus -- the pane is never re-rendered mid-gesture' }); } catch (e) {}
+                }
+                var self = wrapped, args = arguments;
+                setTimeout(function () { try { self.apply(null, args); } catch (e) {} }, 450);
+                return;
+              }
+              folio341DeferStreak = 0;
+              return orig.apply(null, arguments);
+            };
+            return wrapped;
+          }
+          try {
+            if (typeof rec231LiveSave === 'function' && !rec231LiveSave.__folio341Wrapped) {
+              var wLive = deferrable(rec231LiveSave);
+              wLive.__folio341Wrapped = true;
+              rec231LiveSave = wLive;
+            }
+          } catch (e) {}
+          try {
+            if (typeof objSaveEdit === 'function' && !objSaveEdit.__folio341Wrapped) {
+              var wSave = deferrable(objSaveEdit);
+              wSave.__folio341Wrapped = true;
+              objSaveEdit = wSave;
+            }
+          } catch (e) {}
+
+          /* A: census-verify the app Settings menu on every open. */
+          function folio341MenuCensus(el) {
+            if (!el) return { n: 0, missing: ['(no menu element)'] };
+            var txt = el.textContent || '';
+            var need = ['Button labels', 'New records go to', 'New callouts start', 'Shorthand', 'Backup & restore', 'Save backup', 'Sync now', 'Sync details', 'Check for updates', 'Reload app'];
+            var missing = need.filter(function (s) { return txt.indexOf(s) === -1; });
+            return { n: el.children.length, missing: missing };
+          }
+          function folio341Uncap(el) {
+            try { if (el && el.getAttribute('data-vvfit')) { el.style.maxHeight = ''; el.removeAttribute('data-vvfit'); } } catch (e) {}
+          }
+          try {
+            if (typeof openSettingsMenu === 'function' && !openSettingsMenu.__folio341Wrapped) {
+              var origOpen341 = openSettingsMenu;
+              var wrapOpen341 = function () {
+                try { folio341Uncap(settingsMenuEl); } catch (e) {}
+                var r = origOpen341.apply(null, arguments);
+                try {
+                  var el = settingsMenuEl;
+                  var c1 = folio341MenuCensus(el);
+                  if (c1.missing.length) {
+                    try { buildSettingsMenu(); } catch (e) {}
+                    try { if (el && window.FolioOverlayHost && FolioOverlayHost.fit) FolioOverlayHost.fit(el); } catch (e) {}
+                    var c2 = folio341MenuCensus(el);
+                    try { folioEvent270('session', { route: 'settings-341', outcome: c2.missing.length ? 'MENU-INCOMPLETE' : 'MENU-REBUILT', msg: 'the Settings menu opened short (' + c1.n + ' children; missing: ' + c1.missing.join(', ') + ') -- rebuilt in place; now ' + c2.n + ' children' + (c2.missing.length ? '; still missing: ' + c2.missing.join(', ') : '') }); } catch (e) {}
+                  } else {
+                    try { folioEvent270('session', { route: 'settings-341', outcome: 'MENU-OPEN', msg: 'the Settings menu opened whole: ' + c1.n + ' children, every section present including Sync details' }); } catch (e) {}
+                  }
+                  setTimeout(function () {
+                    try { if (el && el.classList.contains('open') && window.FolioOverlayHost && FolioOverlayHost.fit) FolioOverlayHost.fit(el); } catch (e) {}
+                  }, 400);
+                } catch (e) {}
+                return r;
+              };
+              wrapOpen341.__folio341Wrapped = true;
+              openSettingsMenu = wrapOpen341;
+            }
+          } catch (e) {}
+          try {
+            if (typeof openTopMenu === 'function' && !openTopMenu.__folio341Wrapped) {
+              var origTop341 = openTopMenu;
+              var wrapTop341 = function () {
+                try { folio341Uncap(topMenuEl); } catch (e) {}
+                var r = origTop341.apply(null, arguments);
+                try {
+                  var el2 = topMenuEl;
+                  var txt2 = el2 ? (el2.textContent || '') : '';
+                  if (txt2.indexOf('Sync details') === -1) {
+                    try { buildTopMenu(); } catch (e) {}
+                    try { folioEvent270('session', { route: 'settings-341', outcome: 'TOPMENU-REBUILT', msg: 'the small-screen menu opened without its Sync details entry -- rebuilt in place' }); } catch (e) {}
+                  }
+                } catch (e) {}
+                return r;
+              };
+              wrapTop341.__folio341Wrapped = true;
+              openTopMenu = wrapTop341;
+            }
+          } catch (e) {}
+          try {
+            if (typeof openSyncDetails === 'function' && !openSyncDetails.__folio341Wrapped) {
+              var origSync341 = openSyncDetails;
+              var wrapSync341 = function () {
+                var r = origSync341.apply(null, arguments);
+                try {
+                  var body = document.getElementById('syncDetailsBody');
+                  if (body) {
+                    var txt = body.textContent || '';
+                    try { folioEvent270('session', { route: 'settings-341', outcome: 'SYNC-DETAILS', msg: 'Sync details opened with ' + body.children.length + ' rows; Face forensics (-340, protected) section ' + (txt.indexOf('Face forensics (-340, protected)') !== -1 ? 'present' : 'MISSING') }); } catch (e) {}
+                  }
+                } catch (e) {}
+                return r;
+              };
+              wrapSync341.__folio341Wrapped = true;
+              openSyncDetails = wrapSync341;
+            }
+          } catch (e) {}
+          try {
+            if (typeof wsRenderSettings === 'function' && !wsRenderSettings.__folio341Wrapped) {
+              var origWs341 = wsRenderSettings;
+              var wrapWs341 = function () {
+                var r = origWs341.apply(null, arguments);
+                try {
+                  var host = document.getElementById('objWsSettings');
+                  if (host && !host.children.length) {
+                    try { folioEvent270('session', { route: 'settings-341', outcome: 'PANE-EMPTY', msg: 'the record Settings pane rendered with no sections -- re-rendered once' }); } catch (e) {}
+                    try { origWs341.apply(null, arguments); } catch (e) {}
+                  }
+                } catch (e) {}
+                return r;
+              };
+              wrapWs341.__folio341Wrapped = true;
+              wsRenderSettings = wrapWs341;
+            }
+          } catch (e) {}
+        }
+
         /* ----- Item A: landing verification ----- */
         function folio339Problem(tabId) {
           try {
@@ -118972,6 +119288,7 @@
         try { folio332Init(); } catch (e) { folioBootError('init: -332 (the owner’s directed merges for the three contested pairs, dead-home voiding so a settled home is the tree’s home, face-kind naming, icon/color adjudication)', e); }
         try { folio333Init(); } catch (e) { folioBootError('init: -333 (face-kind is one fact — document-face claims ride the body channel and the missing face materializes from the held body; icon/color winner is a pure function of the two (stamp, value) claims)', e); }
         try { folio339Init(); } catch (e) { folioBootError('init: -339 (landing verification, emoji pick resolution, click-pair expansion toggle, commit paint hold)', e); }
+        try { folio341Init(); } catch (e) { folioBootError('init: -341 (settings census and self-heal, emoji any-input commit with focus guard, fold pair/burst separation)', e); }
         try { rec252Init(); } catch (e) { folioBootError('init: ex-folder unification & grip gate (-252)', e); }
         try { folio280Init(); } catch (e) { folioBootError('init: new/import consolidation (-280)', e); }
         try { renderTagsSection(); } catch (e) { folioBootError('init: tags section', e); }
