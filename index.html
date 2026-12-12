@@ -25,7 +25,7 @@
          cached bundle can never ride along under fresh HTML
          — the menu stamp and the editor code can no longer
          silently disagree. Bump the ?v= value with this one. -->
-    <meta name="folio-build" content="20251205-341" />
+    <meta name="folio-build" content="20251205-342" />
     <title>FolioDocs</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26105,7 +26105,7 @@
               try { console.error('[FolioDocs migration -237] refused:', problems); } catch (e3) {}
               return false;
             }
-            var payload = { version: 3, build: '20251205-341', migratedAt: Date.now(), records: built.records, counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
+            var payload = { version: 3, build: '20251205-342', migratedAt: Date.now(), records: built.records, counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
             /* Build -241: persistence IS the chunked unify
                sequence (folioChunkedUnify241, in the -241 block
                below). The -239/-240 single-key persist wrote
@@ -26494,8 +26494,8 @@
         }
         function folioCommitUnify241(built, before, memberSum, diskPayload) {
           try {
-            localStorage.setItem(MIG_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251205-341', total: before.total, members: before.members }));
-            localStorage.setItem(RET_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251205-341', total: before.total, members: before.members }));
+            localStorage.setItem(MIG_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251205-342', total: before.total, members: before.members }));
+            localStorage.setItem(RET_KEY, JSON.stringify({ done: true, at: Date.now(), build: '20251205-342', total: before.total, members: before.members }));
           } catch (e) {
             folioUnifyState241 = { status: 'write-failed', detail: 'the unified store is whole on disk, but the completion markers could not be written — the next boot will finish the retirement from the saved store' };
             return false;
@@ -26512,7 +26512,7 @@
           } catch (e) {}
           folioDrain241 = null;
           folioRetired239 = true;
-          folioRegistry = { version: 3, build: '20251205-341', migratedAt: (diskPayload && diskPayload.migratedAt) || Date.now(), records: built.records, counts: { total: before.total, members: memberSum }, checksum: before.checksum, stores: { library: lib, objects: objStore } };
+          folioRegistry = { version: 3, build: '20251205-342', migratedAt: (diskPayload && diskPayload.migratedAt) || Date.now(), records: built.records, counts: { total: before.total, members: memberSum }, checksum: before.checksum, stores: { library: lib, objects: objStore } };
           folioUnifyState241 = { status: 'retired', detail: before.total + ' records, ' + memberSum + ' stored memberships' };
           folioRetireState239 = { status: 'retired', detail: folioUnifyState241.detail };
           folioClearStateBanner241();
@@ -26564,7 +26564,7 @@
             if (disk0 && disk0.version >= 3 && disk0.stores && disk0.counts && disk0.counts.total === before.total && disk0.counts.members === before.members && disk0.checksum === before.checksum) {
               return folioCommitUnify241(built, before, memberSum, disk0);
             }
-            var base = { version: 3, build: '20251205-341', chunked: true, recordsSlim: true, migratedAt: (folioRegistry && folioRegistry.migratedAt) || Date.now(), records: folioSlimRecords241(built.records), counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
+            var base = { version: 3, build: '20251205-342', chunked: true, recordsSlim: true, migratedAt: (folioRegistry && folioRegistry.migratedAt) || Date.now(), records: folioSlimRecords241(built.records), counts: { total: built.records.length, members: memberSum }, checksum: before.checksum };
             set = folioBuildChunkSet241(lib, objStore, base);
             journal = folioReadJournal241();
             if (!journal || journal.checksum !== before.checksum || !journal.done || typeof journal.done !== 'object') {
@@ -26670,7 +26670,7 @@
              restores the previous whole store rather than
              leaving a torn one. */
           var base = {
-            version: 3, build: '20251205-341', chunked: true, recordsSlim: true,
+            version: 3, build: '20251205-342', chunked: true, recordsSlim: true,
             migratedAt: (prev && prev.migratedAt) || Date.now(),
             records: folioSlimRecords241(built.records),
             counts: { total: built.records.length, members: memberSum },
@@ -28258,7 +28258,7 @@
             lastReg: function () { return folioLastRegSig270; },
           };
         } catch (e) {}
-        folioEvent270('boot', { route: 'build-270', outcome: 'SESSION-START', msg: 'build 20251205-341 · ' + folioEventsRestored270 + ' earlier event(s) restored from the previous session' + (folioEventsRestored270 ? ' — events above this line predate the last reload' : '') + ' · IndexedDB ' + (folioIDBSettled242 ? 'already settled' : 'not yet settled') + ' · degraded ' + (folioIDBDegraded253 ? 'yes' : 'no') });
+        folioEvent270('boot', { route: 'build-270', outcome: 'SESSION-START', msg: 'build 20251205-342 · ' + folioEventsRestored270 + ' earlier event(s) restored from the previous session' + (folioEventsRestored270 ? ' — events above this line predate the last reload' : '') + ' · IndexedDB ' + (folioIDBSettled242 ? 'already settled' : 'not yet settled') + ' · degraded ' + (folioIDBDegraded253 ? 'yes' : 'no') });
         /* ============================================================
            BUILD -271 — SESSION BINDING BY IDENTITY.
            What -270's session log proved on the owner's iPad:
@@ -28419,7 +28419,7 @@
         var folioIDBState242 = { status: 'pending', detail: '' };
         var folioIDBEstimate242 = null;
         function folioStamp242() {
-          try { return (typeof FOLIO_BUILD === 'string' && FOLIO_BUILD) ? FOLIO_BUILD : '20251205-341'; } catch (e) { return '20251205-341'; }
+          try { return (typeof FOLIO_BUILD === 'string' && FOLIO_BUILD) ? FOLIO_BUILD : '20251205-342'; } catch (e) { return '20251205-342'; }
         }
         function folioIDBMarkerParsed242() {
           if (folioIDBMarkerParsed242Cache) return folioIDBMarkerParsed242Cache;
@@ -55209,6 +55209,21 @@
             ev.stopPropagation();
             if (ev.key === 'Enter') { ev.preventDefault(); emojiInput.blur(); }
           });
+          /* Build -342 (Item B): an Apple emoji-menu tap
+             delivers its grapheme as this field's keydown key
+             and nothing else — no beforeinput, no input — so
+             the keydown itself commits it, through the same
+             pick path the input route uses. */
+          emojiInput.addEventListener('keydown', function (ev) {
+            var g342 = folio342EmojiKey(ev);
+            if (!g342) return;
+            ev.preventDefault();
+            ev.stopPropagation();
+            var storedEff342 = folio339EffectiveIcon(f.icon || '');
+            if (g342 !== storedEff342) setFolderIcon(f, g342);
+            else emojiInput.value = g342;
+            try { folioEvent270('face', { route: 'emoji-342', id: f.id, outcome: folio339EffectiveIcon(f.icon || '') === g342 ? 'KEYDOWN-COMMIT' : 'KEYDOWN-MISSED', msg: 'collection face popover: an Apple emoji-menu keydown carried the grapheme "' + g342 + '" as event.key — committed from the keydown itself, the route this device actually delivers' }); } catch (e) {}
+          });
           /* Build -335 (Cluster D): apply on INPUT, the
              moment a real emoji is present — the old
              change-only apply could lose the pick entirely
@@ -55389,6 +55404,21 @@
           emojiInput.addEventListener('keydown', function (ev) {
             ev.stopPropagation();
             if (ev.key === 'Enter') { ev.preventDefault(); emojiInput.blur(); }
+          });
+          /* Build -342 (Item B): an Apple emoji-menu tap
+             delivers its grapheme as this field's keydown key
+             and nothing else — no beforeinput, no input — so
+             the keydown itself commits it, through the same
+             pick path the input route uses. */
+          emojiInput.addEventListener('keydown', function (ev) {
+            var g342 = folio342EmojiKey(ev);
+            if (!g342) return;
+            ev.preventDefault();
+            ev.stopPropagation();
+            var storedEff342 = folio339EffectiveIcon(d.icon || '');
+            if (g342 !== storedEff342) setDocIcon(d, g342);
+            else emojiInput.value = g342;
+            try { folioEvent270('face', { route: 'emoji-342', id: d.id, outcome: folio339EffectiveIcon(d.icon || '') === g342 ? 'KEYDOWN-COMMIT' : 'KEYDOWN-MISSED', msg: 'document face popover: an Apple emoji-menu keydown carried the grapheme "' + g342 + '" as event.key — committed from the keydown itself, the route this device actually delivers' }); } catch (e) {}
           });
           /* Build -335 (Cluster D): as in the folder pop —
              apply on input once a real emoji is present,
@@ -78260,7 +78290,7 @@
         }
         function uniWriteMarker237() {
           if (!sb || !sbUser) return Promise.resolve(false);
-          var row = { key: UNI_SYNC_KEY237, data: { unified: true, build: '20251205-341', at: Date.now() }, updated_at: new Date().toISOString() };
+          var row = { key: UNI_SYNC_KEY237, data: { unified: true, build: '20251205-342', at: Date.now() }, updated_at: new Date().toISOString() };
           return Promise.resolve(sb.from('theme_styles').upsert(row, { onConflict: 'key' })).then(function (r) {
             return !(r && r.error);
           }).catch(function () { return false; });
@@ -82515,7 +82545,7 @@
               if (nLib239.tagMeta && typeof nLib239.tagMeta === 'object') Object.keys(nLib239.tagMeta).forEach(function (k) { if (nLib239.tagMeta[k] && typeof nLib239.tagMeta[k] === 'object') nLib239.tagMeta[k].updated = now; });
               if (newRec239.stores.objects && typeof newRec239.stores.objects.updated === 'number') newRec239.stores.objects.updated = now;
               if (newRecChunked241) {
-                var baseN241 = { version: 3, build: newRec239.build || '20251205-341', chunked: true, recordsSlim: true, migratedAt: newRec239.migratedAt || now, records: newRec239.records, counts: newRec239.counts, checksum: newRec239.checksum };
+                var baseN241 = { version: 3, build: newRec239.build || '20251205-342', chunked: true, recordsSlim: true, migratedAt: newRec239.migratedAt || now, records: newRec239.records, counts: newRec239.counts, checksum: newRec239.checksum };
                 var setN241 = folioBuildChunkSet241(newRec239.stores.library, newRec239.stores.objects, baseN241);
                 Object.keys(newStorage).forEach(function (k) { if (k.indexOf(REC_KEY + '.k') === 0 || k.indexOf(REC_KEY + '.g') === 0) delete newStorage[k]; });
                 setN241.chunks.forEach(function (c) { newStorage[c.key] = c.value; });
@@ -96794,6 +96824,21 @@
             ev.stopPropagation();
             if (ev.key === 'Enter') { ev.preventDefault(); emojiInput.blur(); }
           });
+          /* Build -342 (Item B): an Apple emoji-menu tap
+             delivers its grapheme as this field's keydown key
+             and nothing else — no beforeinput, no input — so
+             the keydown itself commits it, through the same
+             pick path the input route uses. */
+          emojiInput.addEventListener('keydown', function (ev) {
+            var g342 = folio342EmojiKey(ev);
+            if (!g342) return;
+            ev.preventDefault();
+            ev.stopPropagation();
+            var storedEff342 = folio339EffectiveIcon(rec.emoji || '');
+            if (g342 !== storedEff342) folio309SetObjFace(rec, scope, 'emoji', g342);
+            else emojiInput.value = g342;
+            try { folioEvent270('face', { route: 'emoji-342', id: rec.id, outcome: folio339EffectiveIcon(rec.emoji || '') === g342 ? 'KEYDOWN-COMMIT' : 'KEYDOWN-MISSED', msg: 'record face popover: an Apple emoji-menu keydown carried the grapheme "' + g342 + '" as event.key — committed from the keydown itself, the route this device actually delivers' }); } catch (e) {}
+          });
           /* Build -335 (Cluster D): as in the folder and
              document pops — apply on input once a real
              emoji is present, validated through
@@ -102701,7 +102746,7 @@
           rec250MigState.failed = failed.length;
           if (converted) { try { objSave(); } catch (e) {} }
           try {
-            localStorage.setItem('folio.bodymig.v250', JSON.stringify({ at: Date.now(), build: '20251205-341', runs: rec250MigState.runs, converted: rec250MigState.converted, failed: failed.length }));
+            localStorage.setItem('folio.bodymig.v250', JSON.stringify({ at: Date.now(), build: '20251205-342', runs: rec250MigState.runs, converted: rec250MigState.converted, failed: failed.length }));
           } catch (e) {}
           if (failed.length) rec250ShowBodyBanner(failed.length);
           else rec250HideBodyBanner();
@@ -103748,7 +103793,7 @@
         } catch (e) {}
         try { folio252Snap = JSON.parse(localStorage.getItem('folio252.syncsnap') || '{}') || {}; } catch (e) { folio252Snap = {}; }
         function folio252SaveMarker() {
-          try { localStorage.setItem('folio.migration.v252', JSON.stringify({ done: true, at: Date.now(), build: '20251205-341', folders: Object.keys(folio252Set) })); } catch (e) {}
+          try { localStorage.setItem('folio.migration.v252', JSON.stringify({ done: true, at: Date.now(), build: '20251205-342', folders: Object.keys(folio252Set) })); } catch (e) {}
         }
         function folio252SaveSnap() {
           try { localStorage.setItem('folio252.syncsnap', JSON.stringify(folio252Snap)); } catch (e) {}
@@ -107160,7 +107205,7 @@
         }
         function folio307Pass() {
           var pairs = folio307Enumerate();
-          var report = { done: true, at: Date.now(), build: '20251205-341', pairs: [], folded: 0, conflicts: 0, removedOnly: 0, retired: 0, failed: 0 };
+          var report = { done: true, at: Date.now(), build: '20251205-342', pairs: [], folded: 0, conflicts: 0, removedOnly: 0, retired: 0, failed: 0 };
           if (!pairs.length) {
             folio307State.remaining = 0;
             /* An earlier boot's report is the audit record of
@@ -109521,7 +109566,7 @@
             (converted || []).forEach(function (p) { conv[p.folderId] = { folder: p.folderId, survivor: p.survivorId, name: p.name || '' }; });
             if (prev && prev.done && !(converted && converted.length)) return;
             localStorage.setItem(FOLIO315_KEY, JSON.stringify({
-              done: true, at: Date.now(), build: '20251205-341',
+              done: true, at: Date.now(), build: '20251205-342',
               converted: Object.keys(conv).map(function (k) { return conv[k]; }),
               skipped: (skipped || []).map(function (s) { return { folder: s.folderId, name: s.name || '', why: s.why || '' }; }),
             }));
@@ -118987,6 +119032,202 @@
             }
           } catch (e) {}
         }
+
+        /* ============================================================
+           Build -342: the two remaining -341 items, closed at the
+           evidence level by the owner's -341 Sync details paste.
+
+           Item B (emoji): the Face forensics (-340, protected)
+           section is decisive. On the owner's iPad an Apple
+           emoji-menu tap delivers a KEYDOWN whose key IS the
+           emoji — the log shows keydown on #objEditEmoji with
+           key "😴" at 06:17:09, 06:17:37, 06:49:56 and 06:50:00 —
+           followed by NO beforeinput and NO input event: the
+           platform never inserts the character into the field.
+           Paste works because it delivers beforeinput
+           insertFromPaste, which commits. Seven builds chased
+           insertion paths his device never fires. The fix: on
+           the Emoji field (the Properties pane field, wired
+           here, AND the face popover fields, wired in their
+           builders) a keydown whose event.key is a single valid
+           emoji grapheme commits that grapheme through the
+           same commit path the beforeinput route uses,
+           journaled emoji-342 KEYDOWN-COMMIT. Named keys
+           (Shift / Meta / Backspace / Enter / arrows) and
+           ordinary letters never commit — the field accepts
+           emoji only, and existing letter behaviour stands.
+           The beforeinput / input / blur routes and the -340
+           forensic net are untouched.
+
+           Item C (folding): the STATE layer is proven correct
+           on device — tree-341 journaled three of the owner's
+           double-clicks as three clean toggles (expanded ->
+           collapsed, collapsed -> expanded, expanded ->
+           collapsed) with the native dblclick tails swallowed.
+           The remaining seam is PAINT. A collection lives on
+           several surfaces whose expansion lives in DIFFERENT
+           stores: the folder head paints from the persisted
+           lib.expandedFolders, while the record / document /
+           member rows paint from the session rec230Expanded
+           under place keys ('obj:…', 'doc:…', 'folder:…'). The
+           pair toggle wrote only the CLICKED surface's store,
+           so when the first click's activation (and its tab-339
+           landing repair, firing in the same beats) re-rendered
+           the tree through ANOTHER face of the same collection,
+           that face painted its own store's pre-toggle state —
+           and the toggle's coalesced paint (folio341TreeRender)
+           then stood down, believing the settled state had
+           already been painted. The toggle now reads and writes
+           ONE canonical state per identity: folio342ReadState /
+           folio342ApplyState fan out to every face store of the
+           identity (the folder face's persisted entry and every
+           rec230Expanded place key, under both the raw and the
+           canonical spelling), so whichever face a re-render —
+           activation, landing repair, or the toggle's own —
+           paints, it reads the toggled state. The painters
+           themselves keep reading their live stores at render
+           time; no painter caches an open-set. After each
+           toggle, tree-342 PAINT audits (post-toggle and
+           post-landing) read the painted DOM back against the
+           canonical state and journal the result; a painted
+           face that disagrees is re-applied and repainted once,
+           journaled PAINT-REPAIRED.
+           ============================================================ */
+        function folio342EmojiKey(ev) {
+          try {
+            if (!ev || typeof ev.key !== 'string' || !ev.key) return '';
+            if (ev.metaKey || ev.ctrlKey || ev.altKey) return '';
+            var k = ev.key;
+            if (folio339Graphemes339(k).length !== 1) return '';
+            var g = '';
+            try { g = folio335EmojiGrapheme(k) || ''; } catch (e) {}
+            return (g && g === k) ? g : '';
+          } catch (e) { return ''; }
+        }
+        document.addEventListener('keydown', function (ev) {
+          var t = ev && ev.target;
+          if (!t || t.id !== 'objEditEmoji') return;
+          var g342 = folio342EmojiKey(ev);
+          if (!g342) return;
+          /* The same commit path the beforeinput route uses:
+             the -337 direct commit, handed the grapheme the
+             event itself carries. */
+          try { if (window.folio337EmojiCommit) window.folio337EmojiCommit(t, 'keydown-342', g342); } catch (e) {}
+          var landed342 = false;
+          try {
+            if (typeof objEditCtx !== 'undefined' && objEditCtx) {
+              if (objEditCtx.scope === 'docpage') {
+                var dd342 = (lib.docs || []).find(function (x) { return x.id === objEditCtx.docId; });
+                landed342 = !!dd342 && folio339EffectiveIcon(dd342.icon || '') === g342;
+              } else if (objEditCtx.id) {
+                var ff342 = objFindAny(objEditCtx.id);
+                landed342 = !!(ff342 && ff342.rec && folio339EffectiveIcon(ff342.rec.emoji || '') === g342);
+              }
+            }
+          } catch (e) {}
+          try { folioEvent270('face', { route: 'emoji-342', outcome: landed342 ? 'KEYDOWN-COMMIT' : 'KEYDOWN-MISSED', msg: 'Apple emoji-menu keydown on #objEditEmoji carried the grapheme "' + g342 + '" as event.key — no beforeinput or input follows that keydown on this device, so the keydown itself committed it through the beforeinput route\u2019s commit path' + (landed342 ? '' : ' — but the stored face does not hold it after the attempt (see the emoji-339 line above)') }); } catch (e) {}
+          if (landed342) { try { ev.preventDefault(); } catch (e) {} }
+        }, true);
+        /* ----- Item C: one canonical expansion state ----- */
+        function folio342PlaceKeys(id) {
+          var c = folio341Canon(id);
+          var ids = [];
+          function add342(x) { x = String(x || ''); if (x && ids.indexOf(x) === -1) ids.push(x); }
+          add342(id);
+          add342(c);
+          /* Every face spelling of this identity: the folder
+             faces themselves and their twin records — a row
+             rendered for any face keys its expansion by that
+             face's raw id, so the fan-out names them all. */
+          folio342FolderFaces(id).forEach(function (fl) {
+            add342(fl.id);
+            try { var tw342 = (typeof folio252FolderRec === 'function') ? folio252FolderRec(fl.id) : null; if (tw342) add342(tw342.id); } catch (e) {}
+          });
+          var keys = [];
+          ids.forEach(function (x) {
+            ['obj:global:', 'obj:doc:', 'doc:', 'folder:'].forEach(function (p) { keys.push(p + x); });
+          });
+          return keys;
+        }
+        function folio342FolderFaces(id) {
+          var c = folio341Canon(id);
+          var out = [];
+          try {
+            (lib.folders || []).forEach(function (fl) {
+              if (fl && folio341Canon(fl.id) === c) out.push(fl);
+            });
+          } catch (e) {}
+          return out;
+        }
+        function folio342ReadState(id) {
+          var faces = folio342FolderFaces(id);
+          if (faces.length) return !!lib.expandedFolders[faces[0].id];
+          var keys = folio342PlaceKeys(id);
+          for (var i = 0; i < keys.length; i++) { if (rec230Expanded[keys[i]]) return true; }
+          return false;
+        }
+        function folio342ApplyState(id, to) {
+          folio342FolderFaces(id).forEach(function (fl) { setFolderExpanded(fl.id, to); });
+          var keys = folio342PlaceKeys(id);
+          keys.forEach(function (k) { if (to) rec230Expanded[k] = true; else delete rec230Expanded[k]; });
+          try { persist(false); } catch (e) {}
+        }
+        function folio342PaintedFaces(id) {
+          var c = folio341Canon(id);
+          var out = [];
+          try {
+            if (!docListEl) return out;
+            docListEl.querySelectorAll('.folder[data-folder-id]').forEach(function (w) {
+              if (folio341Canon(w.getAttribute('data-folder-id')) === c) out.push({ surface: 'folder head', expanded: !w.classList.contains('collapsed') });
+            });
+            docListEl.querySelectorAll('.rec230-coll-wrap').forEach(function (w) {
+              var btn = w.querySelector('.doc-item');
+              if (!btn) return;
+              var rid = btn.getAttribute('data-rec-id') || btn.getAttribute('data-doc-id') || folio306TabIdentity(btn.getAttribute('data-rec-tab'));
+              if (!rid || folio341Canon(rid) !== c) return;
+              var chev = w.querySelector('.rec230-chev');
+              var expanded = chev ? !chev.classList.contains('is-closed') : !!w.querySelector(':scope > .rec230-members');
+              out.push({ surface: 'record row', expanded: expanded });
+            });
+          } catch (e) {}
+          return out;
+        }
+        var folio342ToggleStamp = {};
+        function folio342PaintAudit(id, want, stamp342, phase) {
+          try {
+            var c = folio341Canon(id);
+            var cur = folio342ToggleStamp[c];
+            if (!cur || cur.at !== stamp342) return;
+            var stateNow = folio342ReadState(id);
+            var faces = folio342PaintedFaces(id);
+            var desc = faces.length ? faces.map(function (f) { return f.surface + ' ' + (f.expanded ? 'expanded' : 'collapsed'); }).join(', ') : 'no rendered face';
+            var bad = faces.filter(function (f) { return f.expanded !== want; });
+            try { folioEvent270('tree', { route: 'tree-342', outcome: 'PAINT', msg: 'collection ' + c + ' after toggle (' + phase + '): canonical state ' + (stateNow ? 'expanded' : 'collapsed') + ', painted ' + desc + (faces.length ? (bad.length ? ' — MISMATCH on ' + bad.length + ' face(s)' : ' — paint matches state') : ' (nothing rendered to check)') }); } catch (e) {}
+            if (bad.length && stateNow === want) {
+              folio342ApplyState(id, want);
+              try { renderDocList(); } catch (e) {}
+              try { folioEvent270('tree', { route: 'tree-342', outcome: 'PAINT-REPAIRED', msg: 'collection ' + c + ': a rendered face painted the pre-toggle state after the toggle landed — the canonical state (' + (want ? 'expanded' : 'collapsed') + ') was re-applied to every face store and the tree repainted' }); } catch (e) {}
+            }
+          } catch (e) {}
+        }
+        var folio341FoldToggle342 = rec340FoldToggle;
+        rec340FoldToggle = function (id, readFn, applyFn, via) {
+          var c = '';
+          try { c = folio341Canon(id); } catch (e) {}
+          if (!c) return folio341FoldToggle342.apply(null, arguments);
+          var r = folio341FoldToggle342.call(null, id,
+            function () { return folio342ReadState(id); },
+            function (to342) { folio342ApplyState(id, to342); },
+            via);
+          if (r) {
+            var stamp342 = Date.now();
+            var want342 = folio342ReadState(id);
+            folio342ToggleStamp[c] = { at: stamp342, want: want342 };
+            setTimeout(function () { folio342PaintAudit(id, want342, stamp342, 'post-toggle'); }, 150);
+            setTimeout(function () { folio342PaintAudit(id, want342, stamp342, 'post-landing'); }, 1100);
+          }
+          return r;
+        };
 
         /* ----- Item A: landing verification ----- */
         function folio339Problem(tabId) {
